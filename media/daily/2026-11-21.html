@@ -1,0 +1,1930 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+
+
+<title>Daily Media Digest</title>
+
+<script src="rmdlib/header-attrs-2.30/header-attrs.js"></script>
+<script src="rmdlib/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="rmdlib/bootstrap-3.3.5/css/flatly.min.css" rel="stylesheet" />
+<script src="rmdlib/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="rmdlib/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="rmdlib/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="rmdlib/navigation-1.1/tabsets.js"></script>
+<link href="rmdlib/font-awesome-6.4.0/css/all.min.css" rel="stylesheet" />
+<link href="rmdlib/font-awesome-6.4.0/css/v4-shims.min.css" rel="stylesheet" />
+<meta name="description" content="StockViz Dashboard Predicton Markets - Kalshi and Polymarket" />
+<meta property="og:image" content="https://avatars3.githubusercontent.com/u/21966469?s=400&v=4" />
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+
+
+
+
+
+
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+
+
+<div class="navbar navbar-inverse  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">StockViz</a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-globe"></span>
+     
+    Macro
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="https://stockviz.github.io/reports01/macro/rp-bnd.html">Fixed Income</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/macro/rp-cur.html">Currencies</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/macro/rp-cmdy.html">Commodities</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-arrows-v"></span>
+     
+    52w H&amp;L
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/52wk-IN.html">India</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/52wk-US.html">US</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-rocket"></span>
+     
+    ATH
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/ath-IN.html">India</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/ath-US.html">US</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-magnet"></span>
+     
+    Drawdowns
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/drawdowns-IN.html">India</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/drawdowns-US.html">US</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-train"></span>
+     
+    Streaks
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/streaks-IN.html">India</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/streaks-US.html">US</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-hand-pointer-o"></span>
+     
+    Indian Indices
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="https://stockviz.github.io/reports01/index/rp-risk.html">Performance Metrics</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/index/rp-IN.html">Index Changes</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/index/rp-MKT-CAP.html">Classification Changes</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/index/rp-industry.html">Industry Metrics</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/index/rp-syn.html">Synthetic Indices</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/index/rp-vol-NIFTY.html">NIFTY Volatility</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/index/rp-valuations.html">Valuations</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/results-IN.html">Result Dates</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports02/eq-in/rp-margin.html">Margin Report</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-shopping-bag"></span>
+     
+    Funds
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="https://stockviz.github.io/reports03/mf/rp-IN.html">Indian Mutual Funds</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports03/pms/rp-IN.html">Indian PMS</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports02/etf-us/rp-risk.html">US ETFs</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports02/etf-us/rp-sector.html">US Sector ETFs</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports02/etf-us/rp-country.html">Country $ ETFs</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-percent"></span>
+     
+    Fama-French
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="https://stockviz.github.io/reports02/etf-us/rp-fama-french-industry.html">Industry</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports02/etf-us/rp-fama-french-factors.html">Factors</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports02/etf-us/rp-fama-french-regression.html">Regressions</a>
+    </li>
+  </ul>
+</li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        <li>
+  <a href="https://stockviz.biz">
+    <span class="fa fa-home"></span>
+     
+  </a>
+</li>
+<li>
+  <a href="https://stockviz.substack.com">
+    <span class="fa fa-envelope-o"></span>
+     
+  </a>
+</li>
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+
+
+<h1 class="title toc-ignore">Daily Media Digest</h1>
+<h3 class="subtitle">2026-11-21</h3>
+
+</div>
+
+<div id="TOC">
+<ul>
+<li><a href="#critique-of-u.s.-monetary-policy-and-its-impact-on-growth"
+id="toc-critique-of-u.s.-monetary-policy-and-its-impact-on-growth">Critique
+of U.S. Monetary Policy and Its Impact on Growth</a></li>
+<li><a href="#orbit8-media-appoints-priya-timori-as-growth-director"
+id="toc-orbit8-media-appoints-priya-timori-as-growth-director">Orbit8
+Media Appoints Priya Timori as Growth Director</a></li>
+<li><a href="#a-potential-global-tipping-point"
+id="toc-a-potential-global-tipping-point">2027: A Potential Global
+Tipping Point</a></li>
+<li><a
+href="#indias-market-rally-extends-largecap-and-banking-surge-amid-commodity-weakness"
+id="toc-indias-market-rally-extends-largecap-and-banking-surge-amid-commodity-weakness">India’s
+Market Rally Extends: Large‑Cap and Banking Surge Amid Commodity
+Weakness</a></li>
+<li><a
+href="#gokul-milk-union-hikes-buffalo-milk-price-by-rs-6-cow-milk-by-rs-4-per-litre-farmers-say-increase-inadequate"
+id="toc-gokul-milk-union-hikes-buffalo-milk-price-by-rs-6-cow-milk-by-rs-4-per-litre-farmers-say-increase-inadequate">Gokul
+Milk Union hikes buffalo milk price by Rs 6, cow milk by Rs 4 per litre;
+farmers say increase inadequate</a></li>
+<li><a
+href="#ihcls-400th-hotel-opens-in-bengaluru-boosting-krishna-gvk-partnership"
+id="toc-ihcls-400th-hotel-opens-in-bengaluru-boosting-krishna-gvk-partnership">IHCL’s
+400th Hotel Opens in Bengaluru, Boosting Krishna GVK
+Partnership</a></li>
+<li><a
+href="#dipam-secretary-arunish-chawla-discusses-mahanadi-coal-ipo-secl-listing-and-disinvestment-plans"
+id="toc-dipam-secretary-arunish-chawla-discusses-mahanadi-coal-ipo-secl-listing-and-disinvestment-plans">DIPAM
+Secretary Arunish Chawla Discusses Mahanadi Coal IPO, SECL Listing, and
+Disinvestment Plans</a></li>
+<li><a href="#optimist-leverages-indigenous-tech-to-challenge-ac-giants"
+id="toc-optimist-leverages-indigenous-tech-to-challenge-ac-giants">Optimist
+Leverages Indigenous Tech to Challenge AC Giants</a></li>
+<li><a
+href="#lakshmi-venu-demands-partition-of-tvs-family-assets-amid-feud"
+id="toc-lakshmi-venu-demands-partition-of-tvs-family-assets-amid-feud">Lakshmi
+Venu Demands Partition of TVS Family Assets Amid Feud</a></li>
+<li><a href="#boardroom-tensions-over-tata-sons-listing-and-leadership"
+id="toc-boardroom-tensions-over-tata-sons-listing-and-leadership">Boardroom
+Tensions Over Tata Sons Listing and Leadership</a></li>
+<li><a href="#pm-modi-inaugurates-4280crore-nitish-setu-in-bihar"
+id="toc-pm-modi-inaugurates-4280crore-nitish-setu-in-bihar">PM Modi
+Inaugurates 4,280‑Crore Nitish Setu in Bihar</a></li>
+<li><a
+href="#rbi-governor-urges-banks-to-prioritize-smallbusiness-lending-for-wider-economic-impact"
+id="toc-rbi-governor-urges-banks-to-prioritize-smallbusiness-lending-for-wider-economic-impact">RBI
+Governor Urges Banks to Prioritize Small‑Business Lending for Wider
+Economic Impact</a></li>
+<li><a
+href="#union-government-joins-rbi-and-yes-bank-in-supreme-court-review-of-at1-bond-writeoff"
+id="toc-union-government-joins-rbi-and-yes-bank-in-supreme-court-review-of-at1-bond-writeoff">Union
+Government Joins RBI and Yes Bank in Supreme Court Review of AT‑1 Bond
+Write‑Off</a></li>
+<li><a
+href="#bagheera-at1-indias-new-vehiclemounted-longrange-atgm-system"
+id="toc-bagheera-at1-indias-new-vehiclemounted-longrange-atgm-system">Bagheera
+AT1: India’s New Vehicle‑Mounted Long‑Range ATGM System</a></li>
+<li><a
+href="#highreturn-vs-lowvolatility-mutual-funds-which-is-right-for-you"
+id="toc-highreturn-vs-lowvolatility-mutual-funds-which-is-right-for-you">High‑Return
+vs Low‑Volatility Mutual Funds: Which Is Right for You</a></li>
+<li><a
+href="#ultraviolette-x47-venom-byd-denza-d9-tata-aria-review-overdrive-highlights"
+id="toc-ultraviolette-x47-venom-byd-denza-d9-tata-aria-review-overdrive-highlights">Ultraviolette
+X‑47 Venom, BYD Denza D9 &amp; Tata Aria Review – Overdrive
+Highlights</a></li>
+<li><a
+href="#hero-motocorp-wins-tribunal-relief-on-rs-27-crore-tax-demand"
+id="toc-hero-motocorp-wins-tribunal-relief-on-rs-27-crore-tax-demand">Hero
+MotoCorp Wins Tribunal Relief on Rs 27 crore Tax Demand</a></li>
+<li><a
+href="#retired-boeing-737-200-transformed-into-training-platform-in-india"
+id="toc-retired-boeing-737-200-transformed-into-training-platform-in-india">Retired
+Boeing 737-200 Transformed into Training Platform in India</a></li>
+<li><a
+href="#supreme-court-clears-bike-taxis-in-karnataka-boosting-rapidos-expansion-plans"
+id="toc-supreme-court-clears-bike-taxis-in-karnataka-boosting-rapidos-expansion-plans">Supreme
+Court Clears Bike Taxis in Karnataka, Boosting Rapido’s Expansion
+Plans</a></li>
+<li><a
+href="#allegations-of-abuse-and-harassment-against-nvidia-founder-jensen-huang"
+id="toc-allegations-of-abuse-and-harassment-against-nvidia-founder-jensen-huang">Allegations
+of Abuse and Harassment Against Nvidia Founder Jensen Huang</a></li>
+<li><a href="#pm-modi-addresses-iit-kharagpur-platinum-jubilee"
+id="toc-pm-modi-addresses-iit-kharagpur-platinum-jubilee">PM Modi
+Addresses IIT Kharagpur Platinum Jubilee</a></li>
+<li><a href="#patnajali-ghee-batch-faces-safety-ban-in-mp"
+id="toc-patnajali-ghee-batch-faces-safety-ban-in-mp">Patna​jali Ghee
+Batch Faces Safety Ban in MP</a></li>
+<li><a
+href="#trump-highlights-bank-outages-and-outdated-air-traffic-system"
+id="toc-trump-highlights-bank-outages-and-outdated-air-traffic-system">Trump
+Highlights Bank Outages and Outdated Air Traffic System</a></li>
+<li><a href="#ashok-leyland-to-set-up-truck-plant-in-singur"
+id="toc-ashok-leyland-to-set-up-truck-plant-in-singur">Ashok Leyland to
+Set Up Truck Plant in Singur</a></li>
+<li><a
+href="#regulatory-reforms-and-fii-flows-insights-from-manishi-rai-chaudhary"
+id="toc-regulatory-reforms-and-fii-flows-insights-from-manishi-rai-chaudhary">Regulatory
+Reforms and FII Flows: Insights from Manishi Rai Chaudhary</a></li>
+<li><a
+href="#adani-defences-bagheera-at1-antitank-missile-system-successfully-tested-at-pokhran"
+id="toc-adani-defences-bagheera-at1-antitank-missile-system-successfully-tested-at-pokhran">Adani
+Defence’s Bagheera AT1 anti‑tank missile system successfully tested at
+Pokhran</a></li>
+<li><a
+href="#trumps-views-on-india-interest-rates-and-global-oil-policy"
+id="toc-trumps-views-on-india-interest-rates-and-global-oil-policy">Trump’s
+Views on India, Interest Rates, and Global Oil Policy</a></li>
+<li><a
+href="#rockwell-automation-acquires-austrias-agilox-to-expand-amr-portfolio"
+id="toc-rockwell-automation-acquires-austrias-agilox-to-expand-amr-portfolio">Rockwell
+Automation Acquires Austria’s AGILOX to Expand AMR Portfolio</a></li>
+<li><a href="#indias-cabbooking-apps-fined-for-tip-darkpatterns"
+id="toc-indias-cabbooking-apps-fined-for-tip-darkpatterns">India’s
+Cab‑Booking Apps Fined for “Tip” Dark‑Patterns</a></li>
+<li><a
+href="#dyavol-x-teams-up-with-golden-goose-for-first-physical-retail-launch"
+id="toc-dyavol-x-teams-up-with-golden-goose-for-first-physical-retail-launch">DYAVOL X
+Teams Up with Golden Goose for First Physical Retail Launch</a></li>
+<li><a
+href="#human-labs-47-m-series-a-fuels-rapid-global-expansion-in-physical-ai-data-infrastructure"
+id="toc-human-labs-47-m-series-a-fuels-rapid-global-expansion-in-physical-ai-data-infrastructure">Human
+Labs’ $47 M Series A Fuels Rapid Global Expansion in Physical AI Data
+Infrastructure</a></li>
+<li><a
+href="#titan-targets-500-watch-stores-by-2030-as-premium-segment-booms"
+id="toc-titan-targets-500-watch-stores-by-2030-as-premium-segment-booms">Titan
+targets 500 watch stores by 2030 as premium segment booms</a></li>
+<li><a
+href="#usindia-strategic-outlook-trade-deal-geopolitics-and-the-ai-surge"
+id="toc-usindia-strategic-outlook-trade-deal-geopolitics-and-the-ai-surge">US‑India
+Strategic Outlook: Trade Deal, Geopolitics, and the AI Surge</a></li>
+<li><a
+href="#ashok-leyland-to-set-up-truck-plant-in-singur-reviving-industrial-hopes"
+id="toc-ashok-leyland-to-set-up-truck-plant-in-singur-reviving-industrial-hopes">Ashok Leyland
+to Set Up Truck Plant in Singur, Reviving Industrial Hopes</a></li>
+<li><a
+href="#boba-bhai-secures-18-million-series-b-to-accelerate-expansion-and-new-brands"
+id="toc-boba-bhai-secures-18-million-series-b-to-accelerate-expansion-and-new-brands">Boba
+Bhai Secures $18 Million Series B to Accelerate Expansion and New
+Brands</a></li>
+<li><a
+href="#youtube-nears-3-billion-settlement-with-us-school-districts-over-mentalhealth-claims"
+id="toc-youtube-nears-3-billion-settlement-with-us-school-districts-over-mentalhealth-claims">YouTube
+Nears $3 Billion Settlement with US School Districts Over Mental‑Health
+Claims</a></li>
+<li><a
+href="#bloom-secures-75-million-funding-from-kedaara-capital-to-accelerate-techdriven-expansion"
+id="toc-bloom-secures-75-million-funding-from-kedaara-capital-to-accelerate-techdriven-expansion">Bloom
+Secures $75 Million Funding from Kedaara Capital to Accelerate
+Tech‑Driven Expansion</a></li>
+<li><a
+href="#usfda-issues-7-observations-to-natco-pharmas-hyderabad-plant"
+id="toc-usfda-issues-7-observations-to-natco-pharmas-hyderabad-plant">USFDA
+Issues 7 Observations to NATCO Pharma’s Hyderabad Plant</a></li>
+<li><a
+href="#indias-rapid-rise-in-global-manufacturing-hierarchy-says-rockwell-automation-md"
+id="toc-indias-rapid-rise-in-global-manufacturing-hierarchy-says-rockwell-automation-md">India’s
+Rapid Rise in Global Manufacturing Hierarchy, Says Rockwell Automation
+MD</a></li>
+<li><a
+href="#usfda-issues-seven-observations-to-natco-pharmas-hyderabad-plant"
+id="toc-usfda-issues-seven-observations-to-natco-pharmas-hyderabad-plant">USFDA
+Issues Seven Observations to NATCO Pharma’s Hyderabad Plant</a></li>
+<li><a href="#voltas-and-atomberg-ink-50-jv-for-ac-compressors"
+id="toc-voltas-and-atomberg-ink-50-jv-for-ac-compressors">Voltas and
+Atomberg Ink 50% JV for AC Compressors</a></li>
+<li><a
+href="#ashoka-buildcon-loses-846.38-crore-saudi-contract-shares-slide"
+id="toc-ashoka-buildcon-loses-846.38-crore-saudi-contract-shares-slide">Ashoka
+Buildcon loses ₹846.38 crore Saudi contract, shares slide</a></li>
+<li><a
+href="#samsung-announces-2027-leadership-reshuffle-to-strengthen-memory-smartphone-and-semiconductor-units"
+id="toc-samsung-announces-2027-leadership-reshuffle-to-strengthen-memory-smartphone-and-semiconductor-units">Samsung
+Announces 2027 Leadership Reshuffle to Strengthen Memory, Smartphone and
+Semiconductor Units</a></li>
+<li><a
+href="#us-fda-classifies-aurobindos-andhra-api-plant-as-voluntary-action-indicated"
+id="toc-us-fda-classifies-aurobindos-andhra-api-plant-as-voluntary-action-indicated">US
+FDA classifies Aurobindo’s Andhra API plant as “voluntary action
+indicated</a></li>
+<li><a
+href="#nvidias-ceo-jensen-huang-allegedly-used-humiliation-and-threats-to-drive-performance"
+id="toc-nvidias-ceo-jensen-huang-allegedly-used-humiliation-and-threats-to-drive-performance">Nvidia’s
+CEO Jensen Huang Allegedly Used Humiliation and Threats to Drive
+Performance</a></li>
+<li><a
+href="#nclt-disposes-dissolution-plea-for-zydus-wellness-former-subsidiary-naturell-india"
+id="toc-nclt-disposes-dissolution-plea-for-zydus-wellness-former-subsidiary-naturell-india">NCLT
+Disposes Dissolution Plea for Zydus Wellness’ Former Subsidiary Naturell
+India</a></li>
+<li><a href="#old-monks-rum-crisis-triggered-by-fssai-restrictions"
+id="toc-old-monks-rum-crisis-triggered-by-fssai-restrictions">Old Monk’s
+Rum Crisis Triggered by FSSAI Restrictions</a></li>
+<li><a
+href="#adani-energy-secures-2500-mw-renewable-power-supply-deal-with-west-bengal-discom"
+id="toc-adani-energy-secures-2500-mw-renewable-power-supply-deal-with-west-bengal-discom">Adani
+Energy Secures 2,500 MW Renewable Power Supply Deal with West Bengal
+Discom</a></li>
+<li><a
+href="#nclt-disposes-of-dissolution-petition-for-zydus-wellness-former-subsidiary-naturell-india"
+id="toc-nclt-disposes-of-dissolution-petition-for-zydus-wellness-former-subsidiary-naturell-india">NCLT
+Disposes of Dissolution Petition for Zydus Wellness’ Former Subsidiary
+Naturell India</a></li>
+<li><a
+href="#indias-manufacturing-rise-highlights-skill-gap-and-automation-needs"
+id="toc-indias-manufacturing-rise-highlights-skill-gap-and-automation-needs">India’s
+Manufacturing Rise Highlights Skill Gap and Automation Needs</a></li>
+<li><a href="#lahori-zeera-leads-indias-cumin-soda-surge"
+id="toc-lahori-zeera-leads-indias-cumin-soda-surge">Lahori Zeera Leads
+India’s Cumin Soda Surge</a></li>
+<li><a
+href="#ofbusiness-to-invest-rs-200-crore-in-andhra-pradesh-apparel-plant"
+id="toc-ofbusiness-to-invest-rs-200-crore-in-andhra-pradesh-apparel-plant">OfBusiness
+to Invest Rs 200 Crore in Andhra Pradesh Apparel Plant</a></li>
+<li><a
+href="#nvidias-1-trillion-market-value-drop-after-jensen-huangs-exit"
+id="toc-nvidias-1-trillion-market-value-drop-after-jensen-huangs-exit">Nvidia’s
+$1 Trillion Market Value Drop After Jensen Huang’s Exit</a></li>
+<li><a
+href="#dutch-court-blocks-byds-ti7-suv-in-eu-over-defender-design-infringement"
+id="toc-dutch-court-blocks-byds-ti7-suv-in-eu-over-defender-design-infringement">Dutch
+Court Blocks BYD’s Ti7 SUV in EU Over Defender Design
+Infringement</a></li>
+<li><a
+href="#indusind-bank-terminates-exceo-kathpalia-and-initiates-full-clawback"
+id="toc-indusind-bank-terminates-exceo-kathpalia-and-initiates-full-clawback">IndusInd
+Bank Terminates Ex‑CEO Kathpalia and Initiates Full Clawback</a></li>
+<li><a
+href="#honda-launches-new-hybrid-avancier-suv-shifts-focus-from-full-evs"
+id="toc-honda-launches-new-hybrid-avancier-suv-shifts-focus-from-full-evs">Honda
+Launches New Hybrid Avancier SUV, Shifts Focus from Full EVs</a></li>
+<li><a href="#nvidias-past-allegations-of-ceo-jensen-huangs-abuse"
+id="toc-nvidias-past-allegations-of-ceo-jensen-huangs-abuse">Nvidia’s
+Past Allegations of CEO Jensen Huang’s Abuse</a></li>
+</ul>
+</div>
+
+<div id="critique-of-u.s.-monetary-policy-and-its-impact-on-growth"
+class="section level2">
+<h2>Critique of U.S. Monetary Policy and Its Impact on Growth</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MOTILALOFS.html">MOTILALOFS</a>
+<code>TV18BRDCST</code></p>
+<p>The speaker blames the politically driven Federal Reserve for raising
+interest rates even when economic indicators are strong, arguing this
+hampers growth. Citing Alan Greenspan’s approach of cutting rates during
+good times, he contends that lower rates would boost credit, accelerate
+debt repayment, and enable U.S. GDP to rise to 15‑20% instead of the
+current 4%. He contrasts this with India’s lower rates and 7% growth,
+suggesting the U.S. could achieve similar or higher growth by adopting
+the lowest global interest rates. The segment ends with a CNBC‑TV18
+promotional plug</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/vKTvDzUYJo8"
+class="uri">https://youtu.be/vKTvDzUYJo8</a> 23:00 (191s) </em></p>
+</div>
+<div id="orbit8-media-appoints-priya-timori-as-growth-director"
+class="section level2">
+<h2>Orbit8 Media Appoints Priya Timori as Growth Director</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HTMEDIA.html">HTMEDIA</a></p>
+<p>Integrated marketing agency Orbit8 Media has hired Priya Timori as
+Director of Growth &amp; Partnerships to strengthen strategic
+partnerships, drive business development, and expand client
+relationships. Timori brings experience in enterprise sales, strategic
+account management, and technology-led solutions across APAC and EMEA,
+with a background in IT and Marketing from Maharshi Dayanand University
+and a focus on AI and business strategy. Her role will involve
+identifying growth opportunities, aligning integrated marketing
+capabilities with evolving brand needs, and fostering sustainable growth
+through a blend of commercial insight and human understanding</p>
+<p><em><a
+href="https://www.livemint.com/companies/people/who-is-priya-timori-orbit8-media-appoints-marketing-and-technology-professional-as-growth-director-11795281410760.html">livemint.com</a>
+23:00</em></p>
+</div>
+<div id="a-potential-global-tipping-point" class="section level2">
+<h2>2027: A Potential Global Tipping Point</h2>
+<p>The Economist’s “World Ahead 2027” warns that the year could see
+heightened geopolitical tensions—China targeting Taiwan, a possible
+U.S.–Iran conflict, and rising far‑right influence in France—while
+domestic politics in the US intensify after Democratic gains. Economic
+strains from high‑debt tech and government borrowing could pressure bond
+markets, and AI’s growth may boost cyber threats and energy use. Climate
+risks loom with record heat and El Niño‑driven extremes. Meanwhile,
+commercial space may finally lower launch costs, and consumer trends
+like weight‑loss drug‑driven “revenge shopping” could reshape markets.
+All forecasts are uncertain, but they highlight a year poised for major
+political, economic, technological, and environmental shifts</p>
+<p><em>NDTV: <a href="https://youtu.be/GvHnPDxlzuE"
+class="uri">https://youtu.be/GvHnPDxlzuE</a> 21:00 (363s) </em></p>
+</div>
+<div
+id="indias-market-rally-extends-largecap-and-banking-surge-amid-commodity-weakness"
+class="section level2">
+<h2>India’s Market Rally Extends: Large‑Cap and Banking Surge Amid
+Commodity Weakness</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.KALYANKJIL.html">KALYANKJIL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MUTHOOTFIN.html">MUTHOOTFIN</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.INDUSINDBK.html">INDUSINDBK</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.KOTAKBANK.html">KOTAKBANK</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.CANBK.html">CANBK</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HDFCBANK.html">HDFCBANK</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.PNB.html">PNB</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.VEDL.html">VEDL</a>
+<code>AVAILFC</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TITAN.html">TITAN</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MOTILALOFS.html">MOTILALOFS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TBZ.html">TBZ</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HINDZINC.html">HINDZINC</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.IDFCFIRSTB.html">IDFCFIRSTB</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.AUBANK.html">AUBANK</a></p>
+<p>The editors note a fourth consecutive week of gains in the Sensex and
+Nifty—the longest streak in five months—with the Nifty up 14% over four
+weeks and Bank Nifty climbing roughly 20% from recent lows. Large‑cap
+stocks, especially banks, are leading the rally; both private and PSU
+banks have posted 15‑30% gains, and valuations remain modest (e.g., HDFC
+Bank ~1.6 × earnings). Mid‑ and small‑caps lag behind. The panel is
+bullish on banking and financial services, cautiously optimistic on
+capital markets, and sees growth potential in real estate and digital
+consumer platforms. Conversely, commodities have suffered a sharp
+correction—metals, gold, silver, and copper are all down significantly
+due to slowing AI capex, higher US rates, and a strong dollar. Technical
+analysts view metals as oversold with possible short‑term pullbacks,
+while some see buying opportunities at current cheap valuations. The
+healthcare sector remains underweight due to regulatory concerns.
+Overall, the discussion highlights a strong equity rally driven by large
+caps and banks, tempered by broader commodity weakness and selective
+sector caution</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/kv9ZOQ9p1LQ"
+class="uri">https://youtu.be/kv9ZOQ9p1LQ</a> 21:00 (1224s) </em></p>
+</div>
+<div
+id="gokul-milk-union-hikes-buffalo-milk-price-by-rs-6-cow-milk-by-rs-4-per-litre-farmers-say-increase-inadequate"
+class="section level2">
+<h2>Gokul Milk Union hikes buffalo milk price by Rs 6, cow milk by Rs 4
+per litre; farmers say increase inadequate</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.PARAGMILK.html">PARAGMILK</a></p>
+<p>The Kolhapur District Cooperative Milk Producers’ Union raised
+selling prices of buffalo milk by Rs 6/L and cow milk by Rs 4/L, and
+procurement rates to producers by Rs 3/L and Rs 2/L respectively,
+effective Nov 21 for about 131 days. Chairman Rajesh Patil justified the
+move amid drought and rising feed costs. Farmers, however, argue the
+hikes don’t cover soaring cattle feed and fodder expenses, noting they
+receive Rs 63/L while milk sells for Rs 78/L, and claim the benefit
+favors the union more than producers. The decision was unanimously
+approved by all 25 directors, with monthly reviews planned</p>
+<p><em><a
+href="https://economictimes.indiatimes.com/industry/cons-products/food/gokul-hikes-buffalo-milk-price-by-rs-6-cow-milk-by-rs-4-per-litre-farmers-say-increase-inadequate/articleshow/136059491.cms">economictimes.indiatimes.com</a>
+21:00</em></p>
+</div>
+<div
+id="ihcls-400th-hotel-opens-in-bengaluru-boosting-krishna-gvk-partnership"
+class="section level2">
+<h2>IHCL’s 400th Hotel Opens in Bengaluru, Boosting Krishna GVK
+Partnership</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TAJGVK.html">TAJGVK</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.INDHOTEL.html">INDHOTEL</a></p>
+<p>Indian Hotels Company (IHCL) has launched Taj Yelahanka, a 256-key
+luxury hotel in North Bengaluru, marking its 400th operating property
+and the seventh joint venture with Krishna GVK Luxury Hotels. The hotel
+features 256 rooms, three dining venues, a rooftop bar, heated pool,
+fitness centre, and a spa, expanding IHCL’s presence in the city’s
+emerging growth corridor. Krishna GVK aims to grow its portfolio to over
+2,200 keys, pursuing both organic growth and acquisitions in major
+metros and leisure destinations like Goa</p>
+<p><em><a
+href="https://www.livemint.com/companies/news/ihcl-marks-400-hotel-milestone-with-taj-yelahanka-deepens-krishna-gvk-partnership-11795277914880.html">livemint.com</a>
+21:00</em></p>
+</div>
+<div
+id="dipam-secretary-arunish-chawla-discusses-mahanadi-coal-ipo-secl-listing-and-disinvestment-plans"
+class="section level2">
+<h2>DIPAM Secretary Arunish Chawla Discusses Mahanadi Coal IPO, SECL
+Listing, and Disinvestment Plans</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.GALLANTT.html">GALLANTT</a>
+<code>EASTSILK</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TENNIND.html">TENNIND</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.IDBI.html">IDBI</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.AXISBANK.html">AXISBANK</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MIDHANI.html">MIDHANI</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.COALINDIA.html">COALINDIA</a></p>
+<p>In a CNBC TV18 interview, DIPAM Secretary Arunish Chawla explained
+the rationale behind the Mahanadi Coalfields IPO, highlighting its
+strong financials, dividend yield, and the need for capital to fund
+clean‑coal technology, mechanisation, and gasification projects. He
+noted the IPO’s price band (₹129‑₹136) and the 10% OFS to Coal India,
+with a 75% lock‑in period and additional 15% for future capex. Chawla
+outlined broader disinvestment targets: ₹80 billion in capital receipts
+this fiscal year, having already raised ₹62 billion via OFS, and
+upcoming listings such as the south‑eastern coalfield and IIFCL.
+Regarding IDBI Bank, he described the three‑stage restructuring, the
+competitive bidding process, and the role of the RBI in final approval,
+assuring employee benefits will be protected. He affirmed the
+government’s continued appetite for privatization, citing recent
+successes (Air India, Nilanchal Ispat, Ferroscrap, IMPCL) and stressing
+a public‑private partnership model. Finally, he projected dividend
+receipts of ₹75 billion, with ₹20 billion already secured, aiming to
+meet the target by March despite oil‑revenue challenges</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/Eysw86angVc"
+class="uri">https://youtu.be/Eysw86angVc</a> 20:00 (1631s) </em></p>
+</div>
+<div id="optimist-leverages-indigenous-tech-to-challenge-ac-giants"
+class="section level2">
+<h2>Optimist Leverages Indigenous Tech to Challenge AC Giants</h2>
+<p>Indian start‑up Optimist has spent 2.5 years developing homegrown
+cooling technology tailored to the country’s hot, humid climate.
+Launching its first model, Optimist A, in June, the company has revamped
+heat exchangers and control logic to boost energy efficiency and cut
+electricity‑driven operating costs, which account for 80‑85% of an AC’s
+lifetime expense. Founder emphasizes that breakthrough innovation is
+essential to compete with established multinational players, and the
+firm plans further product developments that may take three to four
+years to bring to market</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/companies/optimist-bets-on-indigenous-technology-to-take-on-established-ac-players/article71729263.ece">thehindubusinessline.com</a>
+20:00</em></p>
+</div>
+<div id="lakshmi-venu-demands-partition-of-tvs-family-assets-amid-feud"
+class="section level2">
+<h2>Lakshmi Venu Demands Partition of TVS Family Assets Amid Feud</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TVSHLTD.html">TVSHLTD</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TVSELECT.html">TVSELECT</a>
+<code>ASHIKA</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TVSMOTOR.html">TVSMOTOR</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SUNCLAY.html">SUNCLAY</a></p>
+<p>Lakshmi Venu has served a formal partition notice on her father,
+Venu Srinivasan, invoking the Hindu Succession Act’s equal‑rights
+provisions for daughters. She alleges that the family’s joint
+assets—covering TVS Holdings, TVS Motor, and related businesses—have
+been disproportionately allocated to her brother Sudarshan, with no
+proper valuation or settlement despite an alleged 2024 MOU that,
+according to senior advocate Ariyma Sundaram, dealt only with
+management, trademarks and non‑compete clauses, not asset division.
+Sundaram explains that under Indian law co‑possession property belongs
+equally to all co‑owners, including daughters, and that the patriarch’s
+fiduciary duty requires an equitable distribution. With internal
+negotiations stalled for over two years, the notice serves as a
+pre‑litigation step; if unresolved, a partition suit may be filed,
+invoking precedents where courts have upheld daughters’ equal shares in
+ancestral property. The case highlights the clash between management
+control and ownership rights within a prominent business family</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/T9FWc8a-X-U"
+class="uri">https://youtu.be/T9FWc8a-X-U</a> 19:00 (1642s) </em></p>
+</div>
+<div id="boardroom-tensions-over-tata-sons-listing-and-leadership"
+class="section level2">
+<h2>Boardroom Tensions Over Tata Sons Listing and Leadership</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BCG.html">BCG</a>
+<code>TATACAP</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.NSIL.html">NSIL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.DSSL.html">DSSL</a></p>
+<p>Tata Sons’ Thursday board meeting will spotlight a clash between Tata
+Trusts chairman Noel Tata and other directors over a proposed public
+listing, the reappointment of chairman N. Chandrasekaran for a third
+term, and a restructuring plan to provide liquidity to the Shapoorji
+Pallonji Group. The dispute also involves the validity of September 17
+meeting minutes and demands for audio‑video recordings of that session
+and the Nomination and Remunerement Committee meeting. While Noel Tata
+opposes a listing and pushes a merger‑based restructuring to sidestep
+RBI regulations, management leans toward complying with the RBI’s
+directive to list the company. The agenda includes the quarterly review,
+a presentation on the Agratas battery venture, and discussions on RBI’s
+latest communication</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/companies/frictions-come-to-the-fore-as-tata-sons-board-meets-thursday/article71728980.ece">thehindubusinessline.com</a>
+19:00</em></p>
+</div>
+<div id="pm-modi-inaugurates-4280crore-nitish-setu-in-bihar"
+class="section level2">
+<h2>PM Modi Inaugurates 4,280‑Crore Nitish Setu in Bihar</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TVVISION.html">TVVISION</a></p>
+<p>PM Modi inaugurated the massive 4,280‑crore Nitish Setu bridge in
+Bihar, a key component of the Ganga Project designed to enhance regional
+connectivity, as reported by CNBC TV18</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/T0usvQlIB4w"
+class="uri">https://youtu.be/T0usvQlIB4w</a> 18:03 (180s) </em></p>
+</div>
+<div
+id="rbi-governor-urges-banks-to-prioritize-smallbusiness-lending-for-wider-economic-impact"
+class="section level2">
+<h2>RBI Governor Urges Banks to Prioritize Small‑Business Lending for
+Wider Economic Impact</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MAHABANK.html">MAHABANK</a></p>
+<p>RBI Governor Sanjay Malhotra highlighted that lending Rs 1,000 crore
+to small and micro enterprises yields vastly greater socio‑economic
+benefits than a single large loan. Speaking at a Bank of Maharashtra
+event in Pune, he emphasized inclusive development, financial and
+digital literacy, and cautioned against fraud. He also promoted digital
+banking with responsible use and announced ongoing financial inclusion
+camps across India until year‑end</p>
+<p><em><a
+href="https://economictimes.indiatimes.com/industry/banking/finance/rbi-governor-sanjay-malhotra-calls-for-increased-small-business-lending-to-boost-economic-growth/articleshow/136058184.cms">economictimes.indiatimes.com</a>
+18:03</em></p>
+</div>
+<div
+id="union-government-joins-rbi-and-yes-bank-in-supreme-court-review-of-at1-bond-writeoff"
+class="section level2">
+<h2>Union Government Joins RBI and Yes Bank in Supreme Court Review of
+AT‑1 Bond Write‑Off</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.YESBANK.html">YESBANK</a></p>
+<p>The Union has filed a review petition with the Supreme Court,
+aligning with the RBI and Yes Bank to contest the court’s decision that
+annulled the Rs 8,415 crore write‑off of 81 additional tier‑1 bonds of
+Yes Bank. The dispute stems from the 2020 reconstruction of Yes Bank,
+where the administrator’s write‑off—later deemed unauthorized after the
+final scheme’s approval—was struck down by the Supreme Court. The
+combined challenge by the Centre, regulator, and the bank marks a new
+phase in a high‑stakes legal battle with potential repercussions for the
+bank’s finances, bondholders, and broader regulatory practices</p>
+<p><em>NDTV: <a href="https://youtu.be/Ru_3mwGEpLk"
+class="uri">https://youtu.be/Ru_3mwGEpLk</a> 18:00 (121s) </em></p>
+</div>
+<div id="bagheera-at1-indias-new-vehiclemounted-longrange-atgm-system"
+class="section level2">
+<h2>Bagheera AT1: India’s New Vehicle‑Mounted Long‑Range ATGM
+System</h2>
+<p><code>TANAA</code></p>
+<p>Adani Defence &amp; Aerospace demonstrated its Bagheera AT1, a 4×4
+vehicle‑mounted anti‑tank guided missile system, at Rajasthan’s Pokhran
+ranges. The system features an 8 km engagement range, laser‑beam‑riding
+guidance resistant to jamming, dual‑missile tandem firing to defeat
+active protection systems, day‑and‑night thermal/TV sights, and a
+shoot‑and‑move capability with a 12‑missile load (4 ready, 8 reloads).
+The NCNC trial, witnessed by senior Army officials, also showed
+aerial‑target engagement. Bagheera AT1 aims to augment India’s
+anti‑armor inventory, reduce reliance on imports, and underscore the
+growing role of private firms in the nation’s defence manufacturing
+sector</p>
+<p><em><a
+href="https://www.livemint.com/companies/news/what-is-bagheera-at1-adani-defence-aerospace-tests-atgm-system-in-rajasthan-check-capabilities-specifications-11795269956004.html">livemint.com</a>
+18:00</em></p>
+</div>
+<div
+id="highreturn-vs-lowvolatility-mutual-funds-which-is-right-for-you"
+class="section level2">
+<h2>High‑Return vs Low‑Volatility Mutual Funds: Which Is Right for
+You</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HDFCBANK.html">HDFCBANK</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.PARAGMILK.html">PARAGMILK</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.AFSL.html">AFSL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ITI.html">ITI</a></p>
+<p>In a dialogue between host Alex and advisor Harsh Kumar, the
+conversation uses the hype around GTA VI to illustrate that popular
+“best” choices aren’t automatically suitable for everyone—especially in
+investing. They explain why chasing recent high returns (high‑return
+funds) can be misleading, emphasizing that past performance doesn’t
+guarantee future results. The core lesson is to focus on inputs
+(economy, inflation, growth) and risk, not just output. Standard
+deviation is introduced as a simple, comparable measure of volatility,
+with analogies (Rahul Dravid vs Virat Kohli) to show how low‑volatility
+funds offer steadier, less stressful returns, while high‑return funds
+can produce large swings.</p>
+<p>The discussion moves to fund‑level versus fund‑house risk, noting
+that fund‑house processes, liquidity management, and adherence to
+mandates matter more than isolated manager talent, especially given high
+turnover of fund managers and CIOs. They highlight the importance of
+robust in‑house research, integrity, and institutionalized processes
+over relying on star managers or short‑term rankings.</p>
+<p>Finally, they stress that investors should match fund volatility to
+their personal risk tolerance, diversify across asset classes and
+styles, and adopt a long‑term, process‑driven framework rather than
+picking funds solely on recent returns or star ratings. The episode ends
+with a call for listeners to share feedback and topics for future
+shows</p>
+<p><em>NDTV: <a href="https://youtu.be/5xUJmCLRTs8"
+class="uri">https://youtu.be/5xUJmCLRTs8</a> 17:00 (1534s) </em></p>
+</div>
+<div
+id="ultraviolette-x47-venom-byd-denza-d9-tata-aria-review-overdrive-highlights"
+class="section level2">
+<h2>Ultraviolette X‑47 Venom, BYD Denza D9 &amp; Tata Aria Review –
+Overdrive Highlights</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TATAMOTORS.html">TATAMOTORS</a></p>
+<p>The Overdrive episode reviews three new Indian releases. The
+Ultraviolette X‑47 Venom gets a 100 V electrical architecture, lighter
+components, 40 PS output, faster charging (up to 20 min for 20‑80 % with
+the upcoming Supernova charger), a 7‑inch touchscreen with 30 GB
+storage, and improved range and handling, shedding ~17 kg over the
+previous X‑47. BYD’s luxury Denza brand debuts in India with the D9
+(≈₹90 L) – a 5‑meter‑long, 115 kWh blade‑battery SUV delivering 462 PS,
+345 Nm, opulent rear‑seat features, massive cargo capacity (up to
+2,310 L), and premium tech, plus the Z9 GT sedan (≈₹1.57 Cr) offering
+1,100 PS, 1,200 Nm, a 122 kWh battery and 670 km range. Tata’s new Aria
+(formerly Aries) sedan aims to fill the sub‑4 m segment with a sleek
+design, 419 L boot, rear AC vents, fabric‑Piano‑black interior, and a
+modest 3‑cylinder engine that’s adequate for city driving but noisy on
+highways; it offers both manual and AMT options and competes against
+Tata’s own Desire/Amaze line rather than larger rivals. Overall, the
+X‑47 Venom shows significant EV‑motorcycle upgrades, Denza brings
+high‑end electric luxury to the Indian market, and Tata’s Aria delivers
+value‑focused practicality with modest performance</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/-3HZ4AQuo5E"
+class="uri">https://youtu.be/-3HZ4AQuo5E</a> 17:00 (1335s) </em></p>
+</div>
+<div id="hero-motocorp-wins-tribunal-relief-on-rs-27-crore-tax-demand"
+class="section level2">
+<h2>Hero MotoCorp Wins Tribunal Relief on Rs 27 crore Tax Demand</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HEROMOTOCO.html">HEROMOTOCO</a></p>
+<p>The Income Tax Appellate Tribunal granted Hero MotoCorp relief on an
+outstanding tax demand of about Rs 27 crore covering assessment years
+2013‑14 to 2017‑18 and 2019‑20. The amount is the balance after earlier
+reductions by the Commissioner of Income Tax (Appeals). The dispute
+originated from reassessment orders and a Rs 604.87 crore demand
+(tax + interest) issued in March 2024, later reduced to Rs 177.96 crore,
+then to Rs 27 crore. Hero MotoCorp’s FY26 report states no provision is
+needed for this demand, and the tribunal order has no quantified impact
+on earnings or cash flow</p>
+<p><em><a
+href="https://economictimes.indiatimes.com/industry/auto/auto-news/hero-motocorp-gets-tribunal-relief-on-rs-27-crore-income-tax-demand/articleshow/136056677.cms">economictimes.indiatimes.com</a>
+17:00</em></p>
+</div>
+<div
+id="retired-boeing-737-200-transformed-into-training-platform-in-india"
+class="section level2">
+<h2>Retired Boeing 737-200 Transformed into Training Platform in
+India</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MROTEK.html">MRO-TEK</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ABMINTLLTD.html">ABMINTLLTD</a></p>
+<p>PROMQT MRO relocated a decommissioned Boeing 737‑200 from Kolkata to
+Bengaluru over three months, restoring it as “Phoenix” for Bangalore
+International Airport’s aircraft recovery training. The turnkey project
+involved dismantling, heavy‑haul logistics, reassembly, repainting and
+cabin refurbishment, creating a full‑scale, sustainable training
+platform in partnership with BIAL and German specialist KUNZ</p>
+<p><em><a
+href="https://economictimes.indiatimes.com/industry/transportation/airlines-/-aviation/retired-boeing-737-200-moved-from-kolkata-to-bengaluru-for-aircraft-recovery-training/articleshow/136056648.cms">economictimes.indiatimes.com</a>
+17:00</em></p>
+</div>
+<div
+id="supreme-court-clears-bike-taxis-in-karnataka-boosting-rapidos-expansion-plans"
+class="section level2">
+<h2>Supreme Court Clears Bike Taxis in Karnataka, Boosting Rapido’s
+Expansion Plans</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.NDTV.html">NDTV</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.OLAELEC.html">OLAELEC</a></p>
+<p>The Supreme Court dismissed Karnataka’s appeal against a high court
+order, allowing bike‑taxi services like Rapido, Ola, Uber and Moto to
+operate statewide under registration and safety regulations. Co‑founder
+Pawan Guntupalli hailed the verdict as a constitutional affirmation of
+two‑wheelers as bike taxis, emphasizing safety, job creation and
+regulatory clarity. He outlined Rapido’s plan to swiftly register,
+obtain permits and expand beyond major cities to rural areas,
+positioning bike taxis as a first‑ and last‑mile solution that
+complements existing transport, eases traffic congestion, and can
+generate millions of jobs across India</p>
+<p><em>NDTV: <a href="https://youtu.be/qSyILwGVu74"
+class="uri">https://youtu.be/qSyILwGVu74</a> 16:07 (424s) </em></p>
+</div>
+<div
+id="allegations-of-abuse-and-harassment-against-nvidia-founder-jensen-huang"
+class="section level2">
+<h2>Allegations of Abuse and Harassment Against Nvidia Founder
+Jensen Huang</h2>
+<p>Recent reports cite a 2007 California lawsuit in which former Nvidia
+employees claim Huang threatened, verbally abused, and made sexually
+explicit remarks toward staff. The claims were part of
+wrongful‑termination and discrimination suits filed by ex‑lawyer Stephen
+Pettigrew and HR executive Michael Winston, both of whom say they were
+fired after raising concerns. Nvidia settled the disputes confidentially
+in 2009. Huang, who resigned amid unrelated personal scandals, has
+denied the allegations, calling them false and decades old. A
+Bloomberg‑cited spokesperson echoed this denial, while Nvidia has not
+issued a comment on the new resurfacing of the claims</p>
+<p><em><a
+href="https://www.livemint.com/companies/news/jensen-huang-threatened-nvidia-employees-and-made-sexual-remarks-new-claims-surfaced-against-ex-ceo-11795267299390.html">livemint.com</a>
+16:07</em></p>
+</div>
+<div id="pm-modi-addresses-iit-kharagpur-platinum-jubilee"
+class="section level2">
+<h2>PM Modi Addresses IIT Kharagpur Platinum Jubilee</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MOTILALOFS.html">MOTILALOFS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TVVISION.html">TVVISION</a></p>
+<p>Prime Minister Narendra Modi visited IIT Kharagpur for its 75‑year
+platinum jubilee, interacting with 75 students symbolizing the
+institute’s legacy. He highlighted the university’s historic role, its
+upcoming Doctor of Medicine program, and the broader government
+initiative to engage youth and promote India’s development vision, Vixit
+Bharat 2047. The visit is part of a series of campus engagements aimed
+at connecting with the younger generation and fostering innovation
+across the nation</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/0hP8MHhcAok"
+class="uri">https://youtu.be/0hP8MHhcAok</a> 14:02 (1442s) </em></p>
+</div>
+<div id="patnajali-ghee-batch-faces-safety-ban-in-mp"
+class="section level2">
+<h2>Patna​jali Ghee Batch Faces Safety Ban in MP</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.PATANJALI.html">PATANJALI</a></p>
+<p>Patanjali Foods disclosed that Madhya Pradesh’s food safety authority
+has barred the sale of a specific cow‑ghee batch after a sample failed
+to meet the Food Safety and Standards Act, 2006. The company plans to
+have the sample retested and may appeal the order, asserting that the
+issue is limited to that batch and will not materially affect its
+operations. This follows a recent Maharashtra FDA seizure of
+2,279 litres of Patanjali ghee from a distributor, which the firm
+clarified was a regulator‑initiated sample collection, not a direct
+finding of adulteration</p>
+<p><em><a
+href="https://www.livemint.com/companies/news/patanjali-foods-faces-fresh-cow-ghee-safety-action-as-madhya-pradesh-bans-sale-of-one-batch-details-inside-11795268582196.html">livemint.com</a>
+14:02</em></p>
+</div>
+<div id="trump-highlights-bank-outages-and-outdated-air-traffic-system"
+class="section level2">
+<h2>Trump Highlights Bank Outages and Outdated Air Traffic System</h2>
+<p>The speaker explains that recent bank and credit‑card service
+disruptions are isolated incidents caused by routine upgrades, not a
+coordinated crisis, and reassures that banks will resolve them. He then
+shifts to criticize the 55‑year‑old air traffic control infrastructure,
+calling it obsolete yet safe, and urges Congress to fund a modern
+replacement, noting increased legislative support after recent
+events</p>
+<p><em>NDTV: <a href="https://youtu.be/SHSuJnfLp60"
+class="uri">https://youtu.be/SHSuJnfLp60</a> 13:46 (107s) </em></p>
+</div>
+<div id="ashok-leyland-to-set-up-truck-plant-in-singur"
+class="section level2">
+<h2>Ashok Leyland to Set Up Truck Plant in Singur</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ASHOKLEY.html">ASHOKLEY</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TATAMOTORS.html">TATAMOTORS</a></p>
+<p>Union Minister Sukanta Majumdar announced that Ashok Leyland will
+establish a heavy‑vehicle manufacturing unit in Singur, with work to
+start soon. The move aims to revive industrialisation at the site of the
+abandoned Tata Nano project, countering past state‑government failures.
+While the BJP highlights this as a symbol of industrial revival, details
+on investment, jobs, and timelines remain undisclosed. The announcement
+follows earlier cautions by West Bengal CM Suvendu Adhikari and reflects
+ongoing political competition over the region’s economic development</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/companies/ashok-leyland-truck-plant-to-be-set-up-in-singur-work-to-begin-soon-sukanta-majumdar/article71728360.ece">thehindubusinessline.com</a>
+13:46</em></p>
+</div>
+<div
+id="regulatory-reforms-and-fii-flows-insights-from-manishi-rai-chaudhary"
+class="section level2">
+<h2>Regulatory Reforms and FII Flows: Insights from Manishi Rai
+Chaudhary</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.5PAISA.html">5PAISA</a></p>
+<p>Manishi Rai Chaudhary, CEO of MR Capital Partners, argues that SEBI’s
+proposed rollback of additional FPI disclosure requirements will reduce
+administrative friction and align India with global standards, making
+the market more attractive to foreign investors. He notes that easing
+the 50,000‑crore exposure rule will benefit large funds and hedge funds,
+but regulatory unpredictability—evident in frequent policy flips like
+UBO and capital gains taxes—remains a concern. While regulatory friction
+contributed modestly to the $60‑plus bn outflows over the past two
+years, broader macro factors such as a shift to developed markets and
+weaker earnings estimates were the primary drivers. Improved earnings
+outlooks and a stable policy narrative could help reverse the outflow
+trend</p>
+<p><em>NDTV: <a href="https://youtu.be/Wqx49NqCt-s"
+class="uri">https://youtu.be/Wqx49NqCt-s</a> 12:44 (474s) </em></p>
+</div>
+<div
+id="adani-defences-bagheera-at1-antitank-missile-system-successfully-tested-at-pokhran"
+class="section level2">
+<h2>Adani Defence’s Bagheera AT1 anti‑tank missile system successfully
+tested at Pokhran</h2>
+<p><code>TANAA</code></p>
+<p>The company demonstrated its vehicle‑mounted Bagheera AT1 anti‑tank
+guided missile on a 4×4 armoured platform, hitting armoured and aerial
+targets up to 8 km (potentially 10 km) using laser beam‑riding guidance.
+The system can fire a two‑missile salvo to defeat active protection
+systems, carries four ready missiles plus eight reloads, and supports
+day‑and‑night operations. The trial, observed by senior Army, DMA and
+MoD officials on 20 Nov 2026, was conducted under a
+No‑Cost‑No‑Commitment arrangement, highlighting India’s push to
+indigenously modernise its anti‑tank capabilities and reduce reliance on
+imports</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/companies/adani-defence-successfully-tests-vehicle-mounted-anti-tank-missile-system-at-pokhran/article71727744.ece">thehindubusinessline.com</a>
+12:44</em></p>
+</div>
+<div id="trumps-views-on-india-interest-rates-and-global-oil-policy"
+class="section level2">
+<h2>Trump’s Views on India, Interest Rates, and Global Oil Policy</h2>
+<p><code>TV18BRDCST</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MOTILALOFS.html">MOTILALOFS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TEAMGTY.html">TEAMGTY</a></p>
+<p>The speaker praises India’s low interest rates and 7% GDP growth,
+claims that India will soon stop buying Russian oil, and argues that the
+U.S. should maintain the world’s lowest interest rates to boost its own
+GDP dramatically. He criticizes current U.S. monetary policy for raising
+rates despite strong economic numbers, suggests a reversal could yield
+14‑20% growth, and references past U.S. diplomatic successes while
+expressing frustration over ongoing conflicts and the perceived
+obstacles between leaders. The monologue also includes a promotional
+plug for CNBC TV18</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/LskdlUTY7uc"
+class="uri">https://youtu.be/LskdlUTY7uc</a> 11:52 (323s) </em></p>
+</div>
+<div
+id="rockwell-automation-acquires-austrias-agilox-to-expand-amr-portfolio"
+class="section level2">
+<h2>Rockwell Automation Acquires Austria’s AGILOX to Expand AMR
+Portfolio</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.CRAFTSMAN.html">CRAFTSMAN</a></p>
+<p>Rockwell Automation announced the acquisition of Austrian autonomous
+mobile robot maker AGILOX at its Automation Fair in Boston, aiming to
+more than double its AMR business and create a best‑in‑class
+material‑movement platform by integrating AGILOX’s AI‑driven robots with
+Rockwell’s OTTO technology. The deal, highlighted during the event’s
+“Future in Focus” theme, underscores Rockwell’s strategy to advance
+production logistics from automation to full autonomy</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/companies/rockwell-automation-to-acquire-agilox-to-boost-autonomous-mobile-robots-business/article71728359.ece">thehindubusinessline.com</a>
+11:52</em></p>
+</div>
+<div id="indias-cabbooking-apps-fined-for-tip-darkpatterns"
+class="section level2">
+<h2>India’s Cab‑Booking Apps Fined for “Tip” Dark‑Patterns</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.OLAELEC.html">OLAELEC</a></p>
+<p>India’s consumer watchdog, the Central Consumer Protection Authority,
+fined Ola and Rapido ₹10 lakh each for prompting passengers to add
+“tips” or “add‑ons” before a ride is confirmed, effectively turning cab
+booking into a live auction. The apps suggested that higher tips
+increased the chance of driver acceptance, but data showed acceptance
+rates were lower when tips were added. Rapido’s UI used green/red cues
+to steer users toward higher payments, constituting “confirm shaming”
+and “interface interference.” Regulators demanded proof that the extra
+amount went fully to drivers, which Ola failed to provide. The fines are
+modest relative to revenues, but the platforms are now ordered to stop
+such pre‑ride payment prompts, highlighting concerns over app‑driven
+price manipulation and power imbalances between riders and ride‑hailing
+services</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/fIuSV5Pc82g"
+class="uri">https://youtu.be/fIuSV5Pc82g</a> 11:30 (436s) </em></p>
+</div>
+<div
+id="dyavol-x-teams-up-with-golden-goose-for-first-physical-retail-launch"
+class="section level2">
+<h2>DYAVOL X Teams Up with Golden Goose for First Physical Retail
+Launch</h2>
+<p><code>GOLDENTOBC</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HEALTHX.html">HEALTHX</a></p>
+<p>Luxury lifestyle brand DYAVOL X, co‑founded by Shah Rukh Khan and
+Aryan Khan, partners with Italian label Golden Goose to debut an
+exclusive sneaker and streetwear collection in Golden Goose stores
+across India. The initial drop launches on 24 Nov 2026, featuring
+reimagined Super‑star sneakers in three unisex colourways, a
+charcoal‑grey workwear jacket, tees, hoodies, and accessories, all
+blending Golden Goose craftsmanship with DYAVOL X’s aesthetic. A second
+release follows in early 2027, and pieces will appear in Shah Rukh
+Khan’s upcoming film “King</p>
+<p><em><a
+href="https://www.livemint.com/companies/news/shah-rukh-khan-aryan-khans-d-yavol-x-enters-physical-retail-with-golden-goose-partnership-11795265933833.html">livemint.com</a>
+11:30</em></p>
+</div>
+<div
+id="human-labs-47-m-series-a-fuels-rapid-global-expansion-in-physical-ai-data-infrastructure"
+class="section level2">
+<h2>Human Labs’ $47 M Series A Fuels Rapid Global Expansion in Physical
+AI Data Infrastructure</h2>
+<p><code>FRONTSP</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HALEOSLABS.html">HALEOSLABS</a></p>
+<p>Human Labs, founded by Manish Agarwal, closed a $47 million Series A
+(including $26 M equity led by Axel and $21 M venture debt) after
+hitting $50 M ARR within six months across 20+ countries. The company
+captures human task data to create training‑ready datasets for robots,
+selling high‑quality intelligence and deployment services to robotics
+and foundation‑model firms. Their addressable market is a $10 B physical
+AI data infrastructure space, with roughly 50‑60 % currently viable.
+Early revenue comes mainly from the US, Europe, and LATAM, while India
+serves as a playbook market for scaling operations. Human Labs
+emphasizes consent‑driven data collection, sees a hybrid future where
+humans supervise multiple robot arms, and aims for $1 B annual revenue,
+acknowledging the need for further milestones and capital to reach that
+scale</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/FMjf1oJYzrE"
+class="uri">https://youtu.be/FMjf1oJYzrE</a> 09:30 (506s) </em></p>
+</div>
+<div
+id="titan-targets-500-watch-stores-by-2030-as-premium-segment-booms"
+class="section level2">
+<h2>Titan targets 500 watch stores by 2030 as premium segment booms</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TITAN.html">TITAN</a></p>
+<p>Titan’s Helix and Helix Luxe chains are expanding rapidly, adding
+30‑40 new stores annually and aiming for 500 total outlets by 2030,
+including 40‑50 luxury boutiques. Two new Helix Luxe stores opened in
+Delhi‑NCR, bringing the luxury count to 16, with a goal of 25‑30 by
+year‑end. Helix grew 51% and Helix Luxe 95% in H1 FY, capitalising on
+strong demand for watches above ₹25,000. Helix Luxe offers ₹50,000‑₹5 
+lakh models and has secured exclusive ties with nine international
+brands, positioning the brands to capture the up‑trading trend in
+India’s premium watch market</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/companies/titan-looks-to-ramp-up-watch-retail-network-to-500-stores/article71728364.ece">thehindubusinessline.com</a>
+09:30</em></p>
+</div>
+<div
+id="usindia-strategic-outlook-trade-deal-geopolitics-and-the-ai-surge"
+class="section level2">
+<h2>US‑India Strategic Outlook: Trade Deal, Geopolitics, and the AI
+Surge</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.AMDIND.html">AMDIND</a></p>
+<p>Mukesh Shagi, president of the U.S.–India Strategic Partnership
+Forum, discusses how recent “power‑trial” talks among the U.S., China
+and Russia ease pressure on India by keeping diplomatic channels open
+with Russia and Iran, while the Ukraine and Middle‑East conflicts remain
+costly for India’s oil and LPG imports. He argues the Trump
+administration is unlikely to rush a U.S.–India trade pact; tariff
+levels (10‑18 %) are being re‑evaluated amid concerns over U.S. consumer
+prices and the pending Section 301 investigation. From India’s side, the
+status‑quo of preferential tariffs is preferable while trade continues
+to grow. Shagi highlights the rise of Global Capability Centers (GCCs)
+and data‑center investments in India, emphasizing the country’s massive
+data pool and skilled talent as drivers of higher‑value activities
+beyond simple labor arbitrage. He warns Indian retail investors to be
+cautious about the AI “bubble,” noting massive U.S. capital inflows into
+firms like Anthropic and OpenAI, but stresses that returns may take
+10‑15 years. Finally, he projects steady U.S.–India partnership through
+2027, buoyed by India’s 8 % growth, expanding purchasing power, and a
+talent shortage in the U.S. that makes India an attractive hub for
+innovation, manufacturing, and defense collaborations</p>
+<p><em>NDTV: <a href="https://youtu.be/8Hq46WBWhQQ"
+class="uri">https://youtu.be/8Hq46WBWhQQ</a> 09:00 (1517s) </em></p>
+</div>
+<div
+id="ashok-leyland-to-set-up-truck-plant-in-singur-reviving-industrial-hopes"
+class="section level2">
+<h2>Ashok Leyland to Set Up Truck Plant in Singur, Reviving Industrial
+Hopes</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ASHOKLEY.html">ASHOKLEY</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TATAMOTORS.html">TATAMOTORS</a></p>
+<p>Union Minister Sukanta Majumdar announced that Ashok Leyland will
+establish a heavy‑vehicle manufacturing plant in Singur, West Bengal,
+with work to begin soon. The move follows Chief Minister
+Suvendu Adhikari’s earlier talks with the company and aims to restore
+Singur’s industrial image after the Tata Nano project’s collapse. No
+details on investment, jobs, or timeline have been released. Majumdar
+also blamed previous state governments for missed industrial
+opportunities, especially in semiconductors, and highlighted the
+political significance of reviving Singur under the BJP‑led central
+government</p>
+<p><em><a
+href="https://economictimes.indiatimes.com/industry/auto/auto-news/ashok-leyland-to-set-up-truck-plant-in-west-bengals-singur-says-union-minister-sukanta-majumdar/articleshow/136053797.cms">economictimes.indiatimes.com</a>
+09:00</em></p>
+</div>
+<div
+id="boba-bhai-secures-18-million-series-b-to-accelerate-expansion-and-new-brands"
+class="section level2">
+<h2>Boba Bhai Secures $18 Million Series B to Accelerate Expansion and
+New Brands</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BMWVENTLTD.html">BMWVENTLTD</a></p>
+<p>Bengaluru‑based Boba Bhai raised $18 M in a Series B round led by
+Left Lane Capital, Big Capital and existing investors, after a ₹40 cr
+seed round in March. The valuation wasn’t disclosed but is higher than
+the previous round. The company, now with 120 stores and over 300,000
+monthly orders, posted FY26 revenue of ₹68 cr and an ARR of about
+₹150 cr, targeting FY27 revenue of ₹160‑170 cr. Plans include scaling to
+150‑160 outlets by FY27 and 650‑700 outlets within three years,
+expanding beyond Tier‑1 cities into Tier‑2/3 markets. Funds will fuel
+aggressive store roll‑out, launch of new brands under Boba Bhai Ventures
+(e.g., Oreco Mexican Kitchen), team building, technology upgrades, and
+customer acquisition. About 40 % of sales come from walk‑ins (most
+profitable) and 60 % from delivery/quick‑commerce. Repeat‑buyer rate is
+48 %. Bubble tea drives foot traffic (40 % of volume) while food
+accounts for 60 % of revenue. The company sees potential for
+international expansion in the next 12 months after consolidating the
+Indian market. The name “Boba Bhai” blends bubble‑tea (“boba”) with the
+Indian slang “bhai” to reflect a home‑grown, youth‑friendly brand</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/dlCVffbvYjM"
+class="uri">https://youtu.be/dlCVffbvYjM</a> 08:30 (423s) </em></p>
+</div>
+<div
+id="youtube-nears-3-billion-settlement-with-us-school-districts-over-mentalhealth-claims"
+class="section level2">
+<h2>YouTube Nears $3 Billion Settlement with US School Districts Over
+Mental‑Health Claims</h2>
+<p>Google‑owned YouTube has reached an agreement in principle to pay
+roughly $3 billion to thousands of U.S. school districts alleging the
+platform’s addictive design harms students’ mental health. The deal,
+contingent on district sign‑ups, also includes new safeguards for teen
+users. It follows a wave of litigation targeting social‑media firms for
+similar claims, including a recent $18 billion Meta settlement, and aims
+to avert broader legal battles while addressing schools’ costs for
+counseling and mental‑health services. Earlier, YouTube paid just over
+$2 million to a Kentucky district and provided training, while other
+platforms settled for millions. The settlement reflects mounting
+scrutiny of social‑media’s impact on youth</p>
+<p><em><a
+href="https://www.livemint.com/companies/news/youtube-faces-3-billion-payout-to-us-schools-over-claims-of-harming-students-mental-health-11795258515140.html">livemint.com</a>
+08:30</em></p>
+</div>
+<div
+id="bloom-secures-75-million-funding-from-kedaara-capital-to-accelerate-techdriven-expansion"
+class="section level2">
+<h2>Bloom Secures $75 Million Funding from Kedaara Capital to Accelerate
+Tech‑Driven Expansion</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.5PAISA.html">5PAISA</a></p>
+<p>Bloom, the tech‑focused travel brand, raised $75 million in a primary
+investment round led by Kedaara Capital. The capital will fund the next
+growth phase, including expanding its hotel portfolio from 4,700 to
+12,000 rooms, enhancing its proprietary cloud platform, and advancing AI
+and dynamic pricing capabilities. Bloom has posted a steady 30% CAGR
+over five years and aims to become a leading consumer‑first brand in
+India’s travel market. Both Bloom’s President Sanjeev Sethi and
+Kedaara’s Partner Anant Gupta highlighted the partnership’s focus on
+technology, brand building, and consumer value</p>
+<p><em><a
+href="https://economictimes.indiatimes.com/industry/services/travel/bloom-raises-75m-in-latest-funding-round-from-kedaara/articleshow/136051450.cms">economictimes.indiatimes.com</a>
+</em></p>
+</div>
+<div id="usfda-issues-7-observations-to-natco-pharmas-hyderabad-plant"
+class="section level2">
+<h2>USFDA Issues 7 Observations to NATCO Pharma’s Hyderabad Plant</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.NATCOPHARM.html">NATCOPHARM</a></p>
+<p>NATCO Pharma disclosed that the US Food and Drug Administration
+inspected its Kothur, Hyderabad manufacturing facility from
+November 12‑20 and issued a Form 483 with seven observations. The
+company says the findings are procedural, and it is confident it will
+address them fully within the required timelines</p>
+<p><em><a
+href="https://economictimes.indiatimes.com/industry/healthcare/biotech/pharmaceuticals/usfda-issues-7-observations-to-natco-pharmas-hyderabad-facility/articleshow/136049608.cms">economictimes.indiatimes.com</a>
+</em></p>
+</div>
+<div
+id="indias-rapid-rise-in-global-manufacturing-hierarchy-says-rockwell-automation-md"
+class="section level2">
+<h2>India’s Rapid Rise in Global Manufacturing Hierarchy, Says Rockwell
+Automation MD</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.CRAFTSMAN.html">CRAFTSMAN</a></p>
+<p>Dilip Sawhney, MD of Rockwell Automation India, highlighted the
+country’s fast‑evolving position in the global manufacturing pecking
+order, citing new industries integrating into global value chains and
+sustained growth. Over the past decade, Rockwell has expanded its Indian
+workforce fivefold and operates three Chennai factories that feed
+critical sectors like semiconductors, renewables, and data centers.
+Sawhney stressed a skilled‑workforce shortage despite India’s large
+labor pool, urging a shift in perception to make manufacturing jobs
+aspirational. He noted abundant greenfield capacity and booming
+quick‑commerce demand driving warehouse expansion, while emphasizing the
+need for efficiency, automation, and regulatory compliance to boost
+competitiveness</p>
+<p><em><a
+href="https://economictimes.indiatimes.com/industry/indl-goods/svs/engineering/indias-position-in-global-manufacturing-heirarchy-evolving-rapidly-rockwell-automation-md/articleshow/136050708.cms">economictimes.indiatimes.com</a>
+</em></p>
+</div>
+<div
+id="usfda-issues-seven-observations-to-natco-pharmas-hyderabad-plant"
+class="section level2">
+<h2>USFDA Issues Seven Observations to NATCO Pharma’s Hyderabad
+Plant</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.NATCOPHARM.html">NATCOPHARM</a></p>
+<p>NATCO Pharma received a Form‑483 with seven observations after a
+USFDA inspection of its Kothur, Hyderabad facility (Nov 12‑20). The
+company says the findings are procedural and it will address them within
+the required timelines</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/companies/usfda-issues-7-observations-to-natco-pharmas-hyderabad-facility/article71727818.ece">thehindubusinessline.com</a>
+</em></p>
+</div>
+<div id="voltas-and-atomberg-ink-50-jv-for-ac-compressors"
+class="section level2">
+<h2>Voltas and Atomberg Ink 50% JV for AC Compressors</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.VOLTAS.html">VOLTAS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HINDWAREAP.html">HINDWAREAP</a></p>
+<p>Voltas has entered a joint venture with Atomberg Innovation, creating
+a 50-50 equity split in Atomberg Airtech (AAPL) to develop, manufacture,
+and commercialize room air‑conditioner compressors. Voltas will control
+the board, making AAPL its subsidiary post‑completion. The deal follows
+Voltas’ strong Q2 performance, with a 51.4% profit rise and 15.3%
+revenue growth, and its lead as India’s No.1 room AC brand with a 17.4%
+market share</p>
+<p><em><a
+href="https://www.livemint.com/companies/news/voltas-signs-joint-venture-agreement-with-atomberg-innovation-to-hold-50-stake-in-entity-all-we-know-11795248836596.html">livemint.com</a>
+</em></p>
+</div>
+<div id="ashoka-buildcon-loses-846.38-crore-saudi-contract-shares-slide"
+class="section level2">
+<h2>Ashoka Buildcon loses ₹846.38 crore Saudi contract, shares
+slide</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ASHOKA.html">ASHOKA</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.CHEVIOT.html">CHEVIOT</a>
+<code>TCNSBRANDS</code></p>
+<p>Ashoka Buildcon’s Saudi subsidiary had its SAR 351.37 million
+(≈₹846.38 crore) Diriyah II hotel construction contract cancelled by the
+employer for internal reasons. The firm is seeking clarification from
+Diriyah Company. The news triggered a near‑6% fall in the stock, hitting
+an intraday low of 106.73, adding to a 35% decline in 2026 and a 40%
+drop over the past year. The cancellation comes as the company posted a
+73% YoY drop in Q2 FY27 net profit to ₹37.96 crore, despite a modest
+3.9% rise in revenue, and faces pressure on operating margins (down to
+9.8% from 12.3%). The order book at the end of September stood at
+₹15,964 crore</p>
+<p><em><a
+href="https://www.livemint.com/companies/news/ashoka-buildcon-loses-saudi-arabia-contract-worth-rs-846-crore-what-happened-and-what-it-means-11795249520850.html">livemint.com</a>
+</em></p>
+</div>
+<div
+id="samsung-announces-2027-leadership-reshuffle-to-strengthen-memory-smartphone-and-semiconductor-units"
+class="section level2">
+<h2>Samsung Announces 2027 Leadership Reshuffle to Strengthen Memory,
+Smartphone and Semiconductor Units</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BEL.html">BEL</a></p>
+<p>Samsung Electronics has reshuffled its top leadership for 2027,
+promoting six executives to president roles while retaining its dual‑CEO
+structure. Sang Joon Hwang becomes head of the Memory Business, Won‑Joon
+Choi takes charge of the Mobile eXperience (MX) Business, and Sangyeun
+Cho leads the System LSI Business. Jong Myeong Lee is appointed DS
+Division CTO and head of the Semiconductor Research Institute. Vice
+Chairman Young Hyun Jun will focus on future businesses like the
+foundry, and President TM Roh will concentrate on emerging areas such as
+robotics, while still overseeing the Device eXperience (DX) Division.
+The changes aim to create specialized management for key growth areas
+and free senior executives to pursue new technologies</p>
+<p><em><a
+href="https://www.livemint.com/companies/samsung-reshuffles-top-leadership-for-2027-appoints-new-memory-and-smartphone-business-heads-11795249463352.html">livemint.com</a>
+</em></p>
+</div>
+<div
+id="us-fda-classifies-aurobindos-andhra-api-plant-as-voluntary-action-indicated"
+class="section level2">
+<h2>US FDA classifies Aurobindo’s Andhra API plant as “voluntary action
+indicated</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.AUROPHARMA.html">AUROPHARMA</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.AJANTPHARM.html">AJANTPHARM</a></p>
+<p>Aurobindo Pharma’s wholly‑owned unit, Apitoria Pharma Pvt Ltd,
+received a “Voluntary Action Indicated” (VAI) classification from the US
+FDA after an inspection of its API manufacturing facility (Unit‑VI) in
+Anakapalli, Andhra Pradesh, conducted from 24‑28 August 2026. The
+inspection identified three observations, but the FDA decided no
+administrative or regulatory action is required, closing the
+inspection</p>
+<p><em><a
+href="https://economictimes.indiatimes.com/industry/healthcare/biotech/pharmaceuticals/us-drug-regulator-classifies-aurobindo-pharma-arms-andhra-facility-as-voluntary-action-indicated/articleshow/136048904.cms">economictimes.indiatimes.com</a>
+</em></p>
+</div>
+<div
+id="nvidias-ceo-jensen-huang-allegedly-used-humiliation-and-threats-to-drive-performance"
+class="section level2">
+<h2>Nvidia’s CEO Jensen Huang Allegedly Used Humiliation and Threats to
+Drive Performance</h2>
+<p>A New York Times investigation, based on dozens of employee
+interviews and extensive documents, alleges that Nvidia co‑founder
+Jensen Huang cultivated a culture of intimidation, public humiliation,
+and violent threats to extract higher performance from staff, dismissing
+concerns as a “rite of passage.” The report recounts extreme remarks and
+threats, a 2004 incident leading to the firing of senior HR VP Michael
+Winston (who later settled a lawsuit), and broader influence on senior
+staff. While Huang denies the claims and retains strong employee
+support, the board has opened an investigation and is not planning to
+reinstate him as CEO, raising questions about the future of Nvidia’s
+leadership culture</p>
+<p><em><a
+href="https://www.livemint.com/companies/people/the-dark-files-of-jensen-huangs-terror-at-nvidia-how-threats-and-humiliation-shaped-ceos-management-style-at-ai-giant-11795246175892.html">livemint.com</a>
+</em></p>
+</div>
+<div
+id="nclt-disposes-dissolution-plea-for-zydus-wellness-former-subsidiary-naturell-india"
+class="section level2">
+<h2>NCLT Disposes Dissolution Plea for Zydus Wellness’ Former Subsidiary
+Naturell India</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.3MINDIA.html">3MINDIA</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ZYDUSWELL.html">ZYDUSWELL</a></p>
+<p>The National Company Law Tribunal’s Ahmedabad bench disposed of the
+March 25, 2026 petition to dissolve Naturell (India) Pvt Ltd, a former
+subsidiary of Zydus Wellness, on November 18, 2026, but without
+prejudice to the company or its liquidator. The liquidator must file a
+fresh dissolution application with additional clarifications and
+supporting documents. Earlier, Zydus Wellness and Naturell’s boards had
+approved voluntary liquidation, and Naturell’s business was transferred
+to Zydus Wellness on a going‑concern basis effective
+September 20, 2025</p>
+<p><em><a
+href="https://economictimes.indiatimes.com/industry/healthcare/biotech/healthcare/nclt-disposes-of-dissolution-plea-for-zydus-wellness-erstwhile-subsidiary-naturell-india/articleshow/136048049.cms">economictimes.indiatimes.com</a>
+</em></p>
+</div>
+<div id="old-monks-rum-crisis-triggered-by-fssai-restrictions"
+class="section level2">
+<h2>Old Monk’s Rum Crisis Triggered by FSSAI Restrictions</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.GMBREW.html">GMBREW</a></p>
+<p>Regulatory action by the Food Safety and Standards Authority of India
+(FSSAI) has halted production of three Old Monk rum variants over
+concerns about their composition and labeling, causing a 64% revenue
+drop (≈₹504 crore) in the first half of the fiscal year, ₹50 crore in
+losses, factory shutdown, and job cuts</p>
+<p><em><a
+href="https://www.livemint.com/companies/news/old-monks-500-crore-shock-why-indias-favourite-rum-faces-a-major-crisis-as-fssai-tightens-the-noose-11795245774297.html">livemint.com</a>
+</em></p>
+</div>
+<div
+id="adani-energy-secures-2500-mw-renewable-power-supply-deal-with-west-bengal-discom"
+class="section level2">
+<h2>Adani Energy Secures 2,500 MW Renewable Power Supply Deal with West
+Bengal Discom</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ADANIENSOL.html">ADANIENSOL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BBTC.html">BBTC</a>
+<code>BENGALASM</code></p>
+<p>Adani Energy Solutions’ subsidiary Powerpulse Trading Solutions won a
+25‑year contract to supply 1,750 MW of round‑the‑clock renewable power
+to WBSEDCL, with a greenshoe option for an additional 750 MW, bringing
+the total to 2,500 MW. Initial supply starts July 1 2028, and the extra
+capacity from April 1 2029. The award follows a competitive e‑reverse
+auction and adds to PTSL’s portfolio of roughly 4.6 GW of solar/wind
+assets and 3.5 GWh of battery storage, reinforcing AESL’s expanding role
+across India’s electricity value chain</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/companies/adani-energy-solutions-bags-2500-mw-renewable-power-supply-contract-from-west-bengal-discom/article71727585.ece">thehindubusinessline.com</a>
+</em></p>
+</div>
+<div
+id="nclt-disposes-of-dissolution-petition-for-zydus-wellness-former-subsidiary-naturell-india"
+class="section level2">
+<h2>NCLT Disposes of Dissolution Petition for Zydus Wellness’ Former
+Subsidiary Naturell India</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.3MINDIA.html">3MINDIA</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ZYDUSWELL.html">ZYDUSWELL</a></p>
+<p>The National Company Law Tribunal (Ahmedabad bench) disposed of the
+March 25, 2026 dissolution petition filed by the liquidator of Naturell
+(India) Pvt Ltd, but clarified that the decision is without prejudice,
+allowing a fresh application with additional clarification and
+documentary evidence. Zydus Wellness confirmed it received the order on
+November 19, 2026, and that the liquidator will re‑file. The dissolution
+follows earlier board approvals for voluntary liquidation and the
+transfer of Naturell’s business to Zydus Wellness effective September
+20, 2025</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/companies/nclt-disposes-of-dissolution-plea-for-zydus-wellness-erstwhile-subsidiary-naturell-india/article71727592.ece">thehindubusinessline.com</a>
+</em></p>
+</div>
+<div
+id="indias-manufacturing-rise-highlights-skill-gap-and-automation-needs"
+class="section level2">
+<h2>India’s Manufacturing Rise Highlights Skill Gap and Automation
+Needs</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.CRAFTSMAN.html">CRAFTSMAN</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HONAUT.html">HONAUT</a></p>
+<p>Rockwell Automation’s MD Dilip Sawhney says India is rapidly
+integrating into global value chains, expanding its workforce to 5,000
+and adding three Chennai factories producing for semiconductors,
+renewables and data centres. However, the biggest hurdle remains a
+shortage of skilled labor, requiring a cultural shift to make
+manufacturing aspirational. New greenfield capacity must be built for
+competitiveness, especially with booming quick‑commerce demand.
+Automation is key to ensuring regulatory compliance and data integrity,
+enabling flawless record‑keeping and faster regulator access</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/companies/india-rising-in-global-manufacturing-but-skilled-workforce-remains-a-challenge/article71727515.ece">thehindubusinessline.com</a>
+</em></p>
+</div>
+<div id="lahori-zeera-leads-indias-cumin-soda-surge"
+class="section level2">
+<h2>Lahori Zeera Leads India’s Cumin Soda Surge</h2>
+<p>A trio of cousins turned a kitchen experiment into Lahori Zeera, a
+cumin‑flavoured soda that now targets ₹1,112 crore ($115‑120 M) in
+revenue, challenging Coca‑Cola and Pepsi. The brand rides a broader rise
+in traditional Indian‑flavoured drinks, with several local competitors
+expanding and the non‑alcoholic beverage market projected to double by
+2033. Affordable pricing fuels growth, but rising packaging and sugar
+costs threaten margins, prompting manufacturers to boost capacity and
+consider smaller bottles while eyeing international markets</p>
+<p><em><a
+href="https://www.livemint.com/companies/indias-cumin-soda-revolution-costs-10-lahori-zeera-challenges-coca-cola-and-pepsi-targets-1-112-crore-in-revenue-11795240176635.html">livemint.com</a>
+</em></p>
+</div>
+<div
+id="ofbusiness-to-invest-rs-200-crore-in-andhra-pradesh-apparel-plant"
+class="section level2">
+<h2>OfBusiness to Invest Rs 200 Crore in Andhra Pradesh Apparel
+Plant</h2>
+<p>OfBusiness will invest Rs 200 crore in a new apparel manufacturing
+facility in Andhra Pradesh, signing an MoU with the Andhra Pradesh
+Economic Development Board. The plant, complementing its existing unit
+in Anantapur, will focus on woven garments such as shirts, trousers,
+chinos, denim and casual wear for domestic and export markets, and is
+projected to create about 12,000 direct and indirect jobs, primarily
+employing women. Apparel is the company’s fastest‑growing vertical, with
+FY26 revenue reaching Rs 3,002 crore</p>
+<p><em><a
+href="https://economictimes.indiatimes.com/industry/banking/finance/ofbusiness-to-invest-rs-200-crore-in-andhra-pradesh-to-scale-up-apparel-manufacturing/articleshow/136045129.cms">economictimes.indiatimes.com</a>
+</em></p>
+</div>
+<div id="nvidias-1-trillion-market-value-drop-after-jensen-huangs-exit"
+class="section level2">
+<h2>Nvidia’s $1 Trillion Market Value Drop After Jensen Huang’s
+Exit</h2>
+<p>The resignation of CEO Jensen Huang—amid allegations of extramarital
+affairs and a controversial deal with Megaspeed—triggered a sharp market
+reaction, wiping out about $1 trillion in Nvidia’s valuation (a 25%
+decline) within nine days. While broader market conditions also play a
+role, the plunge underscores investors’ perception of Huang as a pivotal
+figure whose leadership was integral to Nvidia’s AI dominance and future
+prospects</p>
+<p><em><a
+href="https://www.livemint.com/companies/people/how-much-is-jensen-huangs-value-in-the-market-1-trillion-it-seems-nvidia-loses-25-capitalisation-after-ceos-exit-11795232305554.html">livemint.com</a>
+</em></p>
+</div>
+<div
+id="dutch-court-blocks-byds-ti7-suv-in-eu-over-defender-design-infringement"
+class="section level2">
+<h2>Dutch Court Blocks BYD’s Ti7 SUV in EU Over Defender Design
+Infringement</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TATAMOTORS.html">TATAMOTORS</a></p>
+<p>A Hague district court granted JLR a preliminary injunction, barring
+BYD from selling or producing its Ti7 SUV in the EU, citing infringement
+of Jaguar Land Rover’s Defender design. The ruling highlights visual
+similarities such as a boxy silhouette and squared wheel arches, and
+prevents BYD from using its new Hungarian factory for the model. The
+decision, rare for early-stage design disputes, does not affect BYD’s UK
+affiliate. BYD plans to appeal, while JLR emphasizes protection of its
+intellectual property</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/companies/dutch-court-bars-chinese-suv-in-europe-over-resemblance-to-land-rover-defender/article71727166.ece">thehindubusinessline.com</a>
+</em></p>
+</div>
+<div
+id="indusind-bank-terminates-exceo-kathpalia-and-initiates-full-clawback"
+class="section level2">
+<h2>IndusInd Bank Terminates Ex‑CEO Kathpalia and Initiates Full
+Clawback</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.INDUSINDBK.html">INDUSINDBK</a></p>
+<p>IndusInd Bank has ended former CEO Sumant Kathpalia’s employment and
+will seek to recover all compensation earned from his start in
+March 2020, following a disciplinary inquiry into the accounting
+irregularities on derivative trades that caused a $230 million loss in
+2025. Kathpalia resigned in April 2025 after the scandal, was suspended
+in June, and the board invoked malus and clawback provisions. The bank
+did not disclose the inquiry’s findings. Earlier reports indicated
+similar clawback actions against former deputy CEO Arun Khurana. While
+such clawback clauses have been allowed in Indian banking contracts
+since 2019, they are rarely enforced. IndusInd’s loan and deposit growth
+has resumed, and its share price has rebounded 16% this year after a 10%
+decline in 2025</p>
+<p><em><a
+href="https://economictimes.indiatimes.com/industry/banking/finance/banking/indusind-bank-ends-ex-ceo-kathpalias-employment-seeks-to-recover-pay/articleshow/136042443.cms">economictimes.indiatimes.com</a>
+</em></p>
+</div>
+<div
+id="honda-launches-new-hybrid-avancier-suv-shifts-focus-from-full-evs"
+class="section level2">
+<h2>Honda Launches New Hybrid Avancier SUV, Shifts Focus from Full
+EVs</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HONDAPOWER.html">HONDAPOWER</a></p>
+<p>Honda unveiled the Avancier, a six‑seat hybrid SUV slated for spring
+sales in Japan, China, Australia and other Asia‑Pacific markets (but not
+the U.S.). Built mainly in Thailand, it tops Honda’s SUV range in the
+region and introduces a new hybrid drivetrain with a stronger engine and
+more efficient electric motor. The model is part of Honda’s plan to roll
+out 15 gas‑electric vehicles by 2030, emphasizing hybrids over fully
+electric cars</p>
+<p><em><a
+href="https://economictimes.indiatimes.com/industry/auto/cars-uvs/honda-debuts-hybrid-suv-as-it-recalibrates-ev-strategy/articleshow/136038788.cms">economictimes.indiatimes.com</a>
+</em></p>
+</div>
+<div id="nvidias-past-allegations-of-ceo-jensen-huangs-abuse"
+class="section level2">
+<h2>Nvidia’s Past Allegations of CEO Jensen Huang’s Abuse</h2>
+<p>Bloomberg reports that two former Nvidia employees—former in‑house
+lawyer Stephen Pettigrew and former HR senior VP Michael Winston—filed
+lawsuits in the mid‑2000s alleging that Jensen Huang verbally abused,
+threatened, and made sexually explicit remarks toward staff. Pettigrew
+claimed he was fired for raising concerns; Winston said he was dismissed
+after objecting to Huang’s conduct. Both cases were settled
+confidentially, with reported payouts exceeding $1 million. The
+allegations resurfaced as Huang recently resigned amid disclosures of
+affairs and a possible espionage investigation. While some board members
+and employees support his return, the board has so far rejected
+reinstating him. The summary notes the historical nature of the claims,
+the settlements, and the current controversy surrounding his potential
+reinstatement</p>
+<p><em><a
+href="https://www.livemint.com/companies/nvidia-employees-complained-about-huang-s-behavior-years-ago-11795200230275.html">livemint.com</a>
+</em></p>
+</div>
+
+&nbsp;
+&nbsp;
+<hr />
+<p style="text-align: center;">Copyright &copy; 2023 SAS Data Analytics Pvt. Ltd. All rights reserved.</p>
+<p style="text-align: center;"><a href="https://github.com/stockviz/reports/issues">&#x1F41E;</a></p>
+
+
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
