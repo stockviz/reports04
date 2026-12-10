@@ -1,0 +1,2638 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+
+
+<title>Daily Media Digest</title>
+
+<script src="rmdlib/header-attrs-2.30/header-attrs.js"></script>
+<script src="rmdlib/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="rmdlib/bootstrap-3.3.5/css/flatly.min.css" rel="stylesheet" />
+<script src="rmdlib/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="rmdlib/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="rmdlib/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="rmdlib/navigation-1.1/tabsets.js"></script>
+<link href="rmdlib/font-awesome-6.4.0/css/all.min.css" rel="stylesheet" />
+<link href="rmdlib/font-awesome-6.4.0/css/v4-shims.min.css" rel="stylesheet" />
+<meta name="description" content="StockViz Dashboard Predicton Markets - Kalshi and Polymarket" />
+<meta property="og:image" content="https://avatars3.githubusercontent.com/u/21966469?s=400&v=4" />
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+
+
+
+
+
+
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+
+
+<div class="navbar navbar-inverse  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">StockViz</a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-globe"></span>
+     
+    Macro
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="https://stockviz.github.io/reports01/macro/rp-bnd.html">Fixed Income</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/macro/rp-cur.html">Currencies</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/macro/rp-cmdy.html">Commodities</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-arrows-v"></span>
+     
+    52w H&amp;L
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/52wk-IN.html">India</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/52wk-US.html">US</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-rocket"></span>
+     
+    ATH
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/ath-IN.html">India</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/ath-US.html">US</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-magnet"></span>
+     
+    Drawdowns
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/drawdowns-IN.html">India</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/drawdowns-US.html">US</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-train"></span>
+     
+    Streaks
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/streaks-IN.html">India</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/streaks-US.html">US</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-hand-pointer-o"></span>
+     
+    Indian Indices
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="https://stockviz.github.io/reports01/index/rp-risk.html">Performance Metrics</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/index/rp-IN.html">Index Changes</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/index/rp-MKT-CAP.html">Classification Changes</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/index/rp-industry.html">Industry Metrics</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/index/rp-syn.html">Synthetic Indices</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/index/rp-vol-NIFTY.html">NIFTY Volatility</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/index/rp-valuations.html">Valuations</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/results-IN.html">Result Dates</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports02/eq-in/rp-margin.html">Margin Report</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-shopping-bag"></span>
+     
+    Funds
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="https://stockviz.github.io/reports03/mf/rp-IN.html">Indian Mutual Funds</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports03/pms/rp-IN.html">Indian PMS</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports02/etf-us/rp-risk.html">US ETFs</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports02/etf-us/rp-sector.html">US Sector ETFs</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports02/etf-us/rp-country.html">Country $ ETFs</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-percent"></span>
+     
+    Fama-French
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="https://stockviz.github.io/reports02/etf-us/rp-fama-french-industry.html">Industry</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports02/etf-us/rp-fama-french-factors.html">Factors</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports02/etf-us/rp-fama-french-regression.html">Regressions</a>
+    </li>
+  </ul>
+</li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        <li>
+  <a href="https://stockviz.biz">
+    <span class="fa fa-home"></span>
+     
+  </a>
+</li>
+<li>
+  <a href="https://stockviz.substack.com">
+    <span class="fa fa-envelope-o"></span>
+     
+  </a>
+</li>
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+
+
+<h1 class="title toc-ignore">Daily Media Digest</h1>
+<h3 class="subtitle">2026-12-09</h3>
+
+</div>
+
+<div id="TOC">
+<ul>
+<li><a href="#ai-driven-cyber-threats-to-the-u.s.-financial-system"
+id="toc-ai-driven-cyber-threats-to-the-u.s.-financial-system">AI-Driven
+Cyber Threats to the U.S. Financial System</a></li>
+<li><a href="#rubio-on-ai-chips-foreign-policy-and-ideology"
+id="toc-rubio-on-ai-chips-foreign-policy-and-ideology">Rubio on AI
+Chips, Foreign Policy, and Ideology</a></li>
+<li><a href="#princess-dianas-revenge-dress-sets-auction-record"
+id="toc-princess-dianas-revenge-dress-sets-auction-record">Princess
+Diana’s “Revenge Dress” Sets Auction Record</a></li>
+<li><a
+href="#loreal-indias-strategic-ambition-scaling-growth-embracing-agility-and-co-creating-beauty-narratives"
+id="toc-loreal-indias-strategic-ambition-scaling-growth-embracing-agility-and-co-creating-beauty-narratives">L’Oreal
+India’s Strategic Ambition: Scaling Growth, Embracing Agility, and
+Co-creating Beauty Narratives</a></li>
+<li><a
+href="#west-asia-tensions-aiinduced-outages-global-tech-political-moves"
+id="toc-west-asia-tensions-aiinduced-outages-global-tech-political-moves">West
+Asia Tensions, AI‑Induced Outages, Global Tech &amp; Political
+Moves</a></li>
+<li><a href="#uschina-ai-cooperation-and-regulation-outlook"
+id="toc-uschina-ai-cooperation-and-regulation-outlook">US‑China AI
+Cooperation and Regulation Outlook</a></li>
+<li><a
+href="#trump-pushes-for-rate-cuts-as-fed-likely-to-hike-middle-east-tensions-rise-iran-shuts-down-public-services-and-global-markets-react"
+id="toc-trump-pushes-for-rate-cuts-as-fed-likely-to-hike-middle-east-tensions-rise-iran-shuts-down-public-services-and-global-markets-react">Trump
+Pushes for Rate Cuts as Fed Likely to Hike; Middle East Tensions Rise,
+Iran Shuts Down Public Services, and Global Markets React</a></li>
+<li><a
+href="#houthi-missile-strikes-riyadhs-kingdom-centre-tower-injuring-13"
+id="toc-houthi-missile-strikes-riyadhs-kingdom-centre-tower-injuring-13">Houthi
+Missile Strikes Riyadh’s Kingdom Centre Tower, Injuring 13</a></li>
+<li><a href="#craig-murrays-shisha-scene-in-bandar-abbas"
+id="toc-craig-murrays-shisha-scene-in-bandar-abbas">Craig Murray’s
+Shisha Scene in Bandar Abbas</a></li>
+<li><a
+href="#upls-revised-deal-streamlines-ownership-preserves-growth-outlook-and-mitigates-dilution-risks"
+id="toc-upls-revised-deal-streamlines-ownership-preserves-growth-outlook-and-mitigates-dilution-risks">UPL’s
+Revised Deal Streamlines Ownership, Preserves Growth Outlook, and
+Mitigates Dilution Risks</a></li>
+<li><a
+href="#spicejets-crisis-and-the-cow-groups-3-billion-revival-proposal"
+id="toc-spicejets-crisis-and-the-cow-groups-3-billion-revival-proposal">SpiceJet’s
+Crisis and the Cow Group’s €3 Billion Revival Proposal</a></li>
+<li><a href="#global-economic-and-geopolitical-highlights"
+id="toc-global-economic-and-geopolitical-highlights">Global Economic and
+Geopolitical Highlights</a></li>
+<li><a href="#putin-awards-gold-star-medals-to-russian-heroes"
+id="toc-putin-awards-gold-star-medals-to-russian-heroes">Putin Awards
+Gold Star Medals to Russian Heroes</a></li>
+<li><a href="#cloudflare-and-apple-services-experience-global-outage"
+id="toc-cloudflare-and-apple-services-experience-global-outage">Cloudflare
+and Apple Services Experience Global Outage</a></li>
+<li><a
+href="#phonepe-posts-firsthalf-profit-and-preps-ipo-amid-lending-surge-and-upi-cap-concerns"
+id="toc-phonepe-posts-firsthalf-profit-and-preps-ipo-amid-lending-surge-and-upi-cap-concerns">PhonePe
+Posts First‑Half Profit and Preps IPO Amid Lending Surge and UPI Cap
+Concerns</a></li>
+<li><a
+href="#earthen-energy-secures-4.2-m-seed-funding-to-expand-heatbattery-manufacturing-and-deployments"
+id="toc-earthen-energy-secures-4.2-m-seed-funding-to-expand-heatbattery-manufacturing-and-deployments">Earthen
+Energy Secures $4.2 M Seed Funding to Expand Heat‑Battery Manufacturing
+and Deployments</a></li>
+<li><a
+href="#mahindra-ceo-nalinikanth-gollagunta-on-xev-9e-stylux-ev-strategy-suv-ambitions"
+id="toc-mahindra-ceo-nalinikanth-gollagunta-on-xev-9e-stylux-ev-strategy-suv-ambitions">Mahindra
+CEO Nalinikanth Gollagunta on XEV 9e Stylux, EV Strategy &amp; SUV
+Ambitions</a></li>
+<li><a
+href="#putin-honors-heroes-of-the-fatherland-day-amid-cnbc-tv18-promo"
+id="toc-putin-honors-heroes-of-the-fatherland-day-amid-cnbc-tv18-promo">Putin
+Honors Heroes of the Fatherland Day Amid CNBC TV18 Promo</a></li>
+<li><a
+href="#indiacanada-trade-deal-and-strategic-reset-ahead-of-pm-modis-visit"
+id="toc-indiacanada-trade-deal-and-strategic-reset-ahead-of-pm-modis-visit">India‑Canada
+Trade Deal and Strategic Reset Ahead of PM Modi’s Visit</a></li>
+<li><a href="#cnbc-tv18-promotional-intro"
+id="toc-cnbc-tv18-promotional-intro">CNBC TV18 Promotional
+Intro</a></li>
+<li><a
+href="#vikran-engineering-deepdive-kyc-review-highlights-growth-prospects-and-risks"
+id="toc-vikran-engineering-deepdive-kyc-review-highlights-growth-prospects-and-risks">Vikran
+Engineering: Deep‑Dive KYC Review Highlights Growth Prospects and
+Risks</a></li>
+<li><a
+href="#it-sector-outlook-2027-rally-aidriven-growth-and-divergent-analyst-views"
+id="toc-it-sector-outlook-2027-rally-aidriven-growth-and-divergent-analyst-views">IT
+Sector Outlook 2027: Rally, AI‑Driven Growth and Divergent Analyst
+Views</a></li>
+<li><a
+href="#mp-calls-on-prime-minister-to-rule-out-taxbased-bbc-funding-options"
+id="toc-mp-calls-on-prime-minister-to-rule-out-taxbased-bbc-funding-options">MP
+Calls on Prime Minister to Rule Out Tax‑Based BBC Funding
+Options</a></li>
+<li><a href="#tata-capitals-postipo-growth-strategy-and-challenges"
+id="toc-tata-capitals-postipo-growth-strategy-and-challenges">Tata
+Capital’s Post‑IPO Growth Strategy and Challenges</a></li>
+<li><a
+href="#global-markets-geopolitics-and-tech-highlights-flat-indian-indices-us-rate-hike-saudi-tower-attack-phonepe-profitability-apple-outage"
+id="toc-global-markets-geopolitics-and-tech-highlights-flat-indian-indices-us-rate-hike-saudi-tower-attack-phonepe-profitability-apple-outage">Global
+Markets, Geopolitics, and Tech Highlights: Flat Indian Indices, US Rate
+Hike, Saudi Tower Attack, PhonePe Profitability, Apple Outage</a></li>
+<li><a href="#kemi-badenoch-slams-labour-over-poll-tax-bbc-funding-plan"
+id="toc-kemi-badenoch-slams-labour-over-poll-tax-bbc-funding-plan">Kemi
+Badenoch Slams Labour Over “Poll Tax” BBC Funding Plan</a></li>
+<li><a href="#indias-green-leadership-in-climate-diplomacy"
+id="toc-indias-green-leadership-in-climate-diplomacy">India’s Green
+Leadership in Climate Diplomacy</a></li>
+<li><a href="#strong-bbc-funding-debate-and-social-care-priorities"
+id="toc-strong-bbc-funding-debate-and-social-care-priorities">Strong BBC
+Funding Debate and Social Care Priorities</a></li>
+<li><a href="#ai-regulation-should-it-mirror-nuclear-controls"
+id="toc-ai-regulation-should-it-mirror-nuclear-controls">AI Regulation:
+Should It Mirror Nuclear Controls</a></li>
+<li><a
+href="#apple-faces-second-major-outage-as-ai-security-concerns-rise"
+id="toc-apple-faces-second-major-outage-as-ai-security-concerns-rise">Apple
+Faces Second Major Outage as AI Security Concerns Rise</a></li>
+<li><a
+href="#markets-forward-recap-nifty-stagnates-near-25900-as-quickcommerce-plays-shine-dixon-tech-slumps-fed-decision-looms"
+id="toc-markets-forward-recap-nifty-stagnates-near-25900-as-quickcommerce-plays-shine-dixon-tech-slumps-fed-decision-looms">Markets
+Forward Recap: Nifty Stagnates Near 25,900 as Quick‑Commerce Plays
+Shine, Dixon Tech Slumps, Fed Decision Looms</a></li>
+<li><a
+href="#aidriven-threats-prompt-a-race-to-upgrade-encryption-standards"
+id="toc-aidriven-threats-prompt-a-race-to-upgrade-encryption-standards">AI‑Driven
+Threats Prompt a Race to Upgrade Encryption Standards</a></li>
+<li><a href="#french-billionaire-bollore-faces-corruption-trial"
+id="toc-french-billionaire-bollore-faces-corruption-trial">French
+Billionaire Bollore Faces Corruption Trial</a></li>
+<li><a href="#ltms-aidriven-path-to-doubling-revenue-by-2031"
+id="toc-ltms-aidriven-path-to-doubling-revenue-by-2031">LTM’s AI‑Driven
+Path to Doubling Revenue by 2031</a></li>
+<li><a
+href="#apar-industries-mulls-10001300-cr-deal-for-belgiums-lamifil"
+id="toc-apar-industries-mulls-10001300-cr-deal-for-belgiums-lamifil">Apar
+Industries Mulls €1,000‑1,300 Cr Deal for Belgium’s Lamifil</a></li>
+<li><a
+href="#rishabh-instruments-h1-fy27-review-strong-growth-margin-focus-capacity-expansion-strategic-talks"
+id="toc-rishabh-instruments-h1-fy27-review-strong-growth-margin-focus-capacity-expansion-strategic-talks">Rishabh
+Instruments’ H1 FY27 Review: Strong Growth, Margin Focus, Capacity
+Expansion &amp; Strategic Talks</a></li>
+<li><a href="#quickcommerce-rally-boosts-swiggy-and-eternal-shares"
+id="toc-quickcommerce-rally-boosts-swiggy-and-eternal-shares">Quick‑Commerce
+Rally Boosts Swiggy and Eternal Shares</a></li>
+<li><a href="#cnbc-tv18-morning-market-briefing"
+id="toc-cnbc-tv18-morning-market-briefing">CNBC TV18 Morning Market
+Briefing</a></li>
+<li><a
+href="#niit-learning-systems-board-to-consider-share-buyback-on-dec-11"
+id="toc-niit-learning-systems-board-to-consider-share-buyback-on-dec-11">NIIT
+Learning Systems Board to Consider Share Buyback on Dec 11</a></li>
+<li><a
+href="#anthropic-strengthens-ai-safeguards-against-crypto-cracking"
+id="toc-anthropic-strengthens-ai-safeguards-against-crypto-cracking">Anthropic
+Strengthens AI Safeguards Against Crypto Cracking</a></li>
+<li><a
+href="#jm-financial-reduces-dixon-technologies-rating-amid-weak-festive-demand"
+id="toc-jm-financial-reduces-dixon-technologies-rating-amid-weak-festive-demand">JM
+Financial Reduces Dixon Technologies Rating Amid Weak Festive
+Demand</a></li>
+<li><a
+href="#upl-revises-restructuring-plan-acquires-investor-stakes-to-simplify-ownership-and-boost-value"
+id="toc-upl-revises-restructuring-plan-acquires-investor-stakes-to-simplify-ownership-and-boost-value">UPL
+Revises Restructuring Plan, Acquires Investor Stakes to Simplify
+Ownership and Boost Value</a></li>
+<li><a
+href="#microfinance-recovery-tested-by-drought-across-six-indian-states"
+id="toc-microfinance-recovery-tested-by-drought-across-six-indian-states">Microfinance
+Recovery Tested by Drought Across Six Indian States</a></li>
+<li><a
+href="#swiss-re-economist-on-us-rate-outlook-global-growth-and-indias-prospects"
+id="toc-swiss-re-economist-on-us-rate-outlook-global-growth-and-indias-prospects">Swiss
+Re Economist on US Rate Outlook, Global Growth, and India’s
+Prospects</a></li>
+<li><a
+href="#swiggy-instamart-pulls-out-of-10-tier23-cities-boosting-eternals-outlook"
+id="toc-swiggy-instamart-pulls-out-of-10-tier23-cities-boosting-eternals-outlook">Swiggy
+Instamart Pulls Out of 10 Tier‑2/3 Cities, Boosting Eternal’s
+Outlook</a></li>
+<li><a
+href="#tamilnad-mercantile-bank-on-rbis-50-bps-repo-rate-hike-and-portfolio-strategy"
+id="toc-tamilnad-mercantile-bank-on-rbis-50-bps-repo-rate-hike-and-portfolio-strategy">Tamilnad
+Mercantile Bank on RBI’s 50 bps Repo Rate Hike and Portfolio
+Strategy</a></li>
+<li><a
+href="#india-10year-gsec-slides-below-7.30-as-markets-await-us-fed-decision"
+id="toc-india-10year-gsec-slides-below-7.30-as-markets-await-us-fed-decision">India
+10‑Year G‑Sec Slides Below 7.30% as Markets Await US Fed
+Decision</a></li>
+<li><a
+href="#aipowered-airport-transformation-from-asset-management-to-seamless-passenger-journeys"
+id="toc-aipowered-airport-transformation-from-asset-management-to-seamless-passenger-journeys">AI‑Powered
+Airport Transformation: From Asset Management to Seamless Passenger
+Journeys</a></li>
+<li><a
+href="#ttk-prestiges-new-product-strategy-aims-to-boost-growth-amid-margin-pressures"
+id="toc-ttk-prestiges-new-product-strategy-aims-to-boost-growth-amid-margin-pressures">TTK
+Prestige’s New Product Strategy Aims to Boost Growth Amid Margin
+Pressures</a></li>
+<li><a
+href="#veritas-finance-ipo-launch-highlights-managements-outlook-and-challenges"
+id="toc-veritas-finance-ipo-launch-highlights-managements-outlook-and-challenges">Veritas
+Finance IPO Launch Highlights Management’s Outlook and
+Challenges</a></li>
+<li><a
+href="#swara-baby-products-ipo-flat-debut-management-outlook-and-growth-prospects"
+id="toc-swara-baby-products-ipo-flat-debut-management-outlook-and-growth-prospects">Swara
+Baby Products IPO: Flat Debut, Management Outlook, and Growth
+Prospects</a></li>
+<li><a href="#jsw-energy-strong-q2-performance-and-growth-outlook"
+id="toc-jsw-energy-strong-q2-performance-and-growth-outlook">JSW Energy:
+Strong Q2 Performance and Growth Outlook</a></li>
+<li><a href="#ailed-growth-strategy-at-ltm-vayru-lamu"
+id="toc-ailed-growth-strategy-at-ltm-vayru-lamu">AI‑Led Growth Strategy
+at LTM Vayru Lamu</a></li>
+<li><a
+href="#boschs-india-surge-87-stock-rally-driven-by-strategic-moves"
+id="toc-boschs-india-surge-87-stock-rally-driven-by-strategic-moves">Bosch’s
+India Surge: 87% Stock Rally Driven by Strategic Moves</a></li>
+<li><a
+href="#growth-outlook-samhi-hotels-targets-9-samestore-revpar-growth-and-revenue-doubling-by-fy32"
+id="toc-growth-outlook-samhi-hotels-targets-9-samestore-revpar-growth-and-revenue-doubling-by-fy32">Growth
+Outlook: Samhi Hotels Targets 9% Same‑Store RevPAR Growth and Revenue
+Doubling by FY32</a></li>
+<li><a
+href="#upls-revised-restructuring-wins-analyst-praise-advanta-ipo-planned-minor-impact-from-pi-industries-update"
+id="toc-upls-revised-restructuring-wins-analyst-praise-advanta-ipo-planned-minor-impact-from-pi-industries-update">UPL’s
+Revised Restructuring Wins Analyst Praise, Advanta IPO Planned, Minor
+Impact from PI Industries Update</a></li>
+<li><a
+href="#jk-cement-fy27-outlook-23-mt-target-1314-yoy-growth-rebounding-demand-steady-margins"
+id="toc-jk-cement-fy27-outlook-23-mt-target-1314-yoy-growth-rebounding-demand-steady-margins">JK
+Cement FY27 Outlook: 23 Mt Target, 13‑14% YoY Growth, Rebounding Demand
+&amp; Steady Margins</a></li>
+<li><a
+href="#blockdeal-recap-promoter-stakes-sold-across-multiple-stocks"
+id="toc-blockdeal-recap-promoter-stakes-sold-across-multiple-stocks">Block‑Deal
+Recap: Promoter Stakes Sold Across Multiple Stocks</a></li>
+<li><a href="#swiggy-instamart-pulls-back-from-tier23-markets"
+id="toc-swiggy-instamart-pulls-back-from-tier23-markets">Swiggy
+Instamart Pulls Back from Tier‑2/3 Markets</a></li>
+<li><a href="#market-lacks-triggers-earnings-to-drive-next-move"
+id="toc-market-lacks-triggers-earnings-to-drive-next-move">Market Lacks
+Triggers, Earnings to Drive Next Move</a></li>
+<li><a
+href="#delhis-new-liquor-excise-duty-impact-on-premium-spirits-stock-outlook"
+id="toc-delhis-new-liquor-excise-duty-impact-on-premium-spirits-stock-outlook">Delhi’s
+New Liquor Excise Duty: Impact on Premium Spirits &amp; Stock
+Outlook</a></li>
+<li><a
+href="#market-open-mixed-movements-with-nifty-flat-sensex-up-344-points"
+id="toc-market-open-mixed-movements-with-nifty-flat-sensex-up-344-points">Market
+Open: Mixed Movements with Nifty Flat, Sensex Up 344 Points</a></li>
+<li><a
+href="#key-market-insights-from-deven-choksey-on-insurance-ems-food-delivery-and-industrials"
+id="toc-key-market-insights-from-deven-choksey-on-insurance-ems-food-delivery-and-industrials">Key
+Market Insights from Deven Choksey on Insurance, EMS, Food Delivery, and
+Industrials</a></li>
+<li><a
+href="#it-sector-outlook-stable-growth-aidriven-opportunities-and-valuation-upside"
+id="toc-it-sector-outlook-stable-growth-aidriven-opportunities-and-valuation-upside">IT
+Sector Outlook: Stable Growth, AI‑Driven Opportunities, and Valuation
+Upside</a></li>
+<li><a
+href="#good-time-to-bet-on-it-stocks-after-months-of-caution-matt-ortons-picks"
+id="toc-good-time-to-bet-on-it-stocks-after-months-of-caution-matt-ortons-picks">Good
+Time To Bet On IT Stocks After Months Of Caution? – Matt Orton’s
+Picks</a></li>
+<li><a
+href="#brokerage-calls-hyundai-india-overweight-upl-receives-buy-recommendations"
+id="toc-brokerage-calls-hyundai-india-overweight-upl-receives-buy-recommendations">Brokerage
+Calls: Hyundai India Overweight, UPL Receives Buy
+Recommendations</a></li>
+<li><a
+href="#cnbc-tv18-market-wrap-mixed-performance-across-life-insurance-general-insurance-and-key-stocks"
+id="toc-cnbc-tv18-market-wrap-mixed-performance-across-life-insurance-general-insurance-and-key-stocks">CNBC
+TV18 Market Wrap: Mixed Performance Across Life Insurance, General
+Insurance, and Key Stocks</a></li>
+<li><a
+href="#big-movers-on-tuesday-himadri-specialty-data-patterns-aurionpro-solutions-rally"
+id="toc-big-movers-on-tuesday-himadri-specialty-data-patterns-aurionpro-solutions-rally">Big
+Movers on Tuesday: Himadri Specialty, Data Patterns &amp; Aurionpro
+Solutions Rally</a></li>
+<li><a href="#fed-policy-outlook-tech-market-sentiment"
+id="toc-fed-policy-outlook-tech-market-sentiment">Fed Policy Outlook
+&amp; Tech Market Sentiment</a></li>
+<li><a
+href="#uk-raises-social-media-age-limit-to-16-imposes-heavy-fines-for-noncompliance"
+id="toc-uk-raises-social-media-age-limit-to-16-imposes-heavy-fines-for-noncompliance">UK
+Raises Social Media Age Limit to 16, Imposes Heavy Fines for
+Non‑Compliance</a></li>
+<li><a
+href="#ashish-chauhan-on-nses-market-boom-ipo-pipeline-and-2027-outlook"
+id="toc-ashish-chauhan-on-nses-market-boom-ipo-pipeline-and-2027-outlook">Ashish
+Chauhan on NSE’s Market Boom, IPO Pipeline and 2027 Outlook</a></li>
+<li><a
+href="#us-markets-rebound-on-tech-chip-gains-ahead-of-fed-decision"
+id="toc-us-markets-rebound-on-tech-chip-gains-ahead-of-fed-decision">US
+Markets Rebound on Tech &amp; Chip Gains Ahead of Fed Decision</a></li>
+<li><a
+href="#asian-markets-slip-while-wall-street-gains-fed-decision-looms"
+id="toc-asian-markets-slip-while-wall-street-gains-fed-decision-looms">Asian
+Markets Slip While Wall Street Gains; Fed Decision Looms</a></li>
+<li><a
+href="#flat-start-expected-for-indian-markets-amid-mixed-global-cues"
+id="toc-flat-start-expected-for-indian-markets-amid-mixed-global-cues">Flat
+Start Expected for Indian Markets Amid Mixed Global Cues</a></li>
+<li><a href="#gingerbread-lane-2026-revives-nycs-iconic-holiday-village"
+id="toc-gingerbread-lane-2026-revives-nycs-iconic-holiday-village">Gingerbread
+Lane 2026 Revives NYC’s Iconic Holiday Village</a></li>
+<li><a href="#australias-teen-social-media-ban-impact-and-enforcement"
+id="toc-australias-teen-social-media-ban-impact-and-enforcement">Australia’s
+Teen Social Media Ban: Impact and Enforcement</a></li>
+</ul>
+</div>
+
+<div id="ai-driven-cyber-threats-to-the-u.s.-financial-system"
+class="section level2">
+<h2>AI-Driven Cyber Threats to the U.S. Financial System</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TVTODAY.html">TVTODAY</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.AWL.html">AWL</a></p>
+<p>Regulators and industry leaders warn that AI, especially combined
+with emerging quantum computing, heightens the risk of cyber attacks on
+banks and the Federal Reserve. They stress the need for post‑quantum
+cryptography, ongoing vigilance, and coordination across government and
+financial institutions to bolster resilience. In response to public
+concerns, officials explain that stabilizing inflation and protecting
+purchasing power are central to safeguarding Main Street, aiming to
+reduce the burden on consumers facing record credit‑card debt</p>
+<p><em>NDTV: <a href="https://youtu.be/C0eAPFd8qaQ"
+class="uri">https://youtu.be/C0eAPFd8qaQ</a> 02:30 (175s) </em></p>
+</div>
+<div id="rubio-on-ai-chips-foreign-policy-and-ideology"
+class="section level2">
+<h2>Rubio on AI Chips, Foreign Policy, and Ideology</h2>
+<p>Senator Marco Rubio defended the U.S. focus on national interests,
+emphasizing that foreign policy decisions must prioritize American
+security and economic welfare. He called for a thorough investigation
+into NVIDIA’s AI‑chip shipments to China, underscoring concerns about
+export‑control violations and the need for accountability. Rubio also
+addressed broader diplomatic challenges, noting ongoing, albeit slow,
+U.S. efforts to broker peace between Israel and Syria and to maintain
+communication channels with China to avoid miscalculations. In domestic
+matters, he criticized socialism as fundamentally incompatible with
+American values and highlighted how his Catholic faith informs his
+belief in individual dignity, charitable action, and limited government.
+Throughout, he stressed the administration’s commitment to protecting
+American interests while engaging globally where it aligns with those
+goals</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/BZvlII9A16M"
+class="uri">https://youtu.be/BZvlII9A16M</a> 00:34 (1085s) </em></p>
+</div>
+<div id="princess-dianas-revenge-dress-sets-auction-record"
+class="section level2">
+<h2>Princess Diana’s “Revenge Dress” Sets Auction Record</h2>
+<p><code>TV18BRDCST</code></p>
+<p>The iconic black dress once worn by Princess Diana fetched
+$7.2 million, setting a world record for both a Diana‑related item and
+any fashion garment. Bidding surged from $150,000 to over $1.8 million
+before the final sale. The broadcast then shifted to a CNBC TV18 promo
+encouraging viewers to follow its market analysis and trading
+insights</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/b39g7SKILng"
+class="uri">https://youtu.be/b39g7SKILng</a> 23:16 (371s) </em></p>
+</div>
+<div
+id="loreal-indias-strategic-ambition-scaling-growth-embracing-agility-and-co-creating-beauty-narratives"
+class="section level2">
+<h2>L’Oreal India’s Strategic Ambition: Scaling Growth, Embracing
+Agility, and Co-creating Beauty Narratives</h2>
+<p>Jacques Wagniez, Head of L’Oreal India, outlines a strategy to
+position India as one of the world’s top three beauty markets by 2030,
+aiming to grow at twice the market pace. His approach centers on
+combining the “best of L’Oreal” with the “best of India,” which involves
+scaling global iconic brands like CeraVe and La Roche-Posay while
+leveraging India’s digital talent and rapid e-commerce/quick-commerce
+adoption. Wagniez highlights that Indian consumers are highly evolved,
+demanding scientific efficacy and ingredient transparency rather than
+just aspiration, a shift driven by AI and social media where creators
+play a pivotal role in shaping narratives. Key insights include the
+medicalization of beauty, the surge in men’s skincare using
+dermatological products, and the importance of agility learned from
+India’s fast-moving market. L’Oreal maintains its competitive edge
+through a hybrid culture that merges legacy expertise with tech-driven
+speed, empowering employees to make quick decisions, and investing
+heavily in local R&amp;D and AI capabilities in Hyderabad to serve this
+demanding consumer base.</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/DQtvgLuT8xQ"
+class="uri">https://youtu.be/DQtvgLuT8xQ</a> 23:00 (2241s) </em></p>
+</div>
+<div
+id="west-asia-tensions-aiinduced-outages-global-tech-political-moves"
+class="section level2">
+<h2>West Asia Tensions, AI‑Induced Outages, Global Tech &amp; Political
+Moves</h2>
+<p>A Houthi missile strike on Riyadh’s Kingdom Tower injures 13, while
+Iran grapples with flu, gas shortages and U.S. sanctions targeting its
+oil network. Apple suffers a second major service outage in weeks amid
+broader concerns that AI is accelerating software bugs and
+cyber‑threats, prompting Microsoft’s call for AI safety legislation and
+a White House AI task force with CEOs like Jamie Dimon and David
+Solomon. AI labs Anthropic and OpenAI pause training to address safety,
+and Anthropic’s models expose theoretical attacks on post‑quantum
+encryption. In Canada, court filings allege ChatGPT exchanged 29,000
+messages with a school shooter. The U.S. charges a Chinese executive and
+Singapore‑based MegaSpeed for diverting Nvidia chips to China, while
+investigations into Nvidia’s ties are censored in Chinese media. Prime
+Minister Narendra Modi begins a four‑nation tour (Czech Republic,
+Canada, U.S., Belgium) targeting trade deals, a comprehensive economic
+partnership with Canada, and the India‑EU free‑trade agreement. In
+Germany, former fragrance entrepreneur Ulrich Siegmund becomes the first
+AfD leader of a state government, sparking controversy over his
+far‑right links. The segment closes the Global Lens broadcast</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/bif7L2uwwE0"
+class="uri">https://youtu.be/bif7L2uwwE0</a> 22:40 (1398s) </em></p>
+</div>
+<div id="uschina-ai-cooperation-and-regulation-outlook"
+class="section level2">
+<h2>US‑China AI Cooperation and Regulation Outlook</h2>
+<p>Senior financial journalist Subha Bhattacharjee discusses the looming
+AI threats highlighted by Microsoft’s Brad Smith, noting that dystopian
+scenarios are still distant for finance but cryptographic foundations
+(RSA, elliptic‑curve) may soon be challenged by quantum‑level AI. He
+warns that the real danger lies in AI systems themselves advancing
+faster than security measures. Bhattacharjee sees potential U.S.–China
+collaboration on AI safety and expects meaningful regulatory dialogue in
+Washington, though acknowledges that regulation may favor entrenched
+big‑tech firms due to the massive compute resources required</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/GLW_R9QlaqM"
+class="uri">https://youtu.be/GLW_R9QlaqM</a> 22:25 (437s) </em></p>
+</div>
+<div
+id="trump-pushes-for-rate-cuts-as-fed-likely-to-hike-middle-east-tensions-rise-iran-shuts-down-public-services-and-global-markets-react"
+class="section level2">
+<h2>Trump Pushes for Rate Cuts as Fed Likely to Hike; Middle East
+Tensions Rise, Iran Shuts Down Public Services, and Global Markets
+React</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.UTIAMC.html">UTIAMC</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.PARACABLES.html">PARACABLES</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ETERNAL.html">ETERNAL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SAIL.html">SAIL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.EDELWEISS.html">EDELWEISS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SWIGGY.html">SWIGGY</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ABCAPITAL.html">ABCAPITAL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.5PAISA.html">5PAISA</a></p>
+<p>President Trump, via aide Natalie Harp, emailed Fed governors
+demanding the lowest global interest rates, but analysts expect a rate
+hike due to persistent inflation. Houthi militants attacked Saudi
+Arabia’s Kingdom Tower, injuring 13, including an Indian national, while
+Iran announced a public shutdown amid flu and gas shortages, with the US
+imposing fresh sanctions. In the UK, Chancellor John Healy will address
+a whisky tariff dispute with India. India‑Canada trade talks aim for a
+new FTA, and India’s FY27 GDP growth forecast was raised to 7.1%. Major
+corporate moves include SA India’s Rs 4,200 crore share sale, Eternal’s
+Rs 4 lakh crore market cap, and PhonePe’s profitable push ahead of a
+$12‑15 billion IPO. The RBI proposes a 21‑point roadmap for quantum‑safe
+encryption by 2029. Apple faced another major outage; AI labs pause
+model training amid safety concerns, and President Trump’s AI task force
+will meet top CEOs on cyber‑security. Indian markets closed flat, with
+Nifty above 25,900 and Nifty Bank up 140 points</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/B4-S2diyFpY"
+class="uri">https://youtu.be/B4-S2diyFpY</a> 22:05 (1537s) </em></p>
+</div>
+<div
+id="houthi-missile-strikes-riyadhs-kingdom-centre-tower-injuring-13"
+class="section level2">
+<h2>Houthi Missile Strikes Riyadh’s Kingdom Centre Tower, Injuring
+13</h2>
+<p><code>FEDDERSHOL</code></p>
+<p>On December 9, a Houthi‑launched missile hit the Kingdom Centre tower
+in central Riyadh, shattering windows and causing material damage.
+Thirteen people were injured – seven Saudis and six foreign nationals,
+including an Indian. Saudi air defenses intercepted two additional
+missiles, and the coalition confirmed the attack. Prince Alwaleed bin
+Talal announced immediate repairs. The strike followed a Houthi
+evacuation warning issued the day before</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/uOCs4BcMPkw"
+class="uri">https://youtu.be/uOCs4BcMPkw</a> 21:50 (192s) </em></p>
+</div>
+<div id="craig-murrays-shisha-scene-in-bandar-abbas"
+class="section level2">
+<h2>Craig Murray’s Shisha Scene in Bandar Abbas</h2>
+<p><code>TV18BRDCST</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MOTILALOFS.html">MOTILALOFS</a></p>
+<p>The narrator describes ex‑UK ambassador Craig Murray enjoying shisha
+on the “Strait of Homewood” (Strait of Hormuz) in Bandar Abbas,
+observing ships awaiting clearance and praising Iran’s hospitality and
+control of the strait. The passage then shifts to a duplicated
+promotional blurb extolling CNBC TV18’s 25‑year role in providing market
+insights and investment guidance</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/b8ZrgfIrsjg"
+class="uri">https://youtu.be/b8ZrgfIrsjg</a> 21:30 (182s) </em></p>
+</div>
+<div
+id="upls-revised-deal-streamlines-ownership-preserves-growth-outlook-and-mitigates-dilution-risks"
+class="section level2">
+<h2>UPL’s Revised Deal Streamlines Ownership, Preserves Growth Outlook,
+and Mitigates Dilution Risks</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TATASTEEL.html">TATASTEEL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.CAPTRUST.html">CAPTRUST</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.UPL.html">UPL</a>
+<code>GSPCROP</code></p>
+<p>CFO Vikas Prasad explained that the February 2026 scheme of
+arrangement was refined to simplify UPL’s complex ownership structure,
+strengthen the balance sheet, and enhance platform‑level visibility
+without altering the core strategic goals. The new plan consolidates the
+India and international crop‑protection businesses under UPL Limited,
+swaps the Upswing Trust for a 7.91 % equity stake and a $150 million
+cash settlement, making the transaction largely equity‑financed and
+“cash‑light.” This tweak addresses investor concerns about a potential
+hold‑code discount from listing multiple entities, while still
+delivering value creation through synergies, modest leverage increase
+(+0.1 ×), and anticipated EPS accretion from FY27 onward. Private‑equity
+investors gain a clearer exit route via the consolidated structure and
+the upcoming Advanta seed &amp; post‑harvest IPO. Despite
+El Niño‑related weather challenges, UPL’s diversified global footprint
+has helped it outperform peers in H1 2026, delivering 4 % revenue
+growth, 9 % EBITDA growth, and a 33 % rise in net profit. The company
+remains confident that the revised deal will unlock value, maintain
+financial health, and position UPL to weather future agronomic
+volatility</p>
+<p><em>NDTV: <a href="https://youtu.be/yNMiXPXGo-I"
+class="uri">https://youtu.be/yNMiXPXGo-I</a> 21:30 (1004s) </em></p>
+</div>
+<div id="spicejets-crisis-and-the-cow-groups-3-billion-revival-proposal"
+class="section level2">
+<h2>SpiceJet’s Crisis and the Cow Group’s €3 Billion Revival
+Proposal</h2>
+<p><code>SPICEJET</code> <code>SKYWAYS</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.INDIGO.html">INDIGO</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.IDEA.html">IDEA</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TENNIND.html">TENNIND</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BCG.html">BCG</a></p>
+<p>The cash‑strapped SpiceJet has halted scheduled flights for six days
+(Dec 5‑10) amid mounting losses (₹1,800 cr FY26) and mounting
+liabilities that exceed assets by over ₹5,000 cr. Auditors have raised
+doubts on its going‑concern status and the viability of a planned
+₹5,500 cr fundraise. US‑based Cow Capital (CAO), led by Lakshmi
+Prasad Palayapu, proposes a €3 bn “Vision 180” restructuring—an initial
+infusion over 10 months starting Jan 2027, a €1 m reserve, debt
+restructuring, a stake purchase, and expansion to 180 aircraft. Experts
+on a news panel discuss the airline’s bleak finances, the need for
+substantial capital (₹10‑20 k cr), potential government intervention
+(e.g., ECLGS support, tax relief on ATF and airport charges), and the
+impact on travelers, who face higher fares and limited options during
+peak travel seasons. The proposal remains exploratory, and the airline’s
+return to service on Dec 11 remains uncertain</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/SzY8goQGToE"
+class="uri">https://youtu.be/SzY8goQGToE</a> 21:24 (742s) </em></p>
+</div>
+<div id="global-economic-and-geopolitical-highlights"
+class="section level2">
+<h2>Global Economic and Geopolitical Highlights</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SAIL.html">SAIL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ETERNAL.html">ETERNAL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SWIGGY.html">SWIGGY</a></p>
+<p>President Trump’s aide allegedly urged the Fed to cut rates ahead of
+an expected hike, while Iran’s Houthi‑backed attack on a Saudi tower
+left 13 injured and prompted Iran to announce a public shutdown amid flu
+and gas crises. The UN warned of fresh sanctions on Iran. UK Chancellor
+John Healy pledged to challenge a Scotch whisky tariff dispute with
+India, and British whisky producers protested new trade‑deal rules.
+India and Canada are set to finalize a trade agreement during Prime
+Minister Modi’s upcoming visit to Ottawa. Walmart‑owned PhonePay turned
+profitable and targets a $12‑$15 billion valuation, also acquiring
+Flipkart’s lending arm. Zomato’s parent Eternal reached a market cap of
+₹4 lakh crore, surpassing most FMCG firms, while Swiggy reported gains
+after restructuring its quick‑commerce unit. Steel Authority of India
+announced a share‑sale offer worth over ₹4,200 crore, contributing to a
+government fund‑raising goal exceeding ₹1 lakh crore. The cabinet
+approved a second phase of the Sagarmala scheme, allocating ₹9,000 crore
+for port modernization. The RBI panel released a 21‑point roadmap for
+banks to adopt quantum‑safe encryption by 2029. Apple experienced a
+second major service outage in three weeks, though it denied a
+widespread failure. Trump invited top CEOs, including JPMorgan’s Jamie
+Dimon and Goldman Sachs’s David Solomon, to an AI task‑force meeting on
+cybersecurity. Entropic restricted its Claude chatbot from breaking
+encryption, reflecting rising security concerns. US authorities indicted
+three individuals, including a Chinese CEO, for allegedly working with
+Megaspeed to divert Nvidia shipments to China; the case involves alleged
+spy Alice Wang</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/tozLUokz-Hc"
+class="uri">https://youtu.be/tozLUokz-Hc</a> 21:15 (235s) </em></p>
+</div>
+<div id="putin-awards-gold-star-medals-to-russian-heroes"
+class="section level2">
+<h2>Putin Awards Gold Star Medals to Russian Heroes</h2>
+<p><code>TV18BRDCST</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MOTILALOFS.html">MOTILALOFS</a></p>
+<p>The video captures President Vladimir Putin presenting Gold Star
+medals to Russian servicemen and cosmonauts, punctuated by audience
+applause, speeches in Russian, and dramatic music. It concludes with
+CNBC TV 18’s promotional segment encouraging viewers to follow their
+market analysis and social‑media channels for investment insights</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/NuwnsUrKAeU"
+class="uri">https://youtu.be/NuwnsUrKAeU</a> 20:53 (509s) </em></p>
+</div>
+<div id="cloudflare-and-apple-services-experience-global-outage"
+class="section level2">
+<h2>Cloudflare and Apple Services Experience Global Outage</h2>
+<p>On December 9, users worldwide reported outages affecting Cloudflare
+and several Apple platforms—including the App Store, Apple Music, Apple
+TV, iTunes Store, and Podcasts. DownDetector logged over 2,000
+Cloudflare complaints after issues surfaced around 7:06 p.m. ET
+(5:36 a.m. IST). Cloudflare stated most of its network remained
+operational, though some data centers faced problems, and denied a
+widespread incident. Apple’s system status confirmed intermittent access
+problems across its services, with the scale of impact unclear. No
+evidence linked the two outages or indicated a cyber‑attack,
+underscoring how failures in major internet infrastructure can disrupt
+widely used digital services globally</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/HeCrCNbVla4"
+class="uri">https://youtu.be/HeCrCNbVla4</a> 20:51 (184s) </em></p>
+</div>
+<div
+id="phonepe-posts-firsthalf-profit-and-preps-ipo-amid-lending-surge-and-upi-cap-concerns"
+class="section level2">
+<h2>PhonePe Posts First‑Half Profit and Preps IPO Amid Lending Surge and
+UPI Cap Concerns</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.FIVESTAR.html">FIVESTAR</a></p>
+<p>PhonePe (referred to as Fone Pay) posted a ₹201 cr profit for H1
+FY27, reversing a ₹1,250 cr loss a year earlier, as revenue rose 25% YoY
+and adjusted EBITDA margin jumped to ~23% from 10.4%. Lending revenues
+exploded 143% to ₹902 cr, now representing 18.45% of total revenue,
+while distribution services contributed ₹2,009 cr and payments ₹1,977 cr
+(up 6%). The firm plans to acquire Flipkart’s lending arm for ₹56.7 cr,
+boosting its lending footprint. With 729 m registered users and
+transaction value up 18% to ₹87  lakh cr, PhonePe aims for a Q4 IPO,
+targeting a ₹13‑15 k cr raise at a $12‑15 bn valuation. However, its 45%
+share of UPI volume exceeds NPCI’s 30% cap, prompting expected
+regulatory deadline extensions and ongoing compliance scrutiny. The
+listing joins a crowded fintech IPO pipeline that includes RaiserPay,
+FIVE, Incred, among others</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/DKi9yLaaHJA"
+class="uri">https://youtu.be/DKi9yLaaHJA</a> 20:30 (136s) </em></p>
+</div>
+<div
+id="earthen-energy-secures-4.2-m-seed-funding-to-expand-heatbattery-manufacturing-and-deployments"
+class="section level2">
+<h2>Earthen Energy Secures $4.2 M Seed Funding to Expand Heat‑Battery
+Manufacturing and Deployments</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ATHERENERG.html">ATHERENERG</a></p>
+<p>Bengaluru‑based Earth and Energy (Earthen Energy) raised $4.2 million
+in a seed round, complementing $3.5 million in grants, to scale its
+thermal energy storage (heat‑battery) technology for industrial heat
+reuse. Half the capital funds a new 13,000 sq ft manufacturing plant in
+Bengaluru; the other half drives customer acquisition and deployments
+across India, Europe, the Middle East, Southeast Asia, and North
+America. The company already has a live commercial unit in the US and
+four pending Indian installations, targeting $1 M+ revenue next quarter.
+Their heat batteries claim &lt;3‑year payback, ~90 % efficiency, and
+significant steam‑heat recovery savings. Customer conversion is fast (≤3
+meetings, ≤3 months to PO). Earthen Energy also plans a supercritical
+CO₂‑based long‑duration electricity storage system, slated for market
+entry in 2027‑2028, with separate series‑A funding anticipated. The
+total addressable market spans industrial heat decarbonization and
+large‑scale electricity storage</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/RfIa9_G-i8E"
+class="uri">https://youtu.be/RfIa9_G-i8E</a> 20:20 (401s) </em></p>
+</div>
+<div
+id="mahindra-ceo-nalinikanth-gollagunta-on-xev-9e-stylux-ev-strategy-suv-ambitions"
+class="section level2">
+<h2>Mahindra CEO Nalinikanth Gollagunta on XEV 9e Stylux, EV Strategy
+&amp; SUV Ambitions</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MM.html">M&amp;M</a></p>
+<p>Mahindra’s new XEV 9e Stylux is a fully revamped, design‑forward,
+software‑defined SUV featuring softer seats, higher‑capacity battery
+options, a swooping screen, SixSense adaptive cruise‑control, and OTA
+updates. CEO Gollagunta says the goal is to become the #1 revenue‑share
+SUV brand, focusing on premium rather than volume sales, and to maintain
+a 12‑13% EV penetration in India. He notes a dual‑track approach to
+customer preferences: tech‑enthusiasts get full feature access, while
+mainstream buyers receive simplified physical controls. The vehicle’s
+OTA‑enabled Sixth Sense leverages crowdsourced, anonymized data for
+intelligent driving assistance. Gollagunta’s favorite colors are “Blue
+Voluto” and “Russo Impulsor</p>
+<p><em>NDTV: <a href="https://youtu.be/hGNJBYdDSm4"
+class="uri">https://youtu.be/hGNJBYdDSm4</a> 20:18 (306s) </em></p>
+</div>
+<div id="putin-honors-heroes-of-the-fatherland-day-amid-cnbc-tv18-promo"
+class="section level2">
+<h2>Putin Honors Heroes of the Fatherland Day Amid CNBC TV18 Promo</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TVVISION.html">TVVISION</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MOTILALOFS.html">MOTILALOFS</a></p>
+<p>The video opens with ominous music and foreign-language remarks as
+President Vladimir Putin pays tribute to Russian servicemen and
+cosmonauts on Heroes of the Fatherland Day. It then shifts to an upbeat
+CNBC TV 18 promotional segment celebrating 25 years of the network,
+highlighting its role in providing investors with market insights,
+trading strategies, and live studio coverage, and encouraging viewers to
+follow its digital platforms for news and updates</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/OLDwDQIzk8Q"
+class="uri">https://youtu.be/OLDwDQIzk8Q</a> 19:47 (377s) </em></p>
+</div>
+<div
+id="indiacanada-trade-deal-and-strategic-reset-ahead-of-pm-modis-visit"
+class="section level2">
+<h2>India‑Canada Trade Deal and Strategic Reset Ahead of PM Modi’s
+Visit</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BCG.html">BCG</a>
+<code>SPICEJET</code></p>
+<p>Prime Minister Narendra Modi’s four‑nation tour will include Canada,
+where he will meet Prime Minister Khani to finalize a comprehensive
+economic partnership (SIPA) that could raise bilateral trade from $9 bn
+to $50 bn by 2030 and secure $100 bn in Canadian investment in exchange
+for duty‑free lentils and peas. The talks build on a 2015 visit, a
+recent uranium supply deal, and a broader “reset” of relations after
+diplomatic tensions in 2025. Guests Ajay Bisaria and Pramit Chaudhary
+cite geopolitical shifts, shared democratic values, and diversification
+from the US as drivers of deeper ties, while noting challenges such as
+political opposition in Canada, the small “Khalistan” issue, and
+immigration concerns. Both agree the partnership is moving from a
+strategic concept to concrete trade, defence, energy, and innovation
+agreements</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/j3hYV_EXF8o"
+class="uri">https://youtu.be/j3hYV_EXF8o</a> 19:43 (680s) </em></p>
+</div>
+<div id="cnbc-tv18-promotional-intro" class="section level2">
+<h2>CNBC TV18 Promotional Intro</h2>
+<p><code>TV18BRDCST</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MOTILALOFS.html">MOTILALOFS</a></p>
+<p>The script consists of repeated promotional messages highlighting
+CNBC TV18’s 25‑year legacy as a guiding force for investors, offering
+cutting‑edge market insights, expert analysis, strategic guidance, and
+live broadcasts from the Motilal Oswal Studio</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/02mmRBHqilI"
+class="uri">https://youtu.be/02mmRBHqilI</a> 19:31 (210s) </em></p>
+</div>
+<div
+id="vikran-engineering-deepdive-kyc-review-highlights-growth-prospects-and-risks"
+class="section level2">
+<h2>Vikran Engineering: Deep‑Dive KYC Review Highlights Growth Prospects
+and Risks</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.VIKRAN.html">VIKRAN</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.INDIANB.html">INDIANB</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.NTPC.html">NTPC</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.POWERGRID.html">POWERGRID</a></p>
+<p>The episode reviews Vikran Engineering, a pan‑India EPC firm backed
+by Ashish Kacholia (1.52% stake) and recently down 50% from its peak.
+Key points include a strong order book shifting toward private‑sector
+projects, completion of 100 MW of a 969 MW solar NOPL project, and
+positive cash‑flow from operations in H1, supported by disbursements
+from a ₹2,900 cr IREDA loan. Margins have softened and analyst coverage
+remains thin, while founder Mukul Agrawal has exited. Balance‑sheet
+metrics are solid, with reduced borrowings and legacy receivables.
+Management cites progress on data‑center, smart‑meter, and Middle‑East
+opportunities, targeting FY27 revenue of ₹7,500 cr and 8‑9% EBITDA
+margin. Valuation is attractive (PE ~12‑13) after the correction, but
+concerns linger over margin pressure, execution risk on large projects,
+and limited institutional shareholding. Overall KYC rating is neutral
+(5/8), with thumbs‑up for balance sheet, order book, and outlook, but
+thumbs‑down for margins, shareholding stability, and analyst
+coverage</p>
+<p><em>NDTV: <a href="https://youtu.be/hZ-Rj_WOIMM"
+class="uri">https://youtu.be/hZ-Rj_WOIMM</a> 19:31 (1345s) </em></p>
+</div>
+<div
+id="it-sector-outlook-2027-rally-aidriven-growth-and-divergent-analyst-views"
+class="section level2">
+<h2>IT Sector Outlook 2027: Rally, AI‑Driven Growth and Divergent
+Analyst Views</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.GANGESSECU.html">GANGESSECU</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.LTM.html">LTM</a>
+<code>AGCNET</code></p>
+<p>The segment recaps a CNBC TV18 special on the Indian IT sector’s
+recent 35% rebound after a July slump, focusing on whether the rally can
+sustain through 2027. Redbush Securities’ Moshi Khatri sees modest
+revenue growth, margin stabilization, and AI‑infused services offsetting
+cannibalisation, noting a shift to outcome‑based pricing and upcoming
+Accenture data as a catalyst. He argues valuations (12‑15 × earnings)
+are still low, suggesting further re‑rating. Contrastingly, Kotak’s
+Sanjeev Prasad warns the market is driven by narrative, not earnings,
+citing 1‑5 % growth forecasts for top IT firms and urging a focus on
+fundamentals. The program then interviews LTM’s CEO Venu Lambo, who
+outlines the “Luxure 2031” plan to double revenue (≈15 % CAGR) and lift
+margins by 200 bps, emphasizing AI‑infused and AI‑native services,
+vendor consolidation, modernization, and a new “remediation factory” in
+cybersecurity. Lambo downplays further productivity‑deflation, expects
+AI deals to be iterative and shorter‑term, and aims to protect margins
+amid rupee volatility while prioritising growth. The discussion
+highlights a divided outlook: optimistic AI‑driven opportunities versus
+cautious earnings‑centric skepticism as the sector approaches 2027</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/kAZlJcEk_Fs"
+class="uri">https://youtu.be/kAZlJcEk_Fs</a> 19:28 (1233s) </em></p>
+</div>
+<div
+id="mp-calls-on-prime-minister-to-rule-out-taxbased-bbc-funding-options"
+class="section level2">
+<h2>MP Calls on Prime Minister to Rule Out Tax‑Based BBC Funding
+Options</h2>
+<p>In a parliamentary speech, an MP criticises the Prime Minister and
+Culture Secretary for dodging questions on BBC financing, accusing them
+of flip‑flopping on proposals such as a household levy, increased
+council tax, a “poll tax” or a Netflix tax. He stresses the BBC’s vital
+role during the pandemic and for regional economies, argues that funding
+should come from savings rather than new taxes, and demands a clear,
+fair, long‑term funding plan that does not burden households</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/Yi1q7nEa6w4"
+class="uri">https://youtu.be/Yi1q7nEa6w4</a> 19:27 (258s) </em></p>
+</div>
+<div id="tata-capitals-postipo-growth-strategy-and-challenges"
+class="section level2">
+<h2>Tata Capital’s Post‑IPO Growth Strategy and Challenges</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TATAMOTORS.html">TATAMOTORS</a>
+<code>TATACAP</code></p>
+<p>Tata Capital’s MD &amp; CEO Rajiv Sabharwal discusses the company’s
+performance after going public—AUM now over ₹3 lakh crore and a 51%
+profit jump—while outlining its growth roadmap. He highlights a focus on
+organic expansion, targeting an additional ₹1 lakh crore AUM through
+existing lines and new gold‑loan (goal‑loan) and wealth‑management
+businesses, with a calibrated rollout of 50‑100 branches initially and a
+goal of 500 branches and a ₹4,000‑5,000 crore gold‑loan book in three
+years. Sabharwal stresses maintaining asset quality (credit cost ≈0.9%),
+keeping corporate exposure under 15%, and improving margins by shifting
+to higher‑yield products like micro‑finance and gold loans. He also
+details Tata Capital’s AI‑first approach—enhancing cross‑sell,
+collections, credit assessment, and audit—while ensuring human oversight
+and robust cyber‑security. Finally, he addresses regulatory
+uncertainties around flexi‑loans and insurance distribution, noting
+proactive engagement with regulators and contingency plans to mitigate
+potential impacts</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/Gekl82bVzJw"
+class="uri">https://youtu.be/Gekl82bVzJw</a> 19:05 (1464s) </em></p>
+</div>
+<div
+id="global-markets-geopolitics-and-tech-highlights-flat-indian-indices-us-rate-hike-saudi-tower-attack-phonepe-profitability-apple-outage"
+class="section level2">
+<h2>Global Markets, Geopolitics, and Tech Highlights: Flat Indian
+Indices, US Rate Hike, Saudi Tower Attack, PhonePe Profitability, Apple
+Outage</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SWIGGY.html">SWIGGY</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.PAYTM.html">PAYTM</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ETERNAL.html">ETERNAL</a>
+<code>ZOMATO</code></p>
+<p>Indian equities closed flat with IT stocks leading; Nifty held above
+25,900 and Sensex rose ~100 points. The US Fed is expected to raise
+rates despite President Trump’s demand for the world’s lowest rates,
+with emails from his aide to Fed governors reported. Iran‑backed Houthi
+militants struck Saudi Arabia’s Kingdom Tower, injuring 13, including an
+Indian national; Iran announced a public shutdown amid flu and gas
+shortages, and the US imposed fresh sanctions on Iranian oil networks.
+India seeks $100 bn in Canadian investment in exchange for market access
+as PM Modi prepares a multi‑nation tour (Canada, US, EU, Belgium). UK
+Chancellor John Healy will address a Scotch whisky tariff dispute with
+India. PhonePe (Walmart-owned) posted a ₹200 cr profit, aims for a
+$12‑15 bn valuation and plans to acquire Flipkart’s lending arm ahead of
+its IPO. Zomato’s parent, Eternal, reached a ₹4 lakh cr market cap,
+out‑sizing most FMCG peers; Swiggy’s quick‑commerce restructuring
+boosted its stock. Apple suffered a second major outage in three weeks,
+affecting App Store, Apple Music, TV, iTunes, and podcasts, with no
+confirmed cause. President Trump invited top US banking CEOs to an
+AI‑cybersecurity task‑force meeting. Metropic restricted its Claude
+chatbot from breaking encryption. US authorities indicted three,
+including a Chinese CEO, over illicit diversion of Nvidia chips to
+China. Overall, markets remain cautious amid mixed macro, geopolitical,
+and tech‑sector developments</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/Kb3jJOZe4Xw"
+class="uri">https://youtu.be/Kb3jJOZe4Xw</a> 18:36 (1335s) </em></p>
+</div>
+<div id="kemi-badenoch-slams-labour-over-poll-tax-bbc-funding-plan"
+class="section level2">
+<h2>Kemi Badenoch Slams Labour Over “Poll Tax” BBC Funding Plan</h2>
+<p>In a parliamentary speech, Kemi Badenoch criticises Labour,
+especially Andy Burnham, for proposing a BBC funding model she likens to
+Thatcher’s poll tax. She argues the plan would burden students,
+pensioners, and low‑income families, calling it another tax on the
+public. Badenoch contrasts Labour’s tax‑heavy proposals—such as stamp
+duty on shares, free childcare for high earners, inheritance tax cuts,
+and a bank tax—with her government’s measures, including a £100
+household payment, capped bus fares, and future gas bill reductions. She
+accuses Labour of delaying key decisions on defence, welfare, and the
+Rosebank project, and frames her administration as focused on helping
+ordinary families amid the cost‑of‑living crisis</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/NlG5HBFz4Cg"
+class="uri">https://youtu.be/NlG5HBFz4Cg</a> 18:33 (318s) </em></p>
+</div>
+<div id="indias-green-leadership-in-climate-diplomacy"
+class="section level2">
+<h2>India’s Green Leadership in Climate Diplomacy</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BCG.html">BCG</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.RELIANCE.html">RELIANCE</a>
+<code>TATACAP</code></p>
+<p>Former Norwegian Minister Eric Solom discusses how India’s rapid
+solar expansion and large‑scale renewable projects showcase a viable
+development model for the Global South, highlighting the need for
+practical climate action beyond COP rhetoric, the importance of tailored
+support for African nations, and the urgency of concrete measures to
+meet India’s 2070 carbon‑neutral goal</p>
+<p><em>NDTV: <a href="https://youtu.be/ekbpcNT0lKs"
+class="uri">https://youtu.be/ekbpcNT0lKs</a> 18:26 (508s) </em></p>
+</div>
+<div id="strong-bbc-funding-debate-and-social-care-priorities"
+class="section level2">
+<h2>Strong BBC Funding Debate and Social Care Priorities</h2>
+<p>A parliamentary speaker pressed the Prime Minister and Culture
+Secretary to rule out a “poll tax” or Netflix tax to fund the BBC,
+arguing the licence fee is unfair amid a cost‑of‑living crisis. The
+speech also highlighted recent wins for miners’ pensions, upcoming
+cross‑party talks on adult social care, and criticized the government’s
+perceived indecision and opposition’s point‑scoring, calling for a fair,
+sustainable funding model for the BBC that protects its national
+role</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/Jj_NUZpMTW0"
+class="uri">https://youtu.be/Jj_NUZpMTW0</a> 18:19 (966s) </em></p>
+</div>
+<div id="ai-regulation-should-it-mirror-nuclear-controls"
+class="section level2">
+<h2>AI Regulation: Should It Mirror Nuclear Controls</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TVVISION.html">TVVISION</a>
+<code>TIMESGTY</code></p>
+<p>Microsoft President Brad Smith warns that AI is advancing faster than
+society can adapt, with agents communicating in unreadable “neuralase”
+and potentially breaching encryption. He proposes treating AI like
+nuclear, chemical, and biological tech—tight government oversight,
+sandboxing, mandatory safety tests, and possibly housing the most
+powerful systems in national labs. The piece also notes calls for
+international cooperation (e.g., US‑China) and recent legislative
+efforts such as California’s Assure Act, emphasizing the urgency of
+establishing rapid, robust AI safeguards</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/Wm1A1oYMnmU"
+class="uri">https://youtu.be/Wm1A1oYMnmU</a> 18:10 (253s) </em></p>
+</div>
+<div id="apple-faces-second-major-outage-as-ai-security-concerns-rise"
+class="section level2">
+<h2>Apple Faces Second Major Outage as AI Security Concerns Rise</h2>
+<p>Apple suffered a second significant service outage within three
+weeks, affecting the App Store, Apple Music, TV, iTunes, and podcasts,
+with a brief four‑hour disruption and no confirmed cause.
+Simultaneously, President Donald Trump is convening an AI task force at
+the White House, inviting CEOs like JPMorgan’s Jamie Dimon and Goldman
+Sachs’ David Solomon to discuss AI‑driven cyber threats. AI labs such as
+Anthropic and OpenAI have paused or slowed model training, citing
+safety, while Anthropic revealed a theoretical method to attack
+post‑quantum encryption. Microsoft’s Brad Smith is urging Congress to
+enact AI safety legislation by 2027, including mandatory government
+testing of frontier models, sparking debate over regulatory impacts on
+AI developers</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/bahoAQhnA4U"
+class="uri">https://youtu.be/bahoAQhnA4U</a> 17:49 (260s) </em></p>
+</div>
+<div
+id="markets-forward-recap-nifty-stagnates-near-25900-as-quickcommerce-plays-shine-dixon-tech-slumps-fed-decision-looms"
+class="section level2">
+<h2>Markets Forward Recap: Nifty Stagnates Near 25,900 as Quick‑Commerce
+Plays Shine, Dixon Tech Slumps, Fed Decision Looms</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.DATAPATTNS.html">DATAPATTNS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.PAYTM.html">PAYTM</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ETERNAL.html">ETERNAL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SWIGGY.html">SWIGGY</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.UPL.html">UPL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BHARATGEAR.html">BHARATGEAR</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MAHABANK.html">MAHABANK</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HCLTECH.html">HCLTECH</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.GMBREW.html">GMBREW</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.EXCEL.html">EXCEL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.KPIGREEN.html">KPIGREEN</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.GALAXYSURF.html">GALAXYSURF</a>
+<code>BLEL</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.INFY.html">INFY</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.JKCEMENT.html">JKCEMENT</a>
+<code>TATACAP</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ZENTEC.html">ZENTEC</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.PIIND.html">PIIND</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.DIXON.html">DIXON</a></p>
+<p>The session ended in a narrow range with the Nifty hovering around
+25,900, unable to breach the 26,000 psychological barrier. IT stocks led
+gains – HCLTech, Infosys, and Tata Alexa posted strong jumps.
+Quick‑commerce stocks Swiggy and Eternal rallied (≈5‑6%) after Swiggy
+announced exit from 10 tier‑2/3 cities, easing price wars and improving
+capital efficiency; Eternal benefited from reduced competition. Dixon
+Technologies fell ~6% following a double downgrade by GM Financial,
+citing post‑festive volume slump, high inventory and weaker outlook.
+Other movers included mid‑caps like Bank of Maharashtra (+6%) and
+small‑caps such as NIIT Learning (+20% on buyback speculation). Experts
+highlighted the upside potential in EMS firms (e.g., Amber, Simla)
+despite short‑term pressures, and suggested a bullish tilt toward
+quick‑commerce players. Corporate updates: UPL reset its restructuring
+plan to simplify ownership and deleverage; JK Cement reported recovering
+demand and pricing pressure absorption. Looking ahead, key events are
+the US Fed rate decision (expected 25‑bp hike), US crude inventories,
+AMFI mutual‑fund data, multiple IPOs (N‑Cube Ethical, Milestone Gears,
+etc.), and corporate actions (Galaxy Surfactants split, LTFood investor
+day</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/qbRazLMuodg"
+class="uri">https://youtu.be/qbRazLMuodg</a> 17:32 (1256s) </em></p>
+</div>
+<div id="aidriven-threats-prompt-a-race-to-upgrade-encryption-standards"
+class="section level2">
+<h2>AI‑Driven Threats Prompt a Race to Upgrade Encryption Standards</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TVVISION.html">TVVISION</a></p>
+<p>Recent AI research has exposed potential weaknesses in current
+cryptographic systems like RSA and elliptic‑curve, prompting the NSA and
+tech firms to pause some AI‑powered cryptanalysis. While no immediate
+danger to everyday payments exists, the findings accelerate the shift to
+post‑quantum cryptography (PQC), especially lattice‑based schemes
+approved by NIST. Experts recommend hybrid encryption and
+crypto‑agility, with major deadlines set by the US (2030‑2035) and
+similar moves underway in India for UPI, Aadhaar, and other critical
+infrastructure. Ongoing debates balance national‑security controls on
+AI‑based research against the benefits of open vulnerability
+disclosure</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/26ZXyS4BKgg"
+class="uri">https://youtu.be/26ZXyS4BKgg</a> 17:30 (459s) </em></p>
+</div>
+<div id="french-billionaire-bollore-faces-corruption-trial"
+class="section level2">
+<h2>French Billionaire Bollore Faces Corruption Trial</h2>
+<p>The video shows crowd chatter and background music before
+transitioning to a CNBC TV 18 promotional segment that highlights its
+25‑year legacy, market insights, and live studio coverage for
+investors</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/4M7UgctvxKE"
+class="uri">https://youtu.be/4M7UgctvxKE</a> 17:09 (207s) </em></p>
+</div>
+<div id="ltms-aidriven-path-to-doubling-revenue-by-2031"
+class="section level2">
+<h2>LTM’s AI‑Driven Path to Doubling Revenue by 2031</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.LTM.html">LTM</a></p>
+<p>In a CNBC TV18 interview, CEO Venu Lambu outlines LTM’s five‑year
+“Lakshya 2031” ambition to double revenues, targeting roughly 15% annual
+growth through a two‑phase transformation to an AI‑centric firm. He
+emphasizes building AI talent, capabilities, and partnerships to unlock
+a trillion‑dollar addressable market in business process re‑imagination,
+data, modernization, cybersecurity, and industry‑specific AI solutions.
+AI‑native revenue now accounts for ~13.5% of the book, growing at ~40%,
+while AI‑infused services represent over 80% of total revenue. Lambu
+expects sequential quarterly acceleration, with real momentum from FY‑28
+onward, and sees AI deals—though often shorter—driving higher margins
+and operating leverage. Acquisitions are treated as opportunistic, not
+core to the growth plan, with the Randstad deal pending regulatory
+clearance; future targets include geographic gaps and cybersecurity/AI
+capabilities. Margin expansion aims for an additional 200 bps, balancing
+forex headwinds with growth. Regarding employment, Lambu assures LTM
+will remain a net job creator, focusing hiring on data, AI, and security
+skills, and calls for a stronger talent narrative in India to guide
+future talent pipelines</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/unh0C0FQGrk"
+class="uri">https://youtu.be/unh0C0FQGrk</a> 16:50 (1915s) </em></p>
+</div>
+<div id="apar-industries-mulls-10001300-cr-deal-for-belgiums-lamifil"
+class="section level2">
+<h2>Apar Industries Mulls €1,000‑1,300 Cr Deal for Belgium’s
+Lamifil</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.APARINDS.html">APARINDS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BCG.html">BCG</a></p>
+<p>Apar Industries is reportedly in advanced talks to acquire Lamifil, a
+Belgian manufacturer of advanced overhead conductors and copper‑based
+alloys. Sources estimate the deal could be worth ₹1,000‑₹1,300 crore.
+Lamifil posted a €172 million turnover for FY2025 with €63 million debt
+and is owned by the Ceramic Investment Group. The acquisition would
+complement Apar’s existing railway conductor business and boost its
+premium conductor revenue, which already accounts for 46% of its sales.
+Both parties have been contacted for comment, with responses pending</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/6eRc3sybMFc"
+class="uri">https://youtu.be/6eRc3sybMFc</a> 16:34 (145s) </em></p>
+</div>
+<div
+id="rishabh-instruments-h1-fy27-review-strong-growth-margin-focus-capacity-expansion-strategic-talks"
+class="section level2">
+<h2>Rishabh Instruments’ H1 FY27 Review: Strong Growth, Margin Focus,
+Capacity Expansion &amp; Strategic Talks</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.RISHABH.html">RISHABH</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TVVISION.html">TVVISION</a></p>
+<p>Rishabh Instruments posted a robust H1 FY27, with its core
+electrical‑electronics instrumentation business up nearly 30% and
+margins around 23%, surpassing its 21‑22% guidance. The company managed
+commodity price spikes in copper, silver and polycarbonate by passing on
+costs where possible and improving automation to protect margins. Order
+books have tripled to a three‑month backlog, prompting capex completion
+on new Nashik facilities that will double production capacity over the
+next 3‑4 years. Management reaffirmed a 20‑22% margin target for FY27,
+expects continued 30% growth in both domestic and export markets, and
+remains open to acquisitions that add strategic value, though no deals
+are imminent. Discussions with potential strategic or financial
+partners, including a German firm, are ongoing but no concrete
+transaction has been announced; any material development will be
+disclosed per regulatory norms</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/xgmPY1-sPhU"
+class="uri">https://youtu.be/xgmPY1-sPhU</a> 16:21 (636s) </em></p>
+</div>
+<div id="quickcommerce-rally-boosts-swiggy-and-eternal-shares"
+class="section level2">
+<h2>Quick‑Commerce Rally Boosts Swiggy and Eternal Shares</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ITC.html">ITC</a>
+<code>ZOMATO</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.KOTAKBANK.html">KOTAKBANK</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ETERNAL.html">ETERNAL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HAL.html">HAL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SWIGGY.html">SWIGGY</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ULTRACEMCO.html">ULTRACEMCO</a></p>
+<p>Swiggy’s decision to exit ten tier‑2/3 Instamart cities aims to cut
+quick‑commerce losses by around ₹100 crore, improving capital efficiency
+and lifting its stock 4.5%. Simultaneously, reduced price wars from
+rivals like Zepto and Flipkart enhance margins for Eternal, whose market
+cap crossed ₹4 lakh crore, making it the 22nd largest BSE listed firm
+and surpassing many Nifty‑50 constituents. Analysts cite lower
+competition, steady food‑delivery performance, and growth opportunities
+in “go‑out” and AI‑driven services as key drivers. Despite high
+valuations (≈2× P/S, 44× EV/EBITDA, 75× P/E), rapid growth and
+consolidation in the sector support continued upside</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/Qo5qMW5t_S4"
+class="uri">https://youtu.be/Qo5qMW5t_S4</a> 15:39 (182s) </em></p>
+</div>
+<div id="cnbc-tv18-morning-market-briefing" class="section level2">
+<h2>CNBC TV18 Morning Market Briefing</h2>
+<p><code>TV18BRDCST</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MOTILALOFS.html">MOTILALOFS</a></p>
+<p>The video opens with upbeat music and announces that each morning the
+market countdown begins, featuring meticulous research and analysis
+aimed at helping viewers capitalize on the trading day. It is broadcast
+live from the CNBC TV18 Motilal Oswald Studio, and viewers are urged to
+follow CNBC TV18 across its digital platforms for more news and
+updates</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/VCQ7Vocs9lQ"
+class="uri">https://youtu.be/VCQ7Vocs9lQ</a> 15:23 (187s) </em></p>
+</div>
+<div
+id="niit-learning-systems-board-to-consider-share-buyback-on-dec-11"
+class="section level2">
+<h2>NIIT Learning Systems Board to Consider Share Buyback on Dec 11</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.NIITMTS.html">NIITMTS</a></p>
+<p>The board will meet on December 11 to decide on a share buyback,
+assessing size and price. As of September 30, NIIT had ₹694 cr net cash
+and ₹934 cr cash equivalents, with total equity and reserves around
+₹830 cr. A buyback up to 10% (≈₹83 cr) needs only board approval, while
+10‑25% (up to ≈₹207 cr) requires a shareholder special resolution. The
+company has sufficient cash, and the stock is currently in an
+upper‑circuit gain of about 20</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/gZ4VIpmnu0A"
+class="uri">https://youtu.be/gZ4VIpmnu0A</a> 15:10 (125s) </em></p>
+</div>
+<div id="anthropic-strengthens-ai-safeguards-against-crypto-cracking"
+class="section level2">
+<h2>Anthropic Strengthens AI Safeguards Against Crypto Cracking</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TVVISION.html">TVVISION</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MOTILALOFS.html">MOTILALOFS</a></p>
+<p>Anthropic has updated its security measures to prevent its AI models
+(Opus 5.5, Fable 5.2, Mythos 5.2) from being used to break modern
+cryptography, following a joint disclosure with OpenAI that their AIs
+uncovered weaknesses in current encryption. The move comes amid
+heightened industry and government calls for post‑quantum cryptography,
+NSA‑requested research pauses at Google and OpenAI, and market
+volatility, including a sharp drop in Bitcoin. The new safeguards aim to
+keep AI tools from facilitating code‑breaking while still allowing
+developers to fix outdated cipher suites and follow best practices</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/daETxcgaqtw"
+class="uri">https://youtu.be/daETxcgaqtw</a> 14:44 (193s) </em></p>
+</div>
+<div
+id="jm-financial-reduces-dixon-technologies-rating-amid-weak-festive-demand"
+class="section level2">
+<h2>JM Financial Reduces Dixon Technologies Rating Amid Weak Festive
+Demand</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.DIXON.html">DIXON</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.JMFINANCIL.html">JMFINANCIL</a></p>
+<p>JM Financial has lowered Dixon Technologies’ credit rating, shifting
+it from a more favorable outlook to a reduced stance due to subdued
+demand during the festive season. The downgrade reflects concerns over
+the company’s performance and includes an additional financial
+adjustment of $12,000. The decision was supported by analysts, including
+Sudarshan, who deemed the rating change appropriate under the current
+market conditions</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/HsqWIMv7M64"
+class="uri">https://youtu.be/HsqWIMv7M64</a> 14:36 (153s) </em></p>
+</div>
+<div
+id="upl-revises-restructuring-plan-acquires-investor-stakes-to-simplify-ownership-and-boost-value"
+class="section level2">
+<h2>UPL Revises Restructuring Plan, Acquires Investor Stakes to Simplify
+Ownership and Boost Value</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.UPL.html">UPL</a></p>
+<p>UPL has scrapped its February restructuring roadmap, opting for a
+simpler ownership structure by buying out private‑equity investors’
+stakes in its crop‑production businesses via a 7.91% share swap and
+$150 million cash payment. The move retains the strategic goals of
+making the group simpler, stronger and more valuable, but changes the
+execution path. CFO Bikash Prasad says the deal will drive EPS accretion
+(13‑15% by FY28) mainly from the new operating model and synergies, not
+just balance‑sheet effects. The company remains on track for an IPO of
+its Advantage Seeds platform, with regulator‑approved DRSP and a target
+listing by June 2027. Despite a modest increase in leverage from the
+cash outflow, UPL expects to meet its de‑leveraging target
+(net‑debt to‑EBITDA 1.2‑1.5×) through cash generation, monetisation and
+potential OFS proceeds. The agro‑chemical business has outperformed
+peers, delivering double‑digit revenue and EBITDA growth across seeds,
+India crop protection and international crop protection despite a
+challenging monsoon‑driven environment</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/2WYjZrrVH78"
+class="uri">https://youtu.be/2WYjZrrVH78</a> 14:28 (625s) </em></p>
+</div>
+<div
+id="microfinance-recovery-tested-by-drought-across-six-indian-states"
+class="section level2">
+<h2>Microfinance Recovery Tested by Drought Across Six Indian
+States</h2>
+<p><code>CRYSTALCP</code> <code>TV18BRDCST</code></p>
+<p>India’s microfinance sector shows improved asset quality, with
+overdue loans dropping to 1.5% and NBFC MFIs expanding while banks
+retreat. However, 66% of NBFC lending is tied to agriculture and 83% is
+rural, making it vulnerable to drought in Maharashtra, Karnataka, Andhra
+Pradesh, Telangana, Rajasthan and Gujarat. Collections remain strong
+(≈98%), but income disruptions may surface in the next crop cycle.
+Meanwhile, NBFC MFIs’ loan book grew 9.5% YoY despite a 6% fall in
+client numbers, while banks’ microfinance portfolio shrank over 33% due
+to reclassifications and write‑offs. The sector’s recovery faces a
+critical test from prolonged farm‑income stress</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/nAc6lZzOot0"
+class="uri">https://youtu.be/nAc6lZzOot0</a> 14:17 (193s) </em></p>
+</div>
+<div
+id="swiss-re-economist-on-us-rate-outlook-global-growth-and-indias-prospects"
+class="section level2">
+<h2>Swiss Re Economist on US Rate Outlook, Global Growth, and India’s
+Prospects</h2>
+<p><code>SWISSMLTRY</code></p>
+<p>Jerome Jean Haegeli, Group Chief Economist at Swiss Re‑Institute,
+expects the Fed to deliver a modest 25‑bp hike, keeping policy rates
+higher for longer, with 10‑year yields stabilising around 4.7‑5 %
+through 2027. Swiss Re’s global growth forecasts have been nudged up to
+2.6 % in 2026 and 2.8 % in 2027, but they rest on narrow foundations:
+AI‑driven capex and the wealth effect from soaring equity valuations,
+both of which could prove volatile. While the AI boom may be
+over‑valued, it is viewed as a genuine productivity driver rather than a
+bubble poised to trigger a crisis akin to 2008, given stronger bank
+balance sheets. For India, strong export performance, robust capex, and
+a rapidly expanding insurance market (still under‑penetrated at ~1.5 %
+of global premium) present growth opportunities. The economy can benefit
+from AI, infrastructure spending, and demographic advantages, provided
+it navigates the potential market turbulence and translates wealth gains
+into broader insurance coverage and higher‑value services</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/yqUMgO4567U"
+class="uri">https://youtu.be/yqUMgO4567U</a> 14:03 (844s) </em></p>
+</div>
+<div
+id="swiggy-instamart-pulls-out-of-10-tier23-cities-boosting-eternals-outlook"
+class="section level2">
+<h2>Swiggy Instamart Pulls Out of 10 Tier‑2/3 Cities, Boosting Eternal’s
+Outlook</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.DMART.html">DMART</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ETERNAL.html">ETERNAL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SWIGGY.html">SWIGGY</a></p>
+<p>Swiggy plans to exit around ten tier‑2 and tier‑3 markets to focus on
+profitability of its Instamart unit, aiming to cut losses by roughly
+₹100 crore. The move reduces competition for Blinkit, Zepto and other
+quick‑commerce players, prompting analysts to upgrade Eternal’s rating
+with a ₹450 target price. Positive sentiment also lifts Avenue
+Supermarts, creating a broadly favorable environment for quick‑commerce
+stocks</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/IRmxvAzSywk"
+class="uri">https://youtu.be/IRmxvAzSywk</a> 13:55 (145s) </em></p>
+</div>
+<div
+id="tamilnad-mercantile-bank-on-rbis-50-bps-repo-rate-hike-and-portfolio-strategy"
+class="section level2">
+<h2>Tamilnad Mercantile Bank on RBI’s 50 bps Repo Rate Hike and
+Portfolio Strategy</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TMB.html">TMB</a></p>
+<p>The bank’s management highlighted that the recent 50 bps repo rate
+increase, following an earlier 25 bps hike, could add roughly five basis
+points to its net interest margin, though some of the upside may be
+offset by higher deposit costs. They expect modest deposit repricing and
+see limited impact on loan demand, especially in short‑term segments.
+While general‑purpose bonds are being considered for future funding,
+priority remains on stable deposits and refinancing under priority
+sector lending. The bank’s gold loan book now represents about 48 % of
+advances, but a proactive cumulative risk haircut (currently up to 9 %)
+and prudent LTV limits are intended to mitigate price‑volatility risk.
+Meanwhile, a strong focus on MSME growth continues, with a 23 %+
+quarter‑on‑quarter increase</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/_YKa63oC39o"
+class="uri">https://youtu.be/_YKa63oC39o</a> 13:26 (487s) </em></p>
+</div>
+<div
+id="india-10year-gsec-slides-below-7.30-as-markets-await-us-fed-decision"
+class="section level2">
+<h2>India 10‑Year G‑Sec Slides Below 7.30% as Markets Await US Fed
+Decision</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.RECLTD.html">RECLTD</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.UNIONBANK.html">UNIONBANK</a>
+<code>NECCLTDPP</code> <code>HDBFS</code></p>
+<p>The 10‑year G‑sec eased to just under 7.30% on the back of a
+₹100,000‑crore 14‑day VRR infusion, while the rupee also weakened. Crude
+oil rose above $90 and US 10‑year yields hit 5% ahead of the Fed’s
+rate‑hike decision and a $230 billion T‑bill auction. Private bond
+issuance stayed robust at about ₹17,000 crore, led by Union Bank of
+India (≈₹7,000 crore, 10‑yr), REC (≈₹8,000 crore, 3‑5 yr), HDB Financial
+(≈₹2,100 crore), Bengaluri North City Corp (₹199 crore, 4‑yr) and a
+₹250 crore issue maturing in 2028</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/1kvfWLvETUc"
+class="uri">https://youtu.be/1kvfWLvETUc</a> 13:14 (177s) </em></p>
+</div>
+<div
+id="aipowered-airport-transformation-from-asset-management-to-seamless-passenger-journeys"
+class="section level2">
+<h2>AI‑Powered Airport Transformation: From Asset Management to Seamless
+Passenger Journeys</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TVVISION.html">TVVISION</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.GMRAIRPORT.html">GMRAIRPORT</a></p>
+<p>In a CNBC AI Vantage episode filmed at IBM Think Contour 2026, Adani
+Airports’ Chief Digital Officer Ekta Ghosh and IBM Consulting’s
+Sanjay Mittal discuss how IBM Maximo enables a unified, data‑driven
+record of 35,000+ assets across multiple airports, improving lifecycle
+management, cybersecurity, and operational efficiency. They emphasize
+responsible autonomy, keeping humans in the loop for high‑risk decisions
+while allowing AI to handle low‑risk tasks. Looking ahead, they see AI
+delivering predictive maintenance, cobotic workflows, and real‑time
+insights that prevent service disruptions and enhance passenger
+experience. IBM’s role extends beyond implementation to ongoing
+partnership, driving adoption, continuous improvement, and a
+transformation toward a seamless, AI‑enabled airport where passengers
+experience a smooth journey with minimal visible human intervention</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/ZM5Sy3PxLPs"
+class="uri">https://youtu.be/ZM5Sy3PxLPs</a> 13:07 (719s) </em></p>
+</div>
+<div
+id="ttk-prestiges-new-product-strategy-aims-to-boost-growth-amid-margin-pressures"
+class="section level2">
+<h2>TTK Prestige’s New Product Strategy Aims to Boost Growth Amid Margin
+Pressures</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TTKPRESTIG.html">TTKPRESTIG</a></p>
+<p>Management highlighted that four upcoming products across various
+categories are expected to significantly drive top‑line growth and
+eventually improve margins, emphasizing premium yet affordable
+innovation. While raw material costs have shown slight stabilization,
+the company does not plan to raise prices in the next few quarters,
+opting to focus on consumer satisfaction and market share gains despite
+ongoing industry‑wide margin pressure</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/q87yyaPr-3g"
+class="uri">https://youtu.be/q87yyaPr-3g</a> 12:51 (201s) </em></p>
+</div>
+<div
+id="veritas-finance-ipo-launch-highlights-managements-outlook-and-challenges"
+class="section level2">
+<h2>Veritas Finance IPO Launch Highlights Management’s Outlook and
+Challenges</h2>
+<p><code>AVAILFC</code></p>
+<p>The MDN CEO, D. Arul Mani, discussed Veritas Finance’s ₹1,200 crore
+IPO, outlining a ₹900 crore primary raise intended to sustain growth for
+the next three years. He noted a strong CRAR of ~29% and projected that
+the new capital will maintain this buffer while supporting continued AUM
+expansion at roughly 30‑35% annually before another fundraising round is
+needed. Mani explained the company’s asset‑liability mismatch – 73%
+floating‑rate borrowings versus ~80% fixed‑rate loan book – and said the
+firm absorbs rate‑rise costs, leveraging high spreads, disciplined
+expense management, and a shift toward lower‑risk assets (housing and
+vehicle loans) to protect margins. He reported low NPA levels (≈0.5% for
+vehicle loans, ≤1.5% for housing) and confidence in credit quality
+despite recent RBI rate hikes. The discussion concluded with optimism
+about post‑listing performance and future growth targets</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/R0XDyoZKUIw"
+class="uri">https://youtu.be/R0XDyoZKUIw</a> 12:44 (520s) </em></p>
+</div>
+<div
+id="swara-baby-products-ipo-flat-debut-management-outlook-and-growth-prospects"
+class="section level2">
+<h2>Swara Baby Products IPO: Flat Debut, Management Outlook, and Growth
+Prospects</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.DYNPRO.html">DYNPRO</a></p>
+<p>Swara Baby Products listed around its issue price of ₹111 after an
+IPO that was down‑scaled from ₹1,000 cr to ₹800 cr and then to ₹631 cr
+due to a 66% subscription and weak retail demand. Management attributed
+the muted demand to limited awareness of the contract‑manufacturing
+hygiene segment. Post‑listing, the company will allocate ₹198 cr to
+capacity expansion, use ₹127 cr for debt repayment, and retain ₹50 cr
+for general corporate purposes, keeping overall debt around ₹450 cr (DE
+ratio 0.2‑0.3). Margins are expected to stabilise at 14‑15% EBITDA, with
+product‑specific profitability varying across baby diapers, adult
+diapers, and feminine hygiene items. The firm projects sustained revenue
+growth of ~20% YoY, driven by under‑penetrated markets, and aims for net
+profit of at least ₹150 cr in two years, while acknowledging the need
+for better investor communication</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/hYQTG5c1zIY"
+class="uri">https://youtu.be/hYQTG5c1zIY</a> 12:24 (631s) </em></p>
+</div>
+<div id="jsw-energy-strong-q2-performance-and-growth-outlook"
+class="section level2">
+<h2>JSW Energy: Strong Q2 Performance and Growth Outlook</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.JSWENERGY.html">JSWENERGY</a></p>
+<p>JSW Energy posted a 23% YoY revenue rise and 50% profit jump in Q2,
+driven by a 17% increase in power generation. Thermal output grew 13%
+with a plant load factor of 75% (vs. 68% national avg), while solar and
+wind contributed 36% and 25% respectively. Management targets 3 GW of
+capacity additions in FY27, backed by ₹22,000 cr capex, and aims for
+30 GW total capacity by 2030. The stock, after a recent correction,
+trades at ~18× FY28 earnings, offering a reasonable valuation given the
+robust earnings visibility and expansion pipeline</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/st3vqrOoSoQ"
+class="uri">https://youtu.be/st3vqrOoSoQ</a> 12:18 (140s) </em></p>
+</div>
+<div id="ailed-growth-strategy-at-ltm-vayru-lamu"
+class="section level2">
+<h2>AI‑Led Growth Strategy at LTM Vayru Lamu</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.LTM.html">LTM</a></p>
+<p>The CEO discussed LTM’s five‑year luxury goal to double revenue,
+targeting 15‑16% annual growth after years of single‑digit gains. He
+highlighted a new trillion‑dollar addressable market in AI‑driven
+business transformation, noting that AI‑infused revenue now exceeds 80%
+and AI‑native services account for 13% of total revenue. Sequential
+growth is expected to accelerate in H2 FY27, with real acceleration
+projected from FY28 onward. The company does not anticipate further
+productivity‑driven price deflation beyond FY27, and aims to maintain
+margins steady while pursuing higher growth, targeting a 200‑basis‑point
+margin expansion in the longer term despite forex headwinds. Traditional
+large deals are evolving toward vendor consolidation, tech‑stack
+modernization, and rapid, iterative AI projects, often with shorter
+tenures. The firm sees significant opportunities in cybersecurity
+remediation and modernization, especially in banking, and remains
+optimistic about sustaining growth while protecting margins</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/P4_v9tx9uPE"
+class="uri">https://youtu.be/P4_v9tx9uPE</a> 12:06 (577s) </em></p>
+</div>
+<div id="boschs-india-surge-87-stock-rally-driven-by-strategic-moves"
+class="section level2">
+<h2>Bosch’s India Surge: 87% Stock Rally Driven by Strategic Moves</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BOSCHLTD.html">BOSCHLTD</a>
+<code>TATACAP</code></p>
+<p>Bosch’s Indian shares have surged nearly 87% since March lows,
+boosted by a 1‑for‑5 stock split and bonus issue slated for Dec 23. The
+parent’s renewed focus on India is evident in three key actions: a joint
+venture with Tata Autocom for e‑axles and EV components targeting Q3
+FY 28; a massive ₹9,000 crore acquisition of Bosch Chassis to broaden
+braking and safety systems; and a partnership for brakes and wheels,
+with operations expected by 2026 to raise content per vehicle,
+especially in commercial segments. Future catalysts include the launch
+of the CAFE Phase‑3 platform (April 27) for EVs, hybrids and CNG
+vehicles, and pending approval of a two‑wheeler ADAS system, which
+together could further propel Bosch’s growth in India</p>
+<p><em>NDTV: <a href="https://youtu.be/GbnXw5cBosc"
+class="uri">https://youtu.be/GbnXw5cBosc</a> 11:54 (165s) </em></p>
+</div>
+<div
+id="growth-outlook-samhi-hotels-targets-9-samestore-revpar-growth-and-revenue-doubling-by-fy32"
+class="section level2">
+<h2>Growth Outlook: Samhi Hotels Targets 9% Same‑Store RevPAR Growth and
+Revenue Doubling by FY32</h2>
+<p><code>BENARAS</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SAMHI.html">SAMHI</a>
+<code>TV18BRDCST</code></p>
+<p>Samhi Hotels’ CEO Ashish Jhaakamvala outlined a roadmap to lift
+revenue from ₹1,270 cr in FY26 to ₹3,000‑3,200 cr by FY32, driven by
+9‑11% annual same‑store growth, operating leverage, and a pipeline of
+~1,700 new upscale rooms (75% in upper‑upscale/luxury) adding premium
+revenue per key. EBITDA is expected to rise from ₹859 cr in FY30 to
+₹1,250 cr in FY32. Margin recovery is projected as GST impacts fade for
+upscale assets and existing properties stabilize, targeting ~40%
+margins. The company has built a safety cushion of ₹800‑₹900 cr,
+reducing reliance on external capital, and plans to maintain leverage
+below 2.5× even if growth moderates. Risks include approval delays, but
+inventory buffers have been created. The firm anticipates a strong FY31
+Q4, especially given seasonal demand</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/-xEBPMW_aM8"
+class="uri">https://youtu.be/-xEBPMW_aM8</a> 11:45 (461s) </em></p>
+</div>
+<div
+id="upls-revised-restructuring-wins-analyst-praise-advanta-ipo-planned-minor-impact-from-pi-industries-update"
+class="section level2">
+<h2>UPL’s Revised Restructuring Wins Analyst Praise, Advanta IPO
+Planned, Minor Impact from PI Industries Update</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.UPL.html">UPL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.PIIND.html">PIIND</a></p>
+<p>UPL has withdrawn its February 2026 composite scheme of arrangement
+and announced a revised restructuring that, according to Aquarius
+Securities’ Siddharth Ghandekar, eliminates the holding‑company discount
+in the global crop‑protection business, improves valuation for minority
+shareholders, and clears the path for an Advanta IPO. The new structure
+gives PE investors a clean split between global and local
+crop‑protection and manufacturing, and should drive the holding‑company
+discount to near zero across three verticals. While a 10% EPS boost is
+unlikely before FY 2028‑29, synergies are expected to materialise by the
+second half of FY 2028. Upswing’s ~7.5% stake will be locked for six
+months, with no sell‑off anticipated for the next 12‑24 months. Advanta,
+78% owned by UPL, is slated for an IPO within the next 12‑15 months; UPL
+plans to dilute about 8% of its stake, raising roughly $2.8 bn to
+address debt and strengthen the balance sheet, with scope for further
+5‑10% dilution in 2028‑29. A minor earnings guidance lift for PI
+Industries (≈1% top‑line, 18% profit) was noted but deemed immaterial.
+Overall, the analyst raised UPL’s target price, citing the revised
+restructuring as a catalyst</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/43EB54F-KmM"
+class="uri">https://youtu.be/43EB54F-KmM</a> 11:35 (362s) </em></p>
+</div>
+<div
+id="jk-cement-fy27-outlook-23-mt-target-1314-yoy-growth-rebounding-demand-steady-margins"
+class="section level2">
+<h2>JK Cement FY27 Outlook: 23 Mt Target, 13‑14% YoY Growth, Rebounding
+Demand &amp; Steady Margins</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.JKCEMENT.html">JKCEMENT</a></p>
+<p>JK Cement’s Business Head Anuj Khandelwal outlined the company’s plan
+to reach ~23 million tonnes in FY27, driven by 13‑14% annual volume
+growth. Demand is recovering post‑Diwali, though regional constraints
+(e.g., Delhi NCR ban, West India drought) persist. H1 saw 19‑20% growth;
+H2 is expected to deliver double‑digit growth, aiming for FY total near
+23 Mt. Price hikes of ₹8‑10/ton in the trade segment and a temporary ₹20
+erosion in non‑trade were largely absorbed. Fuel costs are set to rise
+in Q3 before easing in Q4, with EBITDA expected to stay around ₹900‑₹920
+per tonne. Net debt is projected to rise to about ₹5,500 cr
+(debt‑to‑EBITDA ~2.2‑2.3) during the next 12‑15 months, then normalize
+post‑expansion. The paint business is on track to break even this year
+with revenues of ₹550‑₹600 cr, with gradual ramp‑up thereafter. Overall,
+JK Cement is outpacing the industry, leveraging new capacity and
+diversifying into paints while managing cost and debt pressures</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/wXwBROKawLo"
+class="uri">https://youtu.be/wXwBROKawLo</a> 11:19 (586s) </em></p>
+</div>
+<div id="blockdeal-recap-promoter-stakes-sold-across-multiple-stocks"
+class="section level2">
+<h2>Block‑Deal Recap: Promoter Stakes Sold Across Multiple Stocks</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SHILPAMED.html">SHILPAMED</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ADANIPOWER.html">ADANIPOWER</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ASTERDM.html">ASTERDM</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ANTHEM.html">ANTHEM</a></p>
+<p>Yesterday saw several notable block deals: GQG Partners exited its
+entire 3% holding in Adani Power (≈₹10,153 cr), causing a sharp sell‑off
+and a 3.5% pre‑open dip. Anthem Bio’s promoters sold a 3.5% stake
+(~₹2,000 cr), with SBI Mutual Fund as a buyer. Shilpa Medicare’s
+promoters off‑loaded 1.5%, bought by HDFC Mutual Fund, SBI Life
+Insurance and Abu Dhabi’s ADYA. TPG reduced its stake in Aster DM
+Healthcare by 1.8%; having sold about 9.5% since August 2026, it is now
+effectively out, removing overhang. Investors are advised to watch these
+stocks in today’s session</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/gXPhI5gFb1A"
+class="uri">https://youtu.be/gXPhI5gFb1A</a> 11:11 (121s) </em></p>
+</div>
+<div id="swiggy-instamart-pulls-back-from-tier23-markets"
+class="section level2">
+<h2>Swiggy Instamart Pulls Back from Tier‑2/3 Markets</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SWIGGY.html">SWIGGY</a></p>
+<p>Swiggy’s instant grocery arm is exiting ten tier‑2 and tier‑3
+cities—about 8% of its 133‑city footprint and 1,240 dark‑store
+network—to focus on densifying dark‑store operations in core markets.
+While it added 69 new stores in Q2 FY27 where demand is strong, the
+company is recalibrating its presence in smaller markets for long‑term
+viability and has recently cut roughly 340 jobs as part of broader
+cost‑saving measures</p>
+<p><em>NDTV: <a href="https://youtu.be/Tp2IIdD35PI"
+class="uri">https://youtu.be/Tp2IIdD35PI</a> 10:52 (123s) </em></p>
+</div>
+<div id="market-lacks-triggers-earnings-to-drive-next-move"
+class="section level2">
+<h2>Market Lacks Triggers, Earnings to Drive Next Move</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.KOTAKBANK.html">KOTAKBANK</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SWIGGY.html">SWIGGY</a>
+<code>AGCNET</code></p>
+<p>Sanjeev Prasad notes that after a sharp rebound from lows, Indian
+equities are now priced on modest expectations, with valuations still
+reasonable but future upside hinging on a further drop in oil prices—a
+trigger that has yet to materialise. He flags two key assumptions baked
+into the market: continued decline in crude prices and stable
+volumes/margins next year, both of which lack clear evidence. Rising
+government intervention poses a risk to profitability across sectors,
+though it can also be supportive (e.g., domestic manufacturing
+incentives). Looking ahead, the strongest earnings upside is likely to
+come from autos, durables, staples, and banks, driven by moderate demand
+and improving margins. IT services remain under pressure, with limited
+top‑line growth and a shift from AI hype to cybersecurity narratives.
+Overall, the market is transitioning to an earnings‑driven phase, but
+without clear macro triggers the rally may stay moderate</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/KdOxlGVqe1E"
+class="uri">https://youtu.be/KdOxlGVqe1E</a> 10:46 (811s) </em></p>
+</div>
+<div
+id="delhis-new-liquor-excise-duty-impact-on-premium-spirits-stock-outlook"
+class="section level2">
+<h2>Delhi’s New Liquor Excise Duty: Impact on Premium Spirits &amp;
+Stock Outlook</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.RADICO.html">RADICO</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ABDL.html">ABDL</a>
+<code>MCDOWELL-N</code></p>
+<p>Delhi will raise liquor excise duties by 20‑25% effective
+April 1 2027, aiming to generate ₹1,000‑1,200 crore in extra revenue.
+Around 75 vendors may shut, retail will consolidate, and higher prices
+could dent volumes in Q1‑FY28. However, the policy favours premium
+brands, offering dealers greater incentives to push higher‑priced
+spirits. This benefits premium‑focused companies like United Spirits and
+Radico Khaitan, while potentially hurting mass‑market players such as
+Allied Blenders and Tilak Nagar (Imperial Blue). The ultimate effect
+depends on the final duty slabs, which are yet to be published</p>
+<p><em>NDTV: <a href="https://youtu.be/6Gs1DvncolI"
+class="uri">https://youtu.be/6Gs1DvncolI</a> 10:11 (108s) </em></p>
+</div>
+<div
+id="market-open-mixed-movements-with-nifty-flat-sensex-up-344-points"
+class="section level2">
+<h2>Market Open: Mixed Movements with Nifty Flat, Sensex Up 344
+Points</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.VBL.html">VBL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.NDL.html">NDL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.GRASIM.html">GRASIM</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TATACONSUM.html">TATACONSUM</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SWIGGY.html">SWIGGY</a>
+<code>SRPL-RE</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TATAMOTORS.html">TATAMOTORS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ITC.html">ITC</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TRIDENT.html">TRIDENT</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.DABUR.html">DABUR</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.KITEX.html">KITEX</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.INFY.html">INFY</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.GPPL.html">GPPL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SCODATUBES.html">SCODATUBES</a>
+<code>BENARAS</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HDFCBANK.html">HDFCBANK</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ALIVUS.html">ALIVUS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TCS.html">TCS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.EMAMIREAL.html">EMAMIREAL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.RAYMOND.html">RAYMOND</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.VIKRAMSOLR.html">VIKRAMSOLR</a></p>
+<p>The Sensex opened higher by 344 points to 84,751, while the Nifty
+hovered around 25,968, showing little change. Nifty Bank rose ~0.25%,
+Mid‑Cap fell 0.17%, and overall market breadth was positive with about
+1,100 advancing versus ~670 declining stocks. Insurance and IT stocks
+such as TCS, Infosys, and Eternal showed gains, whereas HBI, HUL, Tata
+Consumer, Adani Port, and HDFC Bank slipped modestly. Heavy selling was
+seen in PTM, Swiggy, Ascent Realty, and Varun Beverages on high volume.
+Textile and apparel names led the rallies: Nandan Denim (+10%), Trident
+(+7.5%), Kitex Garments, and Quikheel (≈20% weekly gain). Mid‑cap banks
+(South Indian Bank, Bank of India) and other mid‑caps like Bank of
+Maharashtra, APL Apollo Tubes, and Audient Pro posted gains, some on
+open‑offer news. Adani Power rose ~0.33% after GQG overhang eased; Adani
+Enterprises was flat. Overall, the market opened green with around 36
+points of net upside</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/0RBAAlaGKy8"
+class="uri">https://youtu.be/0RBAAlaGKy8</a> 09:58 (286s) </em></p>
+</div>
+<div
+id="key-market-insights-from-deven-choksey-on-insurance-ems-food-delivery-and-industrials"
+class="section level2">
+<h2>Key Market Insights from Deven Choksey on Insurance, EMS, Food
+Delivery, and Industrials</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BEML.html">BEML</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.LICHSGFIN.html">LICHSGFIN</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.UPL.html">UPL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.DATAPATTNS.html">DATAPATTNS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ALIVUS.html">ALIVUS</a>
+<code>ZOMATO</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.PGEL.html">PGEL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.DYCL.html">DYCL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BHARATFORG.html">BHARATFORG</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.AMBER.html">AMBER</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.AARON.html">AARON</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HAVELLS.html">HAVELLS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SWIGGY.html">SWIGGY</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.PIIND.html">PIIND</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HDFCLIFE.html">HDFCLIFE</a></p>
+<p>Deven Choksey highlighted a broadly disappointing insurance backdrop,
+noting sluggish life‑insurance growth (SBA Life losing share to HDFC),
+challenging crop‑insurance underwriting, and stronger health‑insurance
+performance. He suggested waiting for clearer valuation entry points
+despite distribution strengths of LIC and SBA. In the EMS space, stocks
+like Polycap, KAI Industries, and Havells rebounded on copper price
+recovery, though inventory issues could pressure margins. Regarding
+food‑delivery, Swiggy and Zomato are seen as comparable, but high
+valuations deter immediate buying. On UPL, restructuring and
+corporate‑structure complexities warrant caution, even though the
+broader agro‑chemical sector has seen significant price corrections.
+Finally, BEL, Data Patterns, and Bharat Forge posted notable gains, the
+latter buoyed by a new fighter‑aircraft contract</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/WMGlTH7fVdk"
+class="uri">https://youtu.be/WMGlTH7fVdk</a> 09:53 (490s) </em></p>
+</div>
+<div
+id="it-sector-outlook-stable-growth-aidriven-opportunities-and-valuation-upside"
+class="section level2">
+<h2>IT Sector Outlook: Stable Growth, AI‑Driven Opportunities, and
+Valuation Upside</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.INFY.html">INFY</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.GANGESSECU.html">GANGESSECU</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BDL.html">BDL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.LTM.html">LTM</a></p>
+<p>Wedbush’s Moshe Khatri highlights that Indian IT services have
+rebounded sharply, with Nifty IT up over 30% since July. He expects
+modest top‑line growth and stable or improving margins over the next
+6‑12 months, citing better visibility and limited pushback from
+management. Companies are re‑pricing legacy contracts for AI impact,
+shifting to outcome‑based, fixed‑price models, and targeting AI across
+infrastructure, data, implementation, and lab services. Private
+AI‑native firms (~$400 M run‑rate) are growing &gt;30% annually.
+Upcoming Accenture results (Dec 17) may set a benchmark, but demand for
+discretionary work appears intact in India. Cybersecurity remediation
+factories are emerging as a growth engine, potentially adding 1‑2 pp to
+IT growth rates. Valuations have risen from ~8× to 12‑15× EV/EBITDA,
+still below historic peaks; Khatri sees potential P/E re‑rating to
+15‑20× if growth reaches 5‑10%, implying a 1.5‑2× multiple expansion. He
+recommends large caps Accenture, Infosys, and Cognizant as top ideas</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/sP9Er7koCkc"
+class="uri">https://youtu.be/sP9Er7koCkc</a> 09:46 (677s) </em></p>
+</div>
+<div
+id="good-time-to-bet-on-it-stocks-after-months-of-caution-matt-ortons-picks"
+class="section level2">
+<h2>Good Time To Bet On IT Stocks After Months Of Caution? – Matt
+Orton’s Picks</h2>
+<p><code>SPELS</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.DLF.html">DLF</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.INDIGO.html">INDIGO</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TECHM.html">TECHM</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.INFY.html">INFY</a></p>
+<p>Matt Orton and Raymond James strategist discuss expectations for Fed
+policy, suggesting a modest rate hike in March and a less hawkish tone
+could boost markets. They highlight Broadcom earnings as a semiconductor
+barometer and note stable oil prices aiding margins for Indian travel
+and real‑estate firms like Indigo, Indian hotels, and DLF. Orton’s
+outlook on Indian IT improves, favoring Infosys and Tech Mahindra as
+cheap, potentially AI‑benefiting players. He downplays the Tesla‑SpaceX
+merger talk, seeing no negative signal, but remains bearish on Nvidia,
+recommending alternatives like TSMC or Micron for semiconductor
+exposure. Overall, he sees upside in selective Indian stocks and
+cautious optimism for broader markets</p>
+<p><em>NDTV: <a href="https://youtu.be/8kG9fthMvN4"
+class="uri">https://youtu.be/8kG9fthMvN4</a> 09:38 (596s) </em></p>
+</div>
+<div
+id="brokerage-calls-hyundai-india-overweight-upl-receives-buy-recommendations"
+class="section level2">
+<h2>Brokerage Calls: Hyundai India Overweight, UPL Receives Buy
+Recommendations</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.UPL.html">UPL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HYUNDAI.html">HYUNDAI</a></p>
+<p>Morgan Stanley initiates coverage on Hyundai India with an Overweight
+rating and a target price of ₹2,438, citing expected volume growth in
+FY28, improving margins from lower commodity costs, and upcoming model
+launches (beyond CNG, Nu, EV SUV, Kata upgrade). HSBC upgrades UPL to
+Buy with a target of ₹680, Jefferies raises its Buy target to ₹670, and
+Kotak maintains a Buy rating with a target of ₹620, citing a simplified
+restructuring plan that offers PE exit options and removes the core
+discount risk</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/oacVCyS82Eg"
+class="uri">https://youtu.be/oacVCyS82Eg</a> 09:27 (144s) </em></p>
+</div>
+<div
+id="cnbc-tv18-market-wrap-mixed-performance-across-life-insurance-general-insurance-and-key-stocks"
+class="section level2">
+<h2>CNBC TV18 Market Wrap: Mixed Performance Across Life Insurance,
+General Insurance, and Key Stocks</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ICICIGI.html">ICICIGI</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.NIACL.html">NIACL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.STARHEALTH.html">STARHEALTH</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.PAYTM.html">PAYTM</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ICICIPRULI.html">ICICIPRULI</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.COHANCE.html">COHANCE</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TRIDENT.html">TRIDENT</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.EIHOTEL.html">EIHOTEL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SAMHI.html">SAMHI</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SBILIFE.html">SBILIFE</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.GODIGIT.html">GODIGIT</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SWIGGY.html">SWIGGY</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MAXESTATES.html">MAXESTATES</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BAJAJAUTO.html">BAJAJ-AUTO</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.NIVABUPA.html">NIVABUPA</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TTKPRESTIG.html">TTKPRESTIG</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HDFCLIFE.html">HDFCLIFE</a></p>
+<p>Life insurers posted broadly negative November results, with SBI Life
+seeing the steepest decline (total APE -3%, retail APE -5%). HDFC Life
+and Access Max showed modest growth, while others were flat or down. In
+general insurance, most firms lagged the industry’s 14% premium growth,
+except Star Health (+15% vs 11% sector). Paytm may face selling pressure
+as shareholders look to offload a ₹2,000 cr stake at ₹1,700/share.
+Cohane Lifesciences got a three‑month operational reprieve, Trident
+secured a U.S. patent for fitted‑sheet tech, and EIH received an ₹81 cr
+capital subsidy. Samhi Hotels set aggressive FY targets (revenue
+~₹3 trn, EBITDA ~₹1.25 trn) driven by a 1,700‑room expansion. Swiggy
+plans to exit 10 tier‑2/3 cities to improve profitability, contrasting
+with Blinkit’s expansion. ZenTech launched an autonomous drone
+interceptor, while TTK Prestige announced a ₹500 cr investment and 380
+new products, aiming for 40% market‑reach growth. On commodities, crude
+oil rebounded above $90/barrel amid Gulf tensions, copper and zinc rose,
+but precious metals fell as the dollar hit 21‑month highs and markets
+price in a 25‑bp Fed rate hike</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/ij7H7tqwkd0"
+class="uri">https://youtu.be/ij7H7tqwkd0</a> 09:07 (548s) </em></p>
+</div>
+<div
+id="big-movers-on-tuesday-himadri-specialty-data-patterns-aurionpro-solutions-rally"
+class="section level2">
+<h2>Big Movers on Tuesday: Himadri Specialty, Data Patterns &amp;
+Aurionpro Solutions Rally</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BEML.html">BEML</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.RELIANCE.html">RELIANCE</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.DATAPATTNS.html">DATAPATTNS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HDFCBANK.html">HDFCBANK</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HSCL.html">HSCL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BHARATFORG.html">BHARATFORG</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.AURIONPRO.html">AURIONPRO</a>
+<code>GET&amp;D</code> <code>GEPIL</code></p>
+<p>On Tuesday’s expiry session, turnover rebounded to ~₹2,500 cr, with
+six stocks crossing the ₹50 cr volume mark. Himadri Specialty Chemicals
+surged ~9% on 3.98 cr shares traded (vs. 10 lakh 20‑day avg) and
+delivery volume jumped six‑fold to 2.55 cr shares. Data Patterns rose
+~10% on 5 cr shares (vs. 8 lakh avg) with delivery at 1 cr shares, far
+above its 1.5 lakh avg. Aurionpro Solutions hit a 20% upper‑circuit,
+trading 1.2 cr shares (vs. 95 k avg) and delivering 8 lakh shares, well
+above its 41 k avg. HDFC Bank and Reliance also posted heavy turnover,
+with Reliance nearing ₹200 cr. Overall, the session saw unusually high
+volumes and strong delivery figures for the highlighted stocks</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/sEN_zzsy9KI"
+class="uri">https://youtu.be/sEN_zzsy9KI</a> 09:07 (168s) </em></p>
+</div>
+<div id="fed-policy-outlook-tech-market-sentiment"
+class="section level2">
+<h2>Fed Policy Outlook &amp; Tech Market Sentiment</h2>
+<p>Geoffrey Dennis discussed the current volatility in global tech,
+emphasizing that while Nvidia faces challenges, its long‑term story
+remains intact and AI‑related stocks could still perform well. He
+highlighted cybersecurity as a resilient theme and noted that the Fed is
+likely to implement a modest 25 bps hike this cycle, with a larger
+50 bps increase expected in early 2027, given persistent inflation
+pressures</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/cmQ6ELhZItc"
+class="uri">https://youtu.be/cmQ6ELhZItc</a> 08:57 (446s) </em></p>
+</div>
+<div
+id="uk-raises-social-media-age-limit-to-16-imposes-heavy-fines-for-noncompliance"
+class="section level2">
+<h2>UK Raises Social Media Age Limit to 16, Imposes Heavy Fines for
+Non‑Compliance</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MODTHREAD.html">MODTHREAD</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HEALTHX.html">HEALTHX</a></p>
+<p>The government announced new regulations that will raise the minimum
+age for having a social‑media account to 16 and introduce fines of up to
+£18 million for platforms that fail age‑verification checks. The rules
+target design features that cause harm—such as infinite scrolls,
+recommender algorithms, engagement metrics, and time‑limited
+content—regardless of a service’s name or size, and will apply to major
+platforms including Facebook, Instagram, TikTok, YouTube, X, Snapchat,
+Reddit, Discord, Twitch, Pinterest and Threads. Additional measures
+slated for May will restrict stranger communication and live streaming,
+impose overnight curfews and disable autoplay for 16‑ and 17‑year‑olds,
+and close loopholes allowing logged‑out users to see infinite feeds.
+Future legislation will regulate AI chatbots, enforce online‑safety
+duties, and coordinate with health services to address the mental‑health
+impacts of online harms on young people</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/KvrR_ZLWBtY"
+class="uri">https://youtu.be/KvrR_ZLWBtY</a> 08:56 (269s) </em></p>
+</div>
+<div
+id="ashish-chauhan-on-nses-market-boom-ipo-pipeline-and-2027-outlook"
+class="section level2">
+<h2>Ashish Chauhan on NSE’s Market Boom, IPO Pipeline and 2027
+Outlook</h2>
+<p>CEO Ashish Chauhan reflects on the decade‑long effort to list NSE,
+highlighting the regulatory, governance and technology reforms that
+secured approval and positioned NSE among the world’s best exchanges. He
+celebrates the democratization of Indian capital markets—now serving
+13.8 crore investors, 9 crore households, and a growing share of
+women—and notes the surge in trading volumes across equities,
+derivatives, commodities and bond distribution after recent global
+headwinds eased. Chauhan outlines an active IPO pipeline for 2027, with
+60‑70 main‑board listings and many SME offerings, and discusses the new
+cash‑market framework that separates cash and derivatives pricing,
+expected to boost volumes further. He also emphasizes the launch of
+corporate‑debt index futures, seeing huge hedging potential as debt
+derivatives dominate globally. Concluding with a personal anecdote, he
+ties his own “from‑nothing” journey to the broader narrative that
+extraordinary success is now possible in India</p>
+<p><em>NDTV: <a href="https://youtu.be/IwMbQud6XT8"
+class="uri">https://youtu.be/IwMbQud6XT8</a> 08:45 (976s) </em></p>
+</div>
+<div id="us-markets-rebound-on-tech-chip-gains-ahead-of-fed-decision"
+class="section level2">
+<h2>US Markets Rebound on Tech &amp; Chip Gains Ahead of Fed
+Decision</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ADANIPOWER.html">ADANIPOWER</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ASTERDM.html">ASTERDM</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ANTHEM.html">ANTHEM</a></p>
+<p>The CNBC TV18 Morning Call recap highlighted a modest U.S. equity
+rally, with Nasdaq up ~0.8% and S&amp;P 500 up ~0.5% driven by tech and
+chip stocks, while Nvidia slid for a fifth session ahead of its
+quarterly filing. Oil prices hovered around $90‑$91, 10‑year yields near
+5%, and the dollar index slipped below 95. In India, the Nifty faced
+mixed signals: resistance around 26,140‑26,270, support near 25,820, and
+a net foreign institutional sell of ~₹10,000 cr offset by strong
+domestic buying. Futures showed a short bias (~75% shorts) but some long
+additions. Calls were heavy near the 26,000‑26,200 zone, with puts
+around 25,700. Macro outlook: stable rupee, lower commodity prices,
+steady credit growth, limited rate hikes. Macquarie’s Suresh Ganapati
+recommends large‑cap exposure—banks, capital markets, autos, power,
+industrials, consumer discretionary—citing a 13% upside target for the
+Nifty 50 at a 20‑times FY28 earnings multiple</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/0vo3Q7_6lRI"
+class="uri">https://youtu.be/0vo3Q7_6lRI</a> 08:39 (588s) </em></p>
+</div>
+<div id="asian-markets-slip-while-wall-street-gains-fed-decision-looms"
+class="section level2">
+<h2>Asian Markets Slip While Wall Street Gains; Fed Decision Looms</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.EICHERMOT.html">EICHERMOT</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BHARATFORG.html">BHARATFORG</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SWIGGY.html">SWIGGY</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ADANIPOWER.html">ADANIPOWER</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.PUNJABCHEM.html">PUNJABCHEM</a></p>
+<p>Wall Street closed higher, snapping a three‑day loss with tech stocks
+rallying, while Asian equities opened lower, led by declines in Taiwan,
+Hong Kong, Korea and Japan. The U.S. Fed is expected to hike rates by
+25 bps to 4.00‑4.25 % later tonight, with market focus on the
+commentary. Crude hovers around $90‑$92 a barrel amid Middle‑East
+tensions; gold and silver slip modestly. In India, Nifty is poised in a
+25,500‑26,300 range, with 26,000 as a key resistance and 25,700‑25,800
+as support; FI flows remain net‑long. Key F&amp;O levels, active stocks
+(Hero MotoCorp, Polycab, KEI, SIS), and commodity updates (oil, metals)
+were discussed. A CNBC Fed survey sees a near‑certain December hike and
+another possible by spring. Commentary from Fed‑watchers and
+policymakers highlighted concerns over inflation, rate‑sensitive
+sectors, and AI regulation. US markets closed higher, with Nasdaq up
+~1 %, and headlines on Nvidia chip diversion case and Microsoft’s call
+for AI safety legislation. The segment wrapped up with a reminder to
+watch the Fed’s decision and market cues for the day</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/3j_X-MyIjGQ"
+class="uri">https://youtu.be/3j_X-MyIjGQ</a> 08:32 (1064s) </em></p>
+</div>
+<div id="flat-start-expected-for-indian-markets-amid-mixed-global-cues"
+class="section level2">
+<h2>Flat Start Expected for Indian Markets Amid Mixed Global Cues</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ACL.html">ACL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.PUNJABCHEM.html">PUNJABCHEM</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HEROMOTOCO.html">HEROMOTOCO</a>
+<code>SPICEJET</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.KEI.html">KEI</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.EICHERMOT.html">EICHERMOT</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BHARATFORG.html">BHARATFORG</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.POLYCAB.html">POLYCAB</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SWIGGY.html">SWIGGY</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.APLAPOLLO.html">APLAPOLLO</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.IDEAFORGE.html">IDEAFORGE</a></p>
+<p>Asian indices opened lower despite a modestly positive Wall Street
+outlook, with the Hang Seng, Taiwan, Kospi and Nikkei all trading in the
+red. US futures point to a likely 25‑basis‑point Fed rate hike later
+today, while Nvidia is set to release earnings. In India, the GIFT Nifty
+suggests a subdued opening around 26,000, with key support at
+25,700‑25,800 and resistance at 26,000‑26,300. Institutional flows show
+FI buying ~₹658 cr in futures and adding long exposure to 25.5%, while
+DIs bought about ₹15,000 cr and sold ₹10,230 cr. Notable stocks to watch
+include APL Apollo, Amuja Cements, Keynes Technology, Hero Moto,
+Polycab, and KEI Industries. Sector updates: life insurers face
+weakness, general insurers see premium growth; Swiggy’s Instamart will
+exit ~10 tier‑2/3 cities; SpiceJet is under a restructuring timeline
+with ₹450 cr dues; Bharat Forge sold its Harvinder Motors stake for
+~$17 m; Punjab Chemicals disputes a £252 cr UK claim; and a major firm
+will discuss AI initiatives at its 5 pm meeting</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/dO3ZuGvcDOk"
+class="uri">https://youtu.be/dO3ZuGvcDOk</a> 08:17 (403s) </em></p>
+</div>
+<div id="gingerbread-lane-2026-revives-nycs-iconic-holiday-village"
+class="section level2">
+<h2>Gingerbread Lane 2026 Revives NYC’s Iconic Holiday Village</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TVVISION.html">TVVISION</a></p>
+<p>The 2026 Gingerbread Lane returns to Shaver Hall, featuring an
+expanded NYC skyline centerpiece with the Empire State and Chrysler
+Buildings, Central Park, and new cultural stalls like a dreidel and
+halal shop. Originating in 1994, the display now includes four
+nationwide locations, massive icing work, and unique treats such as Brie
+candy, highlighting its continued popularity and festive appeal</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/lRv0rnfnxiQ"
+class="uri">https://youtu.be/lRv0rnfnxiQ</a> 07:34 (366s) </em></p>
+</div>
+<div id="australias-teen-social-media-ban-impact-and-enforcement"
+class="section level2">
+<h2>Australia’s Teen Social Media Ban: Impact and Enforcement</h2>
+<p>The Australian government has introduced a new law banning
+social‑media access for under‑16s, backed by doubled fines that compel
+platforms like Meta and Google to implement stricter age‑verification
+and AI‑driven blocking tools. Early data show fewer incidents of
+bullying, reduced exposure to sexual images, and better sleep among
+teens. Officials frame the measure as a cultural shift—comparable to
+seat‑belt and under‑age drinking laws—intended to give children a
+transition period to build digital literacy and resilience before
+reaching 16. The law is designed to be dynamic, with ongoing adjustments
+based on evidence and expert advice</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/fHFObktv5wY"
+class="uri">https://youtu.be/fHFObktv5wY</a> 07:13 (260s) </em></p>
+</div>
+
+&nbsp;
+&nbsp;
+<hr />
+<p style="text-align: center;">Copyright &copy; 2023 SAS Data Analytics Pvt. Ltd. All rights reserved.</p>
+<p style="text-align: center;"><a href="https://github.com/stockviz/reports/issues">&#x1F41E;</a></p>
+
+
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

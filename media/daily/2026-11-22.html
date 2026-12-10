@@ -1,0 +1,2044 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+
+
+<title>Daily Media Digest</title>
+
+<script src="rmdlib/header-attrs-2.30/header-attrs.js"></script>
+<script src="rmdlib/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="rmdlib/bootstrap-3.3.5/css/flatly.min.css" rel="stylesheet" />
+<script src="rmdlib/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="rmdlib/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="rmdlib/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="rmdlib/navigation-1.1/tabsets.js"></script>
+<link href="rmdlib/font-awesome-6.4.0/css/all.min.css" rel="stylesheet" />
+<link href="rmdlib/font-awesome-6.4.0/css/v4-shims.min.css" rel="stylesheet" />
+<meta name="description" content="StockViz Dashboard Predicton Markets - Kalshi and Polymarket" />
+<meta property="og:image" content="https://avatars3.githubusercontent.com/u/21966469?s=400&v=4" />
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+
+
+
+
+
+
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+
+
+<div class="navbar navbar-inverse  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">StockViz</a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-globe"></span>
+     
+    Macro
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="https://stockviz.github.io/reports01/macro/rp-bnd.html">Fixed Income</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/macro/rp-cur.html">Currencies</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/macro/rp-cmdy.html">Commodities</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-arrows-v"></span>
+     
+    52w H&amp;L
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/52wk-IN.html">India</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/52wk-US.html">US</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-rocket"></span>
+     
+    ATH
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/ath-IN.html">India</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/ath-US.html">US</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-magnet"></span>
+     
+    Drawdowns
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/drawdowns-IN.html">India</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/drawdowns-US.html">US</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-train"></span>
+     
+    Streaks
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/streaks-IN.html">India</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/streaks-US.html">US</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-hand-pointer-o"></span>
+     
+    Indian Indices
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="https://stockviz.github.io/reports01/index/rp-risk.html">Performance Metrics</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/index/rp-IN.html">Index Changes</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/index/rp-MKT-CAP.html">Classification Changes</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/index/rp-industry.html">Industry Metrics</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/index/rp-syn.html">Synthetic Indices</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/index/rp-vol-NIFTY.html">NIFTY Volatility</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/index/rp-valuations.html">Valuations</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/results-IN.html">Result Dates</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports02/eq-in/rp-margin.html">Margin Report</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-shopping-bag"></span>
+     
+    Funds
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="https://stockviz.github.io/reports03/mf/rp-IN.html">Indian Mutual Funds</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports03/pms/rp-IN.html">Indian PMS</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports02/etf-us/rp-risk.html">US ETFs</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports02/etf-us/rp-sector.html">US Sector ETFs</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports02/etf-us/rp-country.html">Country $ ETFs</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-percent"></span>
+     
+    Fama-French
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="https://stockviz.github.io/reports02/etf-us/rp-fama-french-industry.html">Industry</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports02/etf-us/rp-fama-french-factors.html">Factors</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports02/etf-us/rp-fama-french-regression.html">Regressions</a>
+    </li>
+  </ul>
+</li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        <li>
+  <a href="https://stockviz.biz">
+    <span class="fa fa-home"></span>
+     
+  </a>
+</li>
+<li>
+  <a href="https://stockviz.substack.com">
+    <span class="fa fa-envelope-o"></span>
+     
+  </a>
+</li>
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+
+
+<h1 class="title toc-ignore">Daily Media Digest</h1>
+<h3 class="subtitle">2026-11-22</h3>
+
+</div>
+
+<div id="TOC">
+<ul>
+<li><a href="#mark-carney-roast-meets-trump-impersonator"
+id="toc-mark-carney-roast-meets-trump-impersonator">Mark Carney Roast
+Meets Trump Impersonator</a></li>
+<li><a href="#tata-steels-twostage-downstream-expansion-deal"
+id="toc-tata-steels-twostage-downstream-expansion-deal">Tata Steel’s
+Two‑Stage Downstream Expansion Deal</a></li>
+<li><a href="#indonesia-candy-factory-fire-leaves-3-dead-36-missing"
+id="toc-indonesia-candy-factory-fire-leaves-3-dead-36-missing">Indonesia
+Candy Factory Fire Leaves 3 Dead, 36 Missing</a></li>
+<li><a
+href="#fssai-initiates-prosecution-against-multiple-companies-over-unsafe-food-samples"
+id="toc-fssai-initiates-prosecution-against-multiple-companies-over-unsafe-food-samples">FSSAI
+Initiates Prosecution Against Multiple Companies Over Unsafe Food
+Samples</a></li>
+<li><a
+href="#financial-stocks-and-ai-play-outlook-for-indias-bank-nifty-rally-and-global-tech-risks"
+id="toc-financial-stocks-and-ai-play-outlook-for-indias-bank-nifty-rally-and-global-tech-risks">Financial
+Stocks and AI Play: Outlook for India’s Bank Nifty Rally and Global Tech
+Risks</a></li>
+<li><a href="#prerna-jha-returns-to-jio-studios-as-avpmarketing"
+id="toc-prerna-jha-returns-to-jio-studios-as-avpmarketing">Prerna Jha
+Returns to Jio Studios as AVP‑Marketing</a></li>
+<li><a href="#fiis-return-to-india-amid-ai-trade-shift"
+id="toc-fiis-return-to-india-amid-ai-trade-shift">FIIs Return to India
+Amid AI Trade Shift</a></li>
+<li><a
+href="#tata-steel-approves-rs-28000-crore-sale-of-tubespipes-unit-and-tata-steel-colors-to-apl-apollo"
+id="toc-tata-steel-approves-rs-28000-crore-sale-of-tubespipes-unit-and-tata-steel-colors-to-apl-apollo">Tata
+Steel approves Rs 28,000 crore sale of tubes‑pipes unit and Tata Steel
+Colors to APL Apollo</a></li>
+<li><a href="#anti-ice-arrests-spark-outcry-at-seattle-airport"
+id="toc-anti-ice-arrests-spark-outcry-at-seattle-airport">Anti-ICE
+Arrests Spark Outcry at Seattle Airport</a></li>
+<li><a
+href="#pilots-union-urges-dgca-to-audit-spicejets-finances-and-safety"
+id="toc-pilots-union-urges-dgca-to-audit-spicejets-finances-and-safety">Pilots’
+Union Urges DGCA to Audit SpiceJet’s Finances and Safety</a></li>
+<li><a
+href="#citi-india-auto-sector-outlook-limited-upside-steady-earnings-growth"
+id="toc-citi-india-auto-sector-outlook-limited-upside-steady-earnings-growth">Citi
+India Auto Sector Outlook: Limited Upside, Steady Earnings
+Growth</a></li>
+<li><a
+href="#tata-steel-sells-tubes-business-and-colors-unit-to-apl-apollo-for-up-to-28000-cr"
+id="toc-tata-steel-sells-tubes-business-and-colors-unit-to-apl-apollo-for-up-to-28000-cr">Tata
+Steel sells tubes business and Colors unit to APL Apollo for up to
+₹28,000 cr</a></li>
+<li><a href="#private-banks-vs-psus-current-investment-outlook"
+id="toc-private-banks-vs-psus-current-investment-outlook">Private Banks
+vs PSUs: Current Investment Outlook</a></li>
+<li><a
+href="#jk-urbanscapes-to-invest-rs-1000-cr-in-six-hotels-and-rs-4500-cr-in-housing-projects"
+id="toc-jk-urbanscapes-to-invest-rs-1000-cr-in-six-hotels-and-rs-4500-cr-in-housing-projects">JK
+Urbanscapes to Invest Rs 1,000 Cr in Six Hotels and Rs 4,500 Cr in
+Housing Projects</a></li>
+<li><a href="#it-mutual-fund-exposure-rises-amid-stock-rally"
+id="toc-it-mutual-fund-exposure-rises-amid-stock-rally">IT Mutual Fund
+Exposure Rises Amid Stock Rally</a></li>
+<li><a href="#rising-input-costs-challenge-indian-kitchenware-makers"
+id="toc-rising-input-costs-challenge-indian-kitchenware-makers">Rising
+Input Costs Challenge Indian Kitchenware Makers</a></li>
+<li><a href="#tata-aeris-review-practical-yet-noisy-sub4meter-sedan"
+id="toc-tata-aeris-review-practical-yet-noisy-sub4meter-sedan">Tata
+Aeris Review – Practical Yet Noisy Sub‑4‑Meter Sedan</a></li>
+<li><a
+href="#jk-urbanscapes-plans-six-hotels-beyond-metros-to-tap-rising-demand"
+id="toc-jk-urbanscapes-plans-six-hotels-beyond-metros-to-tap-rising-demand">JK
+Urbanscapes plans six hotels beyond metros to tap rising demand</a></li>
+<li><a href="#byds-denza-luxury-evs-enter-indian-market"
+id="toc-byds-denza-luxury-evs-enter-indian-market">BYD’s Denza Luxury
+EVs Enter Indian Market</a></li>
+<li><a
+href="#chef-rajnish-k.-kaushik-named-executive-chef-at-courtyard-by-marriott-ranchi"
+id="toc-chef-rajnish-k.-kaushik-named-executive-chef-at-courtyard-by-marriott-ranchi">Chef
+Rajnish K. Kaushik Named Executive Chef at Courtyard by Marriott
+Ranchi</a></li>
+<li><a
+href="#ultraviolette-x47-venom-review-a-lightweight-faster-and-smarter-electric-bike"
+id="toc-ultraviolette-x47-venom-review-a-lightweight-faster-and-smarter-electric-bike">Ultraviolette
+X‑47 Venom Review – A Light‑Weight, Faster, and Smarter Electric
+Bike</a></li>
+<li><a
+href="#indias-fuel-price-surge-justified-by-govt-amid-global-spikes-lpg-shortage-claims-rejected"
+id="toc-indias-fuel-price-surge-justified-by-govt-amid-global-spikes-lpg-shortage-claims-rejected">India’s
+Fuel Price Surge Justified by Govt Amid Global Spikes, LPG Shortage
+Claims Rejected</a></li>
+<li><a
+href="#dgca-issues-showcause-notice-over-grounded-fleet-and-operational-lapses"
+id="toc-dgca-issues-showcause-notice-over-grounded-fleet-and-operational-lapses">DGCA
+Issues Show‑Cause Notice Over Grounded Fleet and Operational
+Lapses</a></li>
+<li><a
+href="#m1xchange-seeks-to-export-indias-treds-model-to-russia-brazil-and-beyond"
+id="toc-m1xchange-seeks-to-export-indias-treds-model-to-russia-brazil-and-beyond">M1xchange
+seeks to export India’s TReDS model to Russia, Brazil and
+beyond</a></li>
+<li><a
+href="#elon-musk-warns-of-a-looming-ai-cash-crunch-as-datacenter-buildout-accelerates"
+id="toc-elon-musk-warns-of-a-looming-ai-cash-crunch-as-datacenter-buildout-accelerates">Elon
+Musk warns of a looming AI cash crunch as data‑center build‑out
+accelerates</a></li>
+<li><a
+href="#li-ming-alice-huang-and-the-alleged-nvidia-chip-smuggling-network"
+id="toc-li-ming-alice-huang-and-the-alleged-nvidia-chip-smuggling-network">Li
+Ming, Alice Huang, and the Alleged Nvidia Chip Smuggling
+Network</a></li>
+<li><a
+href="#anthropics-unconventional-ipo-tight-banker-controls-and-leakprevention-tactics"
+id="toc-anthropics-unconventional-ipo-tight-banker-controls-and-leakprevention-tactics">Anthropic’s
+Unconventional IPO: Tight Banker Controls and Leak‑Prevention
+Tactics</a></li>
+<li><a
+href="#microsoft-overhauls-azure-compensation-performancebased-stock-awards-and-increased-scrutiny"
+id="toc-microsoft-overhauls-azure-compensation-performancebased-stock-awards-and-increased-scrutiny">Microsoft
+Overhauls Azure Compensation: Performance‑Based Stock Awards and
+Increased Scrutiny</a></li>
+<li><a href="#tata-sons-faces-governance-clash-over-potential-listing"
+id="toc-tata-sons-faces-governance-clash-over-potential-listing">Tata
+Sons Faces Governance Clash Over Potential Listing</a></li>
+<li><a
+href="#mpcb-orders-halt-to-adanis-excavation-for-temporary-labour-shed-in-satara"
+id="toc-mpcb-orders-halt-to-adanis-excavation-for-temporary-labour-shed-in-satara">MPCB
+Orders Halt to Adani’s Excavation for Temporary Labour Shed in
+Satara</a></li>
+<li><a
+href="#restaurant-groups-diversify-with-deliveryfirst-brands-and-premium-destination-concepts"
+id="toc-restaurant-groups-diversify-with-deliveryfirst-brands-and-premium-destination-concepts">Restaurant
+Groups Diversify with Delivery‑First Brands and Premium Destination
+Concepts</a></li>
+<li><a
+href="#vinfast-plans-major-capacity-boost-at-thoothukudi-plant-pauses-electric-bus-launch"
+id="toc-vinfast-plans-major-capacity-boost-at-thoothukudi-plant-pauses-electric-bus-launch">VinFast
+plans major capacity boost at Thoothukudi plant, pauses electric bus
+launch</a></li>
+<li><a
+href="#open-letter-calls-for-newly-elected-directors-to-decide-on-jensen-huangs-return"
+id="toc-open-letter-calls-for-newly-elected-directors-to-decide-on-jensen-huangs-return">Open
+Letter Calls for Newly Elected Directors to Decide on Jensen Huang’s
+Return</a></li>
+<li><a
+href="#aditya-birla-real-estate-targets-rs-15000-cr-presales-by-fy-29"
+id="toc-aditya-birla-real-estate-targets-rs-15000-cr-presales-by-fy-29">Aditya Birla Real Estate
+Targets Rs 15,000 Cr Pre‑sales by FY 29</a></li>
+<li><a
+href="#indias-alcoholicbeverage-rankings-shift-as-diageo-overtakes-pernod-ricard-radico-khaitan-rises-to-third"
+id="toc-indias-alcoholicbeverage-rankings-shift-as-diageo-overtakes-pernod-ricard-radico-khaitan-rises-to-third">India’s
+Alcoholic‑Beverage Rankings Shift as Diageo Overtakes Pernod Ricard;
+Radico Khaitan Rises to Third</a></li>
+<li><a
+href="#maharashtra-fdas-twoday-safe-food-crackdown-suspends-38-licences"
+id="toc-maharashtra-fdas-twoday-safe-food-crackdown-suspends-38-licences">Maharashtra
+FDA’s Two‑Day “Safe Food” Crackdown Suspends 38 Licences</a></li>
+<li><a
+href="#shree-cement-aims-to-exceed-100-mtpa-capacity-within-34-years"
+id="toc-shree-cement-aims-to-exceed-100-mtpa-capacity-within-34-years">Shree
+Cement aims to exceed 100 MTPA capacity within 3‑4 years</a></li>
+<li><a
+href="#indias-solar-growth-faces-grid-and-award-delays-beyond-fy28"
+id="toc-indias-solar-growth-faces-grid-and-award-delays-beyond-fy28">India’s
+Solar Growth Faces Grid and Award Delays Beyond FY28</a></li>
+<li><a href="#shree-cement-aims-for-100-mt-capacity-within-34-years"
+id="toc-shree-cement-aims-for-100-mt-capacity-within-34-years">Shree
+Cement Aims for 100 MT Capacity Within 3‑4 Years</a></li>
+<li><a
+href="#pnbs-ecl-transition-modest-impact-on-profitability-and-capital"
+id="toc-pnbs-ecl-transition-modest-impact-on-profitability-and-capital">PNB’s
+ECL Transition: Modest Impact on Profitability and Capital</a></li>
+<li><a
+href="#orn-ventures-to-invest-over-rs-10000-crore-in-global-expansion"
+id="toc-orn-ventures-to-invest-over-rs-10000-crore-in-global-expansion">ORN
+Ventures to Invest Over Rs 10,000 Crore in Global Expansion</a></li>
+<li><a
+href="#maruti-suzuki-raises-prices-on-select-models-amid-cost-pressures"
+id="toc-maruti-suzuki-raises-prices-on-select-models-amid-cost-pressures">Maruti
+Suzuki Raises Prices on Select Models Amid Cost Pressures</a></li>
+<li><a
+href="#airbnb-expands-into-new-indian-destinations-and-strengthens-homestay-ecosystem"
+id="toc-airbnb-expands-into-new-indian-destinations-and-strengthens-homestay-ecosystem">Airbnb
+Expands into New Indian Destinations and Strengthens Homestay
+Ecosystem</a></li>
+<li><a
+href="#ewent-targets-sub1-lakh-market-and-trials-sodiumion-batteries"
+id="toc-ewent-targets-sub1-lakh-market-and-trials-sodiumion-batteries">E‑Went
+Targets Sub‑1 Lakh Market and Trials Sodium‑Ion Batteries</a></li>
+<li><a
+href="#reliance-brands-cuts-fy26-losses-and-expands-portfolio-with-stella-mccartney-maxco-kurt-geiger-and-fabletics"
+id="toc-reliance-brands-cuts-fy26-losses-and-expands-portfolio-with-stella-mccartney-maxco-kurt-geiger-and-fabletics">Reliance
+Brands Cuts FY26 Losses and Expands Portfolio with Stella McCartney,
+MAX&amp;Co, Kurt Geiger, and Fabletics</a></li>
+<li><a
+href="#chalet-hotels-targets-rs-3500-cr-capex-to-expand-luxury-portfolio-adds-200room-taj-airport-hotel"
+id="toc-chalet-hotels-targets-rs-3500-cr-capex-to-expand-luxury-portfolio-adds-200room-taj-airport-hotel">Chalet
+Hotels targets Rs 3,500 cr capex to expand luxury portfolio, adds
+200‑room Taj airport hotel</a></li>
+<li><a
+href="#mahindra-last-mile-mobility-targets-ipo-and-global-expansion-in-18-months"
+id="toc-mahindra-last-mile-mobility-targets-ipo-and-global-expansion-in-18-months">Mahindra
+Last Mile Mobility Targets IPO and Global Expansion in 18
+Months</a></li>
+<li><a
+href="#reliance-brands-fy26-revenue-grows-3.8-to-3391-cr-loss-narrows-to-137-cr"
+id="toc-reliance-brands-fy26-revenue-grows-3.8-to-3391-cr-loss-narrows-to-137-cr">Reliance
+Brands FY26 Revenue Grows 3.8% to ₹3,391 cr, Loss Narrows to
+₹137 cr</a></li>
+<li><a
+href="#chalet-hotels-to-invest-rs-3500-crore-in-next-three-years-expands-delhi-airport-taj-to-200-rooms"
+id="toc-chalet-hotels-to-invest-rs-3500-crore-in-next-three-years-expands-delhi-airport-taj-to-200-rooms">Chalet
+Hotels to Invest Rs 3,500 crore in Next Three Years, Expands Delhi
+Airport Taj to 200 Rooms</a></li>
+<li><a
+href="#govt-tightens-rules-for-extending-oil-gas-pscs-increases-profit-share"
+id="toc-govt-tightens-rules-for-extending-oil-gas-pscs-increases-profit-share">Govt
+Tightens Rules for Extending Oil &amp; Gas PSCs, Increases Profit
+Share</a></li>
+<li><a
+href="#airbnb-expands-into-emerging-indian-destinations-and-homestay-ecosystem"
+id="toc-airbnb-expands-into-emerging-indian-destinations-and-homestay-ecosystem">Airbnb
+Expands Into Emerging Indian Destinations and Homestay
+Ecosystem</a></li>
+<li><a
+href="#ashok-leyland-accelerates-ev-expansion-with-200truck-cement-contract-and-new-lcv-platforms"
+id="toc-ashok-leyland-accelerates-ev-expansion-with-200truck-cement-contract-and-new-lcv-platforms">Ashok
+Leyland Accelerates EV Expansion with 200‑Truck Cement Contract and New
+LCV Platforms</a></li>
+<li><a
+href="#ewent-targets-massmarket-twowheelers-with-sodiumion-battery-trials"
+id="toc-ewent-targets-massmarket-twowheelers-with-sodiumion-battery-trials">E‑Went
+Targets Mass‑Market Two‑Wheelers with Sodium‑Ion Battery Trials</a></li>
+<li><a
+href="#california-attorney-general-probe-targets-nvidias-potential-criminal-misconduct"
+id="toc-california-attorney-general-probe-targets-nvidias-potential-criminal-misconduct">California
+Attorney General Probe Targets Nvidia’s Potential Criminal
+Misconduct</a></li>
+<li><a
+href="#paolo-bulgari-legacy-of-a-thirdgeneration-luxury-visionary"
+id="toc-paolo-bulgari-legacy-of-a-thirdgeneration-luxury-visionary">Paolo
+Bulgari: Legacy of a Third‑Generation Luxury Visionary</a></li>
+<li><a href="#paolo-bulgaris-legacy-from-greek-roots-to-global-luxury"
+id="toc-paolo-bulgaris-legacy-from-greek-roots-to-global-luxury">Paolo
+Bulgari’s Legacy: From Greek Roots to Global Luxury</a></li>
+<li><a
+href="#crowdstrikezscaler-talks-signal-aidriven-cybersecurity-consolidation"
+id="toc-crowdstrikezscaler-talks-signal-aidriven-cybersecurity-consolidation">CrowdStrike‑Zscaler
+Talks Signal AI‑Driven Cybersecurity Consolidation</a></li>
+<li><a
+href="#bloom-secures-75m-to-accelerate-expansion-and-ai-driven-tech"
+id="toc-bloom-secures-75m-to-accelerate-expansion-and-ai-driven-tech">Bloom
+Secures $75M to Accelerate Expansion and AI-driven Tech</a></li>
+</ul>
+</div>
+
+<div id="mark-carney-roast-meets-trump-impersonator"
+class="section level2">
+<h2>Mark Carney Roast Meets Trump Impersonator</h2>
+<p>A chaotic comedy set blends political jabs and self‑deprecating humor
+as the performer riffs on finance fees, a lone Oval Office stint, French
+accents, Doug Ford, and a “two Kearneys” rivalry. The routine peppers
+jokes about fake news, “blue wave” politics in the US vs. Canada, absurd
+policy ideas (renaming McDonald’s), and age‑targeted youth, punctuated
+by frequent audience laughter and applause</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/f3Hpu1NTfPU"
+class="uri">https://youtu.be/f3Hpu1NTfPU</a> 21:00 (431s) </em></p>
+</div>
+<div id="tata-steels-twostage-downstream-expansion-deal"
+class="section level2">
+<h2>Tata Steel’s Two‑Stage Downstream Expansion Deal</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TATASTEEL.html">TATASTEEL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.APLAPOLLO.html">APLAPOLLO</a></p>
+<p>Tata Steel will sell its tubes business and its full stake in Tata
+Steel Colors to APL Apollo for a total of ₹28,000 crore, and then
+acquire APL Apollo’s 28.18% promoter share, triggering an open offer.
+The linked transactions, slated to close by March 2028, are designed to
+unlock value from its downstream operations and raise the proportion of
+downstream products in its portfolio to 55‑60%, strengthening
+higher‑margin segments such as precision tubes, specialty wires, and
+coated steel</p>
+<p><em><a
+href="https://www.livemint.com/companies/news/tata-steel-s-28-000-crore-deal-with-apl-apollo-is-part-of-a-two-stage-transaction-11795360468769.html">livemint.com</a>
+21:00</em></p>
+</div>
+<div id="indonesia-candy-factory-fire-leaves-3-dead-36-missing"
+class="section level2">
+<h2>Indonesia Candy Factory Fire Leaves 3 Dead, 36 Missing</h2>
+<p>A massive blaze erupted on November 21 at the Fanusa Ogun Muya
+Confectionery factory near Jakarta, killing three workers, injuring
+four, and leaving 36 still missing. Fifteen people escaped, four of whom
+required medical care. Firefighters continued battling smoldering
+hotspots and searching rubble for survivors, while relatives gathered
+outside. The cause is under investigation, reigniting concerns over
+industrial safety in Indonesia, which has seen several deadly workplace
+incidents in recent years</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/0JCBC-bsqaY"
+class="uri">https://youtu.be/0JCBC-bsqaY</a> 19:15 (181s) </em></p>
+</div>
+<div
+id="fssai-initiates-prosecution-against-multiple-companies-over-unsafe-food-samples"
+class="section level2">
+<h2>FSSAI Initiates Prosecution Against Multiple Companies Over Unsafe
+Food Samples</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SAPPHIRE.html">SAPPHIRE</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.AARON.html">AARON</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ABMINTLLTD.html">ABMINTLLTD</a></p>
+<p>The Food Safety and Standards Authority of India (FSSAI) has
+authorized prosecution against Bisleri International, Vasant Masala Pvt
+Ltd, Tit‑Bit Foods (India) Pvt Ltd, Asha Confectionery, and Mimansa
+Industries Pvt Ltd. Bisleri’s bottled water sample exceeded bromate
+limits and contained PAHs; Vasant Masala’s chilli powder was deemed
+unsafe; Tit‑Bit’s turmeric and chilli powders had pesticide residues
+above permissible levels; and Mimansa’s walnut kernels were also unsafe.
+All violations trigger legal action under the Food Safety Act</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/companies/fssai-sanctions-prosecution-action-against-companies-over-unsafe-samples/article71732139.ece">thehindubusinessline.com</a>
+19:15</em></p>
+</div>
+<div
+id="financial-stocks-and-ai-play-outlook-for-indias-bank-nifty-rally-and-global-tech-risks"
+class="section level2">
+<h2>Financial Stocks and AI Play: Outlook for India’s Bank Nifty Rally
+and Global Tech Risks</h2>
+<p>The discussion examines the sustainability of India’s current market
+rally, focusing on Bank Nifty’s record highs and heavy FII inflows of
+~₹43,000 crore in early November. Despite a net outflow of about $20 bn
+this year, the banking sector is poised to benefit from a high‑for‑long
+interest‑rate environment, allowing higher loan pricing and strong
+loan‑book growth, which should attract further foreign capital before it
+rotates into mid‑ and small‑caps. The conversation then shifts to the
+volatile AI space, using Anthropic’s recent 34% pop and subsequent
+pullback as a case study. Opinions diverge on AI’s growth prospects,
+revenue potential, and funding models, especially as US hyperscalers
+plan to spend $1.1‑$1.2 tn on compute, increasingly financed by debt.
+Concerns about cash‑flow sustainability and regulatory warnings add
+uncertainty, suggesting that while financial stocks may drive India’s
+next rally, the global AI narrative remains highly speculative and
+risky</p>
+<p><em>NDTV: <a href="https://youtu.be/6lGivWF8874"
+class="uri">https://youtu.be/6lGivWF8874</a> 17:23 (325s) </em></p>
+</div>
+<div id="prerna-jha-returns-to-jio-studios-as-avpmarketing"
+class="section level2">
+<h2>Prerna Jha Returns to Jio Studios as AVP‑Marketing</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ABMINTLLTD.html">ABMINTLLTD</a>
+<code>TIMESGTY</code> <code>JPL</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.CELLO.html">CELLO</a></p>
+<p>Former Zee5 executive Prerna Jha re‑joins Jio Studios as Associate
+Vice President‑Marketing, marking her second stint after leading
+AI‑driven content and advertising products at Whisper World in Jakarta.
+In a LinkedIn post she expressed excitement about coming back “home” to
+a studio in a new growth phase with multilingual franchises like
+Stree 2, Laapataa Ladies and Dhurandhar. Jha’s career spans senior
+marketing roles at Zee5, Hindustan Times, IMRB International and ICICI
+Lombard, backed by an MBA from Symbiosis Institute of Management
+Studies</p>
+<p><em><a
+href="https://www.livemint.com/companies/people/who-is-prerna-jha-former-zee5-executive-returns-to-jio-studios-as-avp-marketing-what-did-she-say-11795360074422.html">livemint.com</a>
+17:23</em></p>
+</div>
+<div id="fiis-return-to-india-amid-ai-trade-shift"
+class="section level2">
+<h2>FIIs Return to India Amid AI Trade Shift</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.AMDIND.html">AMDIND</a></p>
+<p>Foreign Institutional Investors are flocking back to Indian equities,
+boosting the Nifty 50 and large‑cap stocks as the market posts strong
+gains in both local and dollar terms. After months of being underweight,
+they’re drawn by robust earnings visibility, macro resilience, and a
+strengthening rupee, which together delivered roughly 15% equity returns
+plus a 4% currency gain since October. The rally reflects a broader
+rotation from AI‑focused bets to growth markets like India, where
+liquidity, earnings growth, and favorable currency dynamics are fueling
+renewed confidence</p>
+<p><em>NDTV: <a href="https://youtu.be/qny1_QgqayM"
+class="uri">https://youtu.be/qny1_QgqayM</a> 15:07 (279s) </em></p>
+</div>
+<div
+id="tata-steel-approves-rs-28000-crore-sale-of-tubespipes-unit-and-tata-steel-colors-to-apl-apollo"
+class="section level2">
+<h2>Tata Steel approves Rs 28,000 crore sale of tubes‑pipes unit and
+Tata Steel Colors to APL Apollo</h2>
+<p><code>TATASTLLP</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TATASTEEL.html">TATASTEEL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.APLAPOLLO.html">APLAPOLLO</a></p>
+<p>Tata Steel’s board approved the sale of its steel tubes and pipes
+business to APL Apollo Tubes Ltd for up to Rs 11,700 crore and the
+transfer of its entire 100% stake in Tata Steel Colors Pvt Ltd
+for Rs 16,300 crore, totaling about Rs 28,000 crore. The transactions
+involve a slump‑sale of manufacturing, processing, marketing and
+distribution assets at Jamshedpur, Hosur, Khopoli and Sahibabad, and
+will close subject to customary regulatory approvals</p>
+<p><em><a
+href="https://economictimes.indiatimes.com/industry/indl-goods/svs/steel/tata-steel-to-sell-tubes-pipes-business-and-tata-steel-colors-to-apl-apollo-for-rs-28000-crore/articleshow/136078094.cms">economictimes.indiatimes.com</a>
+15:07</em></p>
+</div>
+<div id="anti-ice-arrests-spark-outcry-at-seattle-airport"
+class="section level2">
+<h2>Anti-ICE Arrests Spark Outcry at Seattle Airport</h2>
+<p><code>TV18BRDCST</code></p>
+<p>Federal ICE agents detained two passengers, including the target
+Ricardo Lorando Mendoza and Sofia Hernandez Mejia, on an Alaska Airlines
+flight at Seattle‑Tacoma International Airport on Nov 21. The operation,
+carried out on a jet bridge, delayed Flight 1306 and provoked
+condemnation from Washington Governor Bob Ferguson, Seattle Port
+officials, and civil‑rights groups, who criticized ICE’s public‑space
+enforcement tactics. Alaska Airlines said it had no prior notice and is
+reviewing protocol compliance. The incident reignites debate over ICE’s
+immigration enforcement practices</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/5ui0egqpqtk"
+class="uri">https://youtu.be/5ui0egqpqtk</a> 14:10 (206s) </em></p>
+</div>
+<div id="pilots-union-urges-dgca-to-audit-spicejets-finances-and-safety"
+class="section level2">
+<h2>Pilots’ Union Urges DGCA to Audit SpiceJet’s Finances and
+Safety</h2>
+<p><code>SPICEJET</code></p>
+<p>The Federation of Indian Pilots (FIP) has written to Civil Aviation
+Minister K Rammohan Naidu requesting an urgent financial and safety
+audit of SpiceJet, which is facing a cash crunch, flight cancellations
+and staff unrest. The union asks the DGCA to verify the airline’s cash
+position, outstanding salaries, crew strength, fatigue‑risk management
+and Safety Management System, and to implement mandatory annual
+financial‑health checks for all scheduled carriers with quarterly
+monitoring for distressed airlines. FIP also proposes conditional
+working‑capital support for viable airlines and warns that financial
+stress may suppress safety reporting by crew. SpiceJet’s board has
+approved a plan to raise up to ₹5,500 crore, but its domestic market
+share has halved from August to September</p>
+<p><em><a
+href="https://economictimes.indiatimes.com/industry/transportation/airlines-/-aviation/pilots-body-seeks-urgent-financial-safety-audit-of-crisis-hit-spicejet/articleshow/136077872.cms">economictimes.indiatimes.com</a>
+14:10</em></p>
+</div>
+<div
+id="citi-india-auto-sector-outlook-limited-upside-steady-earnings-growth"
+class="section level2">
+<h2>Citi India Auto Sector Outlook: Limited Upside, Steady Earnings
+Growth</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MARUTI.html">MARUTI</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ASHOKLEY.html">ASHOKLEY</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.3MINDIA.html">3MINDIA</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MM.html">M&amp;M</a></p>
+<p>The discussion notes that nine‑ten months ago GST relief and robust
+demand drove high upside potential for Indian auto stocks, but today
+demand has softened and commodity price pressures have intensified,
+curbing future upside. While Q2 results showed strong revenue, most OEMs
+faced gross‑margin compression despite managing EBITDA through cost
+cuts, which are not sustainable long‑term. Price hikes are being
+introduced gradually and may not fully offset cost inflation in the near
+term, keeping margins under pressure. Citi continues to favor
+four‑wheelers, ranking Maruti, Ashok Leyland, and Mahindra as top picks.
+Earnings growth expectations remain at a 15‑16% CAGR for FY26‑28,
+unchanged from prior forecasts, despite an inflationary environment,
+rate hikes, and a likely slowdown in credit growth from current 19‑20%
+to around 15‑17% over the next two years. The outlook anticipates modest
+margin recovery in H2 but no significant expansion</p>
+<p><em>NDTV: <a href="https://youtu.be/LRFnQNL0MyM"
+class="uri">https://youtu.be/LRFnQNL0MyM</a> 11:40 (274s) </em></p>
+</div>
+<div
+id="tata-steel-sells-tubes-business-and-colors-unit-to-apl-apollo-for-up-to-28000-cr"
+class="section level2">
+<h2>Tata Steel sells tubes business and Colors unit to APL Apollo for up
+to ₹28,000 cr</h2>
+<p><code>TATASTLLP</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TATASTEEL.html">TATASTEEL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.APLAPOLLO.html">APLAPOLLO</a></p>
+<p>Tata Steel’s board approved a slump‑sale of its tubes and pipes
+operations to APL Apollo for ₹11,700 cr and the sale of its 100% stake
+in Tata Steel Colors for ₹16,300 cr, totaling a maximum consideration of
+₹28,000 cr. The deals, linked and expected to close by March 2028
+pending approvals, aim to unlock downstream value and sharpen Tata
+Steel’s focus. The tubes unit, with FY26 turnover of ₹11,375 cr, and
+Colors unit, with turnover of ₹4,680 cr, will become fully owned by APL
+Apollo, which plans to leverage its scale and distribution network for
+growth</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/companies/tata-steel-to-sell-tubes-business-colors-stake-to-apl-apollo-for-28000-crore/article71731897.ece">thehindubusinessline.com</a>
+11:40</em></p>
+</div>
+<div id="private-banks-vs-psus-current-investment-outlook"
+class="section level2">
+<h2>Private Banks vs PSUs: Current Investment Outlook</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.KOTAKBANK.html">KOTAKBANK</a>
+<code>HDFC</code> <code>RBL</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ICICIBANK.html">ICICIBANK</a></p>
+<p>The conversation highlights strong investor interest in financials,
+especially private banks, due to robust fundamentals and margin
+tailwinds in a rising-rate environment. Private banks like ICICI and
+Axis have outperformed the sector, showing significant loan growth and
+resilient asset quality, making them preferred over PSUs and NBFCs.
+Mid‑size banks such as RBL are also gaining attention. In the consumer
+sector, the GST-driven growth boost has faded, leading to a softer but
+still solid demand outlook for passenger vehicles and two‑wheelers, with
+high‑single‑digit growth expected in H2 and manageable inventory levels
+reducing year‑end de‑stocking pressures</p>
+<p><em>NDTV: <a href="https://youtu.be/MrPqxXTdQh4"
+class="uri">https://youtu.be/MrPqxXTdQh4</a> 11:09 (307s) </em></p>
+</div>
+<div
+id="jk-urbanscapes-to-invest-rs-1000-cr-in-six-hotels-and-rs-4500-cr-in-housing-projects"
+class="section level2">
+<h2>JK Urbanscapes to Invest Rs 1,000 Cr in Six Hotels and Rs 4,500 Cr
+in Housing Projects</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.JKCEMENT.html">JKCEMENT</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.INDHOTEL.html">INDHOTEL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.JAYKAY.html">JAYKAY</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.URBANCO.html">URBANCO</a>
+<code>BENARAS</code></p>
+<p>JK Urbanscapes, the real‑estate arm of JK Organisation (formerly JK
+Cotton), plans to monetize its extensive land bank by developing six
+hotels across Kanpur, Bodh Gaya, Mussoorie, Darjeeling and Dehradun at a
+cost of about Rs 965 cr, partnering with IHG and Minor Hotels.
+Simultaneously, it aims to launch real‑estate projects generating
+roughly Rs 4,500 cr in revenue, including completed and upcoming
+townships in Kanpur, a senior‑living project in Gurugram, and mixed‑use
+developments on 50‑acre and other parcels in Kanpur, Kota and Rishra.
+The company emphasizes strategic focus on tier‑II/III cities,
+partnerships, and long‑term value creation</p>
+<p><em><a
+href="https://economictimes.indiatimes.com/industry/services/property-/-cstruction/jk-urbanscapes-to-invest-rs-1000-cr-to-build-6-hotels-plans-rs-4500-cr-housing-projects/articleshow/136077123.cms">economictimes.indiatimes.com</a>
+11:09</em></p>
+</div>
+<div id="it-mutual-fund-exposure-rises-amid-stock-rally"
+class="section level2">
+<h2>IT Mutual Fund Exposure Rises Amid Stock Rally</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.COFORGE.html">COFORGE</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HCLINSYS.html">HCL-INSYS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TCS.html">TCS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.INFY.html">INFY</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.PERSISTENT.html">PERSISTENT</a></p>
+<p>Mutual funds’ IT sector weight climbed to a seven‑month high of 6.8%
+in October, driven by strong Q2 earnings and AI‑related growth rather
+than fresh buying. Although portfolio weight increased, actual holdings
+of marquee names (TCS, Infosys, HCL‑Tech) fell, with funds net‑selling
+these stocks but seeing weight rise because of price gains. Mid‑cap
+exposure shifted, cutting Co‑forDS while boosting Persistent Systems.
+Upgrades (e.g., TCS) and a perception of IT undervaluation versus
+benchmarks underpin the trend, suggesting the rise in weightage reflects
+mark‑to‑market effects rather than a decisive shift in fund
+allocation</p>
+<p><em>NDTV: <a href="https://youtu.be/k2a2JYg7Fro"
+class="uri">https://youtu.be/k2a2JYg7Fro</a> 10:40 (214s) </em></p>
+</div>
+<div id="rising-input-costs-challenge-indian-kitchenware-makers"
+class="section level2">
+<h2>Rising Input Costs Challenge Indian Kitchenware Makers</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.STOVEKRAFT.html">STOVEKRAFT</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TTKPRESTIG.html">TTKPRESTIG</a></p>
+<p>Indian cookware producers like Stovekraft and TTK Prestige face steep
+hikes in raw material prices—aluminium up over 50%—pressuring margins as
+consumers shift toward stainless steel and premium triply cookware.
+While triply products are growing fast, they rely on imported
+components, especially from China. Stovekraft plans a 20 million yuan
+investment in a Chinese plant to produce triply circles, aiming to curb
+supply risks and costs. Industry players note that most cost items have
+risen and price adjustments may be needed, with further mitigation
+required in coming quarters</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/companies/kitchenware-makers-caught-between-rising-costs-and-price-sensitive-consumers/article71731515.ece">thehindubusinessline.com</a>
+10:40</em></p>
+</div>
+<div id="tata-aeris-review-practical-yet-noisy-sub4meter-sedan"
+class="section level2">
+<h2>Tata Aeris Review – Practical Yet Noisy Sub‑4‑Meter Sedan</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TATAMOTORS.html">TATAMOTORS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MARUTI.html">MARUTI</a></p>
+<p>The Tata Aeris (also referred to as the Aries) offers a sophisticated
+exterior with sleek lighting, a color‑shifting grille and optional
+mesh‑style wheels, while the interior features a minimalist design,
+fabric upholstery, piano‑black accents, and familiar Tiago‑derived
+infotainment with physical switches. Boot space is generous at 419 L
+thanks to new strut hinges, though the loading lip is high. Comfort is
+decent for front passengers; rear space suits two adults or a small
+child, with added rear AC vents and a 65 W USB‑C charger. The manual
+clutch is light but can feel weak on inclines, and seat‑belt warnings
+activate even when rear seats are empty. The 1.2‑litre three‑cylinder
+engine is noisy and lacks refinement, delivering adequate power for city
+driving but feeling underpowered on highways, especially with CNG. Ride
+quality is acceptable, but noise, vibration and harshness remain higher
+than rivals like the Maruti Desire. Overall, the Aeris balances everyday
+practicality and styling, but its engine refinement and performance may
+push buyers toward more polished competitors in the sub‑4‑meter
+segment</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/CbsxQ6aNVU4"
+class="uri">https://youtu.be/CbsxQ6aNVU4</a> 10:30 (403s) </em></p>
+</div>
+<div
+id="jk-urbanscapes-plans-six-hotels-beyond-metros-to-tap-rising-demand"
+class="section level2">
+<h2>JK Urbanscapes plans six hotels beyond metros to tap rising
+demand</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.JKCEMENT.html">JKCEMENT</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.INDHOTEL.html">INDHOTEL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TTKPRESTIG.html">TTKPRESTIG</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BCG.html">BCG</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BRIGADE.html">BRIGADE</a>
+<code>BENARAS</code></p>
+<p>JK Urbanscapes Developers is investing ₹965 crore to develop six
+hotel projects totaling 650 keys in non-metro destinations including
+Bodh Gaya, Mussoorie, Kanpur, Dehradun, and Darjeeling. Partnering with
+operators like IHCL and Minor Hotels, the company aims to capitalize on
+rising demand for leisure, heritage, and pilgrimage travel in tier-2 and
+tier-3 cities, which account for a disproportionate share of hospitality
+revenue. The pipeline includes luxury and premium assets such as a Taj
+Hotel in Kanpur and a heritage property in Mussoorie, reflecting a
+strategic shift toward market-led opportunities beyond traditional
+metropolitan hubs.</p>
+<p><em><a
+href="https://www.livemint.com/companies/news/jk-urbanscapes-plans-six-hotels-beyond-metros-to-tap-rising-demand-hospitality-real-estate-11795328598109.html">livemint.com</a>
+10:30</em></p>
+</div>
+<div id="byds-denza-luxury-evs-enter-indian-market"
+class="section level2">
+<h2>BYD’s Denza Luxury EVs Enter Indian Market</h2>
+<p>The Overdrive review highlights BYD’s Denza D9 SUV and Z9 GT sedan,
+emphasizing their premium features, advanced lighting, spacious
+interiors, and powerful electric drivetrains. The D9 offers opulent rear
+seating, a large 115 kWh blade battery, and up to 680 L cargo space,
+priced from ₹90 Lakh. The Z9 GT, a high‑performance four‑door GT with a
+122 kWh battery, delivers 1,100 PS, 1,200 Nm torque, 0‑100 km/h in
+Ferrari‑like times, 670 km NEDC range, and advanced tech such as
+crab‑walk capability, all for about ₹1.57 Crore. Both models come with
+extensive warranties and reservation options</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/84Qydt-JIXY"
+class="uri">https://youtu.be/84Qydt-JIXY</a> 09:30 (367s) </em></p>
+</div>
+<div
+id="chef-rajnish-k.-kaushik-named-executive-chef-at-courtyard-by-marriott-ranchi"
+class="section level2">
+<h2>Chef Rajnish K. Kaushik Named Executive Chef at Courtyard by
+Marriott Ranchi</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TAJGVK.html">TAJGVK</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SANDESH.html">SANDESH</a>
+<code>BTTL</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.GOACARBON.html">GOACARBON</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.PARKHOSPS.html">PARKHOSPS</a></p>
+<p>Rajnish K. Kaushik, a hospitality veteran with over 16 years of
+experience across Marriott, Accor, Taj, and Starwood, has been appointed
+Executive Chef of Courtyard by Marriott Ranchi. His career began in 2011
+at The Westin Hyderabad and includes roles at Goa Marriott Resort &amp;
+Spa, Novotel Pune and Kochi, and Courtyard by Marriott Agra. Holding a
+B.Sc. in Hospitality Management and having completed Marriott’s
+Executive Development Program, he has earned accolades such as a Gold
+Medal in Marriott’s Passport to Success Food Training and multiple
+“Manager of the Year/Quarter” awards. At the new posting, Kaushik will
+oversee culinary operations, menu development, banquet services, and
+large‑scale catering, while focusing on mentoring staff and enhancing
+the hotel’s dining experiences for guests</p>
+<p><em><a
+href="https://www.livemint.com/companies/people/who-is-rajnish-k-kaushik-courtyard-by-marriott-ranchi-appoints-hospitality-veteran-as-executive-chef-11795352936128.html">livemint.com</a>
+09:30</em></p>
+</div>
+<div
+id="ultraviolette-x47-venom-review-a-lightweight-faster-and-smarter-electric-bike"
+class="section level2">
+<h2>Ultraviolette X‑47 Venom Review – A Light‑Weight, Faster, and
+Smarter Electric Bike</h2>
+<p>Swini Dath’s Overdrive review highlights the X‑47 Venom’s evolution
+from the earlier X‑47: same chassis but new graphics, a upgraded 100 V
+“VX100” architecture, larger SRB8/11 kWh batteries, lighter components
+shedding ~17 kg, and a 40 PS motor delivering 0‑60 km/h in 2.7 s and
+0‑100 km/h in 5.9 s. New tech includes a 7‑inch TFT touchscreen with
+30 GB storage, front/rear cameras, radar‑based blind‑spot detection, and
+enhanced ABS/traction/regen‑brake settings. Charging options range from
+an onboard 1.6 kW charger (≈5 h) to an upcoming 20‑min super‑fast
+charger. Overall, the Venom offers better range, consistency, agility,
+and a richer feature set, justifying a higher price tag and positioning
+it as a compelling, adventure‑ready electric motorcycle</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/NSYUP3xLLm8"
+class="uri">https://youtu.be/NSYUP3xLLm8</a> 08:30 (536s) </em></p>
+</div>
+<div
+id="indias-fuel-price-surge-justified-by-govt-amid-global-spikes-lpg-shortage-claims-rejected"
+class="section level2">
+<h2>India’s Fuel Price Surge Justified by Govt Amid Global Spikes, LPG
+Shortage Claims Rejected</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BPCL.html">BPCL</a></p>
+<p>Union Petroleum Minister Hardeep Singh Puri stated that petrol and
+diesel prices in India rose by only 7% over four years, significantly
+lower than the global increase of 50-70%, attributing this stability to
+three central excise duty cuts since November 2021 and losses absorbed
+by Oil Marketing Companies. Puri also dismissed allegations of an LPG
+shortage, citing increased domestic production and uninterrupted
+supplies across retail outlets, while highlighting ongoing geopolitical
+challenges that continue to impact crude oil prices</p>
+<p><em><a
+href="https://economictimes.indiatimes.com/industry/energy/oil-gas/petrol-diesel-prices-rose-7-in-india-vs-50-70-globally-over-four-years-hardeep-puri/articleshow/136075385.cms">economictimes.indiatimes.com</a>
+08:30</em></p>
+</div>
+<div
+id="dgca-issues-showcause-notice-over-grounded-fleet-and-operational-lapses"
+class="section level2">
+<h2>DGCA Issues Show‑Cause Notice Over Grounded Fleet and Operational
+Lapses</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BSE.html">BSE</a>
+<code>SPICEJET</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.JUSTDIAL.html">JUSTDIAL</a></p>
+<p>India’s aviation regulator has served SpiceJet with a show‑cause
+notice highlighting a slew of problems: a large portion of its fleet
+remains grounded, flight schedules are not being met, on‑time
+performance is falling and cancellations are rising. The DGCA also
+flagged unpaid penalties, doubts over mandatory insurance renewal, and
+violations of international route‑dispersal guidelines. The airline has
+seven days to respond, while it simultaneously seeks to raise up to
+₹5,500 crore to shore up its finances</p>
+<p><em><a
+href="https://www.livemint.com/companies/news/spicejets-troubles-deepen-dgca-issues-show-cause-notice-over-grounded-planes-flight-disruptions-and-unpaid-penalties-11795351173888.html">livemint.com</a>
+</em></p>
+</div>
+<div
+id="m1xchange-seeks-to-export-indias-treds-model-to-russia-brazil-and-beyond"
+class="section level2">
+<h2>M1xchange seeks to export India’s TReDS model to Russia, Brazil and
+beyond</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.RELIABLE.html">RELIABLE</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ARIS.html">ARIS</a>
+<code>ALGOQUANT</code></p>
+<p>India’s second‑largest trade receivables discounting platform,
+M1xchange, is negotiating technology‑sharing deals with banks in Russia
+and Brazil as part of a broader BRICS‑led push for a common
+invoice‑discounting system. The platform, which has already rolled out
+in Nigeria and is preparing launches in Ghana, Rwanda, Ethiopia, Kenya
+and other African markets, currently serves about 125,000 MSME sellers
+and 17,000 buyers, having financed INR 4 trillion since 2017. Domestic
+TReDS activity surged to INR 3.5 trillion in FY‑26, driven by
+RBI‑mandated use of the system by central PSUs and upcoming
+securitisation frameworks. M1xchange’s FY‑26 revenue rose 56% to
+INR 166 crore, and it aims to boost small‑to‑small invoice financing to
+INR 5,000 crore in FY‑27. The expansion aligns with India’s effort to
+standardise invoice‑financing across BRICS, which together account for
+28% of global trade</p>
+<p><em><a
+href="https://www.livemint.com/companies/news/m1xchange-in-talks-with-banks-in-russia-brazil-for-overseas-expansion-of-india-s-treds-model-11795325157574.html">livemint.com</a>
+</em></p>
+</div>
+<div
+id="elon-musk-warns-of-a-looming-ai-cash-crunch-as-datacenter-buildout-accelerates"
+class="section level2">
+<h2>Elon Musk warns of a looming AI cash crunch as data‑center build‑out
+accelerates</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SPAL.html">SPAL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.IREDA.html">IREDA</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.IEX.html">IEX</a></p>
+<p>Musk says that the biggest financial risk to AI expansion in 2027
+will be the delay between spending billions on chips, servers, cooling
+and power and getting those data centres operational and generating
+revenue. Even a few months’ lag could require hundreds of billions of
+extra working capital, while rising infrastructure costs, power
+shortages, grid‑connection delays and community opposition threaten to
+exacerbate the shortfall</p>
+<p><em><a
+href="https://www.livemint.com/companies/people/elon-musk-warns-of-massive-ai-cash-crunch-in-2027-going-to-be-nuts-where-will-that-money-come-from-11795349235036.html">livemint.com</a>
+</em></p>
+</div>
+<div
+id="li-ming-alice-huang-and-the-alleged-nvidia-chip-smuggling-network"
+class="section level2">
+<h2>Li Ming, Alice Huang, and the Alleged Nvidia Chip Smuggling
+Network</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ALIVUS.html">ALIVUS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.CENTENKA.html">CENTENKA</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MCLOUD.html">MCLOUD</a></p>
+<p>Li Ming, a 52‑year‑old Chinese businessman on bail in Singapore, is
+accused of orchestrating a network that diverted restricted Nvidia AI
+chips to China. The WSJ investigation links him to Singapore‑based
+Megaspeed, where Alice Huang (partner of ex‑Nvidia CEO Jensen Huang)
+served as managing director. Megaspeed entered Nvidia’s cloud partner
+programme, gaining priority access to chips, then allegedly routed
+servers through Malaysia to Chinese customers, violating U.S. export
+controls. Authorities placed Megaspeed on Nvidia’s internal no‑sell
+list, and the team later re‑emerged as Novagate Cloud, which has
+received hundreds of millions in Nvidia hardware shipments despite the
+crackdown</p>
+<p><em><a
+href="https://www.livemint.com/companies/news/who-is-li-ming-how-did-alice-huangs-associate-funnel-nvidia-ai-chips-to-china-read-about-the-accusation-11795345041140.html">livemint.com</a>
+</em></p>
+</div>
+<div
+id="anthropics-unconventional-ipo-tight-banker-controls-and-leakprevention-tactics"
+class="section level2">
+<h2>Anthropic’s Unconventional IPO: Tight Banker Controls and
+Leak‑Prevention Tactics</h2>
+<p>Anthropic’s IPO, dubbed “Project Lantern,” stood out for its strict
+limits on banker involvement, six‑month non‑compete clauses covering
+rivals, and heavy use of a watermarked, access‑tracked NetRoadshow
+platform to curb leaks. The company capped deal teams at four senior
+bankers, demanded rapid approval of last‑minute filing changes, and
+imposed broad exclusivity restrictions—unusual moves that frustrated
+underwriters but reflected the new power tech firms wield over Wall
+Street</p>
+<p><em><a
+href="https://www.livemint.com/companies/like-spacex-anthropic-ran-an-unusual-ipo-process-chafing-some-bankers-11795345268760.html">livemint.com</a>
+</em></p>
+</div>
+<div
+id="microsoft-overhauls-azure-compensation-performancebased-stock-awards-and-increased-scrutiny"
+class="section level2">
+<h2>Microsoft Overhauls Azure Compensation: Performance‑Based Stock
+Awards and Increased Scrutiny</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.AWL.html">AWL</a></p>
+<p>Microsoft’s Azure division is shifting to a performance‑driven pay
+model: top‑rated employees will receive additional stock awards, while
+those rated below expectations will face formal discussions with
+managers. The change, outlined in a memo from Azure EVP
+Arun Ulagaratchagan, aims to boost productivity and retain top talent
+amid recent large‑scale layoffs and voluntary buyout offers affecting
+tens of thousands of staff. The move mirrors broader trends at tech
+giants imposing higher performance standards, such as Musk’s ultimatum
+at Twitter and AI‑focused expectations at Google</p>
+<p><em><a
+href="https://www.livemint.com/companies/news/microsoft-overhauls-azure-compensation-model-who-gets-extra-stock-and-who-faces-scrutiny-heres-what-changes-11795338639375.html">livemint.com</a>
+</em></p>
+</div>
+<div id="tata-sons-faces-governance-clash-over-potential-listing"
+class="section level2">
+<h2>Tata Sons Faces Governance Clash Over Potential Listing</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.CAPTRUST.html">CAPTRUST</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.STERTOOLS.html">STERTOOLS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.DHUNINV.html">DHUNINV</a>
+<code>TATACAP</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BCG.html">BCG</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BEL.html">BEL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.NSIL.html">NSIL</a></p>
+<p>The Tata Group’s holding company is in a heated dispute as its two
+main charitable trusts, especially the Sir Dorabji Tata Trust (SDTT),
+navigate a governance battle over whether to list Tata Sons publicly.
+The RBI’s classification of Tata Sons as an upper‑layer NBFC mandates a
+stock‑market listing, prompting directors to push for a float while
+Chairman Noel Tata and allied trustees argue it would dilute control and
+shift focus from philanthropy. Recent board meetings have sidestepped
+the listing issue, but an upcoming Tata Sons board meeting on
+26 November will likely address the matter alongside performance
+reviews. Proposals on the table include restructuring Tata Sons into a
+holding‑operating entity to avoid the listing requirement or a phased
+capital reduction allowing minority shareholder Shapoorji Pallonji to
+sell stakes. Internal rifts have deepened, with trustees Venu Srinivasan
+and Vijay Singh opposing Noel Tata, and regulatory curbs on the Sir
+Ratan Tata Trust further limiting the discussion. The outcome will shape
+the future control and governance of India’s $185 billion revenue
+conglomerate</p>
+<p><em><a
+href="https://www.livemint.com/companies/news/tata-sons-board-meeting-listing-issue-11795342582808.html">livemint.com</a>
+</em></p>
+</div>
+<div
+id="mpcb-orders-halt-to-adanis-excavation-for-temporary-labour-shed-in-satara"
+class="section level2">
+<h2>MPCB Orders Halt to Adani’s Excavation for Temporary Labour Shed in
+Satara</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ADANIENSOL.html">ADANIENSOL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ADANIGREEN.html">ADANIGREEN</a></p>
+<p>The Maharashtra Pollution Control Board has issued a stop‑work notice
+to Adani Renewable Energy One Ltd, directing it to cease all excavation
+and construction for a temporary labour camp at its 1,500 MW Tarali
+Pumped Storage Project in Satara’s Patan taluka. The board says the work
+at Gat Nos. 33 and 34 in Sawargahar village began without required
+environmental clearances or permissions, violating the Water (Prevention
+and Control of Pollution) Act 1974 and the Air (Prevention and Control
+of Pollution) Act 1981. MPCB officials inspected the site on Nov 20 and
+recommended legal action; the company must obtain prior approval before
+resuming any activity</p>
+<p><em><a
+href="https://economictimes.indiatimes.com/industry/renewables/mpcb-asks-adani-firm-to-stop-excavation-work-for-temporary-labour-shed-in-satara/articleshow/136071974.cms">economictimes.indiatimes.com</a>
+</em></p>
+</div>
+<div
+id="restaurant-groups-diversify-with-deliveryfirst-brands-and-premium-destination-concepts"
+class="section level2">
+<h2>Restaurant Groups Diversify with Delivery‑First Brands and Premium
+Destination Concepts</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.JUBLFOOD.html">JUBLFOOD</a>
+<code>GRAVISSHO</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SPECIALITY.html">SPECIALITY</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BCG.html">BCG</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.IMAGICAA.html">IMAGICAA</a></p>
+<p>Casual‑dining operators in India are shifting expansion strategies
+amid rising delivery competition and real‑estate costs. Over the past
+seven months at least six groups launched new formats: delivery‑only
+brands (e.g., Impresario’s Goodness To Go), niche concepts (Azure’s
+Mamagoto Nomikai, Jhoom), premium venues (Speciality’s The Powder Room,
+Daryaganj Gold, Little Italy Reserve) and product‑led scalable chains
+(Walter’s Burgers, Sweet Bengal, St. Bread Co.). Analysts note the split
+between scalable, product‑focused models that leverage central kitchens
+and higher‑margin, experience‑driven destination venues that command
+higher per‑cover spend but require more capital. Success hinges on clear
+segment targeting, strong brand identity, and efficient use of existing
+kitchen assets, with delivery now contributing up to a third of sales
+for some groups</p>
+<p><em><a
+href="https://www.livemint.com/companies/news/restaurant-groups-step-up-new-format-launches-to-chase-growth-11795168715594.html">livemint.com</a>
+</em></p>
+</div>
+<div
+id="vinfast-plans-major-capacity-boost-at-thoothukudi-plant-pauses-electric-bus-launch"
+class="section level2">
+<h2>VinFast plans major capacity boost at Thoothukudi plant, pauses
+electric bus launch</h2>
+<p>VinFast aims to expand its Tamil Nadu plant from 50,000 to up to
+150,000 vehicles annually as Indian sales surge to 2,500‑3,000 units per
+month. The company will focus on four‑wheelers and a 2027 two‑wheeler
+launch, putting electric buses on hold. It has invested $500 million,
+pledges $2 billion, signed an MoU for 500 acres, and is upgrading local
+content (now ~15%). VinFast operates 77 showrooms, 120 workshops, and is
+considering exports after domestic demand and localisation improve.
+Vehicles feature India‑specific tweaks, generous residual‑value
+guarantees, long battery warranties, and three years of free
+maintenance</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/companies/vinfast-eyes-15-lakh-vehicle-capacity-at-thoothukudi-plant-puts-electric-bus-plans-on-hold/article71731067.ece">thehindubusinessline.com</a>
+</em></p>
+</div>
+<div
+id="open-letter-calls-for-newly-elected-directors-to-decide-on-jensen-huangs-return"
+class="section level2">
+<h2>Open Letter Calls for Newly Elected Directors to Decide on Jensen
+Huang’s Return</h2>
+<p>Shareholder Nahas Newman urges Nvidia’s board to form a three‑member
+special committee of newly elected directors—chosen by shareholders—to
+determine if former CEO Jensen Huang should be reinstated, arguing the
+current board faces a conflict of interest due to an ongoing lawsuit and
+should not appoint a permanent CEO until that committee reaches a
+decision</p>
+<p><em><a
+href="https://www.livemint.com/companies/news/nvidia-shareholder-writes-open-letter-to-board-calls-for-newly-elected-board-leaders-to-decide-on-jensen-huangs-return-11795339464376.html">livemint.com</a>
+</em></p>
+</div>
+<div id="aditya-birla-real-estate-targets-rs-15000-cr-presales-by-fy-29"
+class="section level2">
+<h2>Aditya Birla Real Estate Targets Rs 15,000 Cr Pre‑sales by
+FY 29</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ABREL.html">ABREL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MAXESTATES.html">MAXESTATES</a></p>
+<p>Aditya Birla Real Estate (ABREL) aims for annual pre‑sales of
+Rs 15,000 crore by FY 29, seeking top‑three market positions in Mumbai,
+Delhi‑NCR, Pune and Bengaluru. The firm recorded over Rs 8,000 crore
+sales bookings in the last two years, posted a Q3 net profit of
+Rs 918.70 crore after a prior loss, and sees strong demand despite a 52%
+dip in H1 pre‑sales to Rs 627 crore. It plans aggressive land
+acquisition, redevelopment projects, and a robust Q4 launch pipeline,
+while maintaining low net debt (~Rs 300 crore) and 19 M sq ft of ongoing
+projects worth ~Rs 31,000 crore</p>
+<p><em><a
+href="https://economictimes.indiatimes.com/industry/services/property-/-cstruction/aditya-birla-real-estate-aims-rs-15000-crore-annual-pre-sales-in-three-years/articleshow/136070818.cms">economictimes.indiatimes.com</a>
+</em></p>
+</div>
+<div
+id="indias-alcoholicbeverage-rankings-shift-as-diageo-overtakes-pernod-ricard-radico-khaitan-rises-to-third"
+class="section level2">
+<h2>India’s Alcoholic‑Beverage Rankings Shift as Diageo Overtakes Pernod
+Ricard; Radico Khaitan Rises to Third</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TI.html">TI</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.RBA.html">RBA</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.3MINDIA.html">3MINDIA</a>
+<code>MCDOWELL-N</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.RADICO.html">RADICO</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.VBL.html">VBL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.UBL.html">UBL</a></p>
+<p>Diageo India (United Spirits Ltd) reclaimed its spot as the nation’s
+largest alco‑bev firm in FY26 with Rs 27,816 cr revenue, pushing
+Pernod Ricard to second after its Imperial Blue sale trimmed revenue to
+Rs 23,701 cr. Home‑grown Radico Khaitan climbed to third, posting a
+22.7% income jump to Rs 20,976 cr. Combined, the two global majors
+posted Rs 52,416 cr, down 5.2% YoY. Pernod Ricard’s profit rose sharply
+due to a Rs 3,223 cr gain from the Imperial Blue divestiture, while
+advertising spend and taxes increased. The market continues to
+premiumise, with Diageo, Pernod Ricard and Radico Khaitan leading the
+race</p>
+<p><em><a
+href="https://economictimes.indiatimes.com/industry/cons-products/liquor/johnnie-walker-maker-overtakes-pernod-ricard-to-become-indias-largest-alco-bev-firm-radico-khaitan-in-3rd-place/articleshow/136070542.cms">economictimes.indiatimes.com</a>
+</em></p>
+</div>
+<div
+id="maharashtra-fdas-twoday-safe-food-crackdown-suspends-38-licences"
+class="section level2">
+<h2>Maharashtra FDA’s Two‑Day “Safe Food” Crackdown Suspends 38
+Licences</h2>
+<p><code>BURGERKING</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.LGHL.html">LGHL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MBAPL.html">MBAPL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.RBA.html">RBA</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.PLAZACABLE.html">PLAZACABLE</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.DEVYANI.html">DEVYANI</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.METROBRAND.html">METROBRAND</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.GFSTEELS.html">GFSTEELS</a>
+<code>HOTELRUGBY</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ADFFOODS.html">ADFFOODS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SANDESH.html">SANDESH</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TRAVELFOOD.html">TRAVELFOOD</a></p>
+<p>Maharashtra’s Food and Drug Administration carried out a two‑day
+statewide inspection under its “Safe Food, Safe Maharashtra” campaign,
+suspending 38 food‑service licences—including 17 in Pune. Inspectors
+cited severe kitchen unhygienic conditions, insect infestations, use of
+artificial food colourings and excessive MSG, expired or unlabeled food
+items, storage of cleaning chemicals with food, and lack of worker
+safety training and protective gear. The drive also led to the seizure
+of goods and vehicles worth ₹3.52 crore, collection of ₹3.17 lakh in
+penalties, and the confiscation of 1,198 kg of unlabelled jaggery powder
+suspected to be sub‑standard. The FDA emphasized zero tolerance for
+violations that threaten public health</p>
+<p><em><a
+href="https://www.livemint.com/companies/news/maharashtra-fda-suspends-38-eateries-during-two-day-crackdown-17-in-pune-here-s-what-they-found-11795336406915.html">livemint.com</a>
+</em></p>
+</div>
+<div id="shree-cement-aims-to-exceed-100-mtpa-capacity-within-34-years"
+class="section level2">
+<h2>Shree Cement aims to exceed 100 MTPA capacity within 3‑4 years</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SHREECEM.html">SHREECEM</a></p>
+<p>Chairman Hari Mohan Bangur says the cement maker will target a 9‑10 %
+CAGR over the next 6‑7 years, expanding from its current 75 MTPA to
+80 MTPA in two years and eventually crossing 100 MTPA. The company is
+investing Rs 7,000 crore in Andhra Pradesh and Rs 3,500‑4,000 crore in
+Gujarat and Meghalaya, largely funded by internal reserves. It plans to
+grow its ready‑mix concrete network from 40 to 60‑80 plants, doubling
+monthly capacity to 200,000 cubic metres. Shree Cement will focus on
+cement and RMC, not diversifying into other building materials. Margins
+are expected at 15‑20 % with premium cement offering higher returns.
+About 60 % of its energy comes from renewables and waste‑heat recovery,
+and Bangur highlights strong infrastructure demand supporting the
+sector’s growth</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/companies/shree-cement-to-cross-100-mt-capacity-in-3-4-years-says-chairman-hari-mohan-bangur/article71730925.ece">thehindubusinessline.com</a>
+</em></p>
+</div>
+<div id="indias-solar-growth-faces-grid-and-award-delays-beyond-fy28"
+class="section level2">
+<h2>India’s Solar Growth Faces Grid and Award Delays Beyond FY28</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.YESBANK.html">YESBANK</a></p>
+<p>India’s solar capacity additions surged to 44.61 GW in FY26 and 21 GW
+in H1 FY27, driven by rooftop and KUSUM programmes. However, fresh
+renewable project awards fell sharply to 14.7 GW in FY26 and only 4.7 GW
+by Aug 2026, leaving 40‑45 GW of awarded capacity without power purchase
+agreements. Rising curtailment—8,133 GWh in Q2 FY26—due to transmission
+constraints in Rajasthan and Gujarat, plus slower award flow, poses
+risks to solar volume growth after FY28, despite a &gt;150 GW
+construction pipeline. Storage‑linked tenders may emerge as a new demand
+channel</p>
+<p><em><a
+href="https://economictimes.indiatimes.com/industry/renewables/grid-constraints-slower-project-awards-may-weigh-on-solar-capacity-growth-beyond-fy28-report/articleshow/136069400.cms">economictimes.indiatimes.com</a>
+</em></p>
+</div>
+<div id="shree-cement-aims-for-100-mt-capacity-within-34-years"
+class="section level2">
+<h2>Shree Cement Aims for 100 MT Capacity Within 3‑4 Years</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SHREECEM.html">SHREECEM</a></p>
+<p>Shree Cement, India’s third‑largest cement producer, plans to boost
+its installed capacity from 75 MT to 80 MT in two years and exceed
+100 MT within three to four years, targeting a 9‑10% CAGR over the next
+6‑7 years—outpacing the industry’s 7‑8% growth. The expansion includes
+Rs 7,000 cr for new plants in Andhra Pradesh and Rs 3,500‑4,000 cr for
+projects in Gujarat and Meghalaya, largely funded by internal reserves.
+The firm will also double its ready‑mix concrete output to 2 
+lakh m³/month and increase RMC plants to 60‑80 within 18 months, while
+avoiding diversification into unrelated building‑material segments.
+Shree Cement reports 60% of its energy from renewables and aims to
+maintain 15‑20% profit margins, leveraging premium cement demand amid
+robust infrastructure and housing growth in India</p>
+<p><em><a
+href="https://economictimes.indiatimes.com/industry/indl-goods/svs/cement/shree-cement-targets-100-mt-capacity-in-3-4-years-on-india-growth-bet/articleshow/136069892.cms">economictimes.indiatimes.com</a>
+</em></p>
+</div>
+<div id="pnbs-ecl-transition-modest-impact-on-profitability-and-capital"
+class="section level2">
+<h2>PNB’s ECL Transition: Modest Impact on Profitability and
+Capital</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.PNB.html">PNB</a></p>
+<p>Punjab National Bank (PNB) anticipates an additional Rs 5,000 crore
+provision when it migrates to the RBI’s Expected Credit Loss (ECL)
+framework in April 2027, down from earlier estimates of
+Rs 9,000‑10,000 crore thanks to a digital assessment. After accounting
+for existing floating and separate provisions (Rs 2,560 crore and
+Rs 1,150 crore), the incremental hit is expected to be
+Rs 4,500‑5,000 crore, potentially lowering its capital adequacy ratio by
+about 52‑53 basis points to roughly 17.5 %. The bank plans to absorb the
+provision gradually or at once, with limited effect on profitability. To
+boost non‑interest income, PNB is focusing on digital platforms for
+credit cards, supply‑chain finance, and cash‑management services, each
+targeted to generate Rs 200 crore in quarterly profit from FY 2027,
+alongside expanding its credit‑card base to over 13 lakh cards and
+premium cardholders</p>
+<p><em><a
+href="https://economictimes.indiatimes.com/industry/banking/finance/banking/pnb-needs-rs-5000-crore-extra-provisions-under-ecl-ceo-sees-limited-impact/articleshow/136069636.cms">economictimes.indiatimes.com</a>
+</em></p>
+</div>
+<div id="orn-ventures-to-invest-over-rs-10000-crore-in-global-expansion"
+class="section level2">
+<h2>ORN Ventures to Invest Over Rs 10,000 Crore in Global Expansion</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BMWVENTLTD.html">BMWVENTLTD</a></p>
+<p>ORN Ventures, the tech‑driven travel platform, plans to pour more
+than Rs 10,000 crore into global physical infrastructure, transport
+operations and experience hubs over the next five years—potentially
+completing the rollout within 24 months. The funding will come from a
+mix of cash flow and new fundraising. The firm aims to expand into 50‑60
+countries, adding to its existing footprint across North America, South
+America, Europe, the Middle East and South Asia, while still missing
+China, Japan, South Korea and Taiwan. Domestically, ORN will grow its
+franchise network to 100 Indian cities, has spent over Rs 100 crore on
+brand marketing in Q3, and employs around 900 staff worldwide</p>
+<p><em><a
+href="https://economictimes.indiatimes.com/industry/services/travel/orn-ventures-gears-up-for-global-travel-business-push-with-rs-10000-cr-investment/articleshow/136069305.cms">economictimes.indiatimes.com</a>
+</em></p>
+</div>
+<div
+id="maruti-suzuki-raises-prices-on-select-models-amid-cost-pressures"
+class="section level2">
+<h2>Maruti Suzuki Raises Prices on Select Models Amid Cost
+Pressures</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MARUTI.html">MARUTI</a></p>
+<p>Maruti Suzuki announced a price hike for select vehicles effective
+22 Nov 2026, citing sustained cost pressures despite ongoing
+cost‑reduction efforts. The average price increase is about 0.31 %,
+adding to three previous hikes that totalled just over 1 % in FY 2027.
+The automaker’s Q2 net profit fell 26.36 % to ₹2,466.1 cr, while revenue
+grew on record sales volumes; higher input costs from the West Asia
+conflict and lower operating EBITDA (9.4 % vs 12.7 % YoY) pressured
+earnings. Management plans calibrated pricing in H2, targeting
+double‑digit volume growth supported by festive demand, strong order
+backlog, and optimized dealer inventory, after a 31.6 % rise in domestic
+dispatches to 11.46 lakh units in April‑Sept</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/companies/maruti-suzuki-hikes-select-model-prices-amid-cost-pressures/article71730823.ece">thehindubusinessline.com</a>
+</em></p>
+</div>
+<div
+id="airbnb-expands-into-new-indian-destinations-and-strengthens-homestay-ecosystem"
+class="section level2">
+<h2>Airbnb Expands into New Indian Destinations and Strengthens Homestay
+Ecosystem</h2>
+<p>Airbnb India is broadening its footprint beyond traditional hotspots
+like Goa, targeting emerging cultural, spiritual, nature‑focused and
+rural locales such as Kangra, East Khasi Hills, Srinagar, Varanasi and
+Amritsar. The company aims to grow quality accommodation supply, boost
+local entrepreneur participation, and deepen its homestay ecosystem
+through a two‑year MoU with the Ministry of Tourism, host training,
+community meet‑ups, and the Entrepreneurship Academy. Partnerships such
+as with SEWA empower women in rural Gujarat to become hosts. Airbnb also
+rolls out AI‑driven search, pricing and listing tools, adding over 250
+host enhancements, to simplify hosting and meet the evolving preferences
+of Gen‑Z and domestic travelers, who now account for the majority of
+bookings</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/companies/airbnb-looks-beyond-traditional-holiday-hubs-to-deepen-india-presence-bets-on-homestays/article71730779.ece">thehindubusinessline.com</a>
+</em></p>
+</div>
+<div id="ewent-targets-sub1-lakh-market-and-trials-sodiumion-batteries"
+class="section level2">
+<h2>E‑Went Targets Sub‑1 Lakh Market and Trials Sodium‑Ion
+Batteries</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.NYKAA.html">NYKAA</a></p>
+<p>Kolkata‑based Saraogi E‑Ventures, maker of E‑Went electric scooters,
+is eyeing India’s price‑sensitive sub‑1 lakh‑rupee segment, especially
+tier‑3 towns and smaller cities. Founder‑CEO Umang Kumar Saraogi said
+the firm will begin trials of sodium‑ion battery‑powered scooters in
+December, citing safety benefits despite bulkier packs and lower energy
+density. If successful, the tech could aid India’s push to indigenise
+battery manufacturing using abundant domestic raw materials. The company
+plans to deepen its presence in West Bengal, Jharkhand, Bihar,
+Chhattisgarh, Odisha, Assam, Telangana and Andhra Pradesh rather than
+pursue a pan‑India roll‑out. Sales have risen from ~100 units four years
+ago to 1,000‑1,100 units monthly, driven largely by word‑of‑mouth.
+Revenue crossed ₹50 crore in FY26, with a target of ₹65 crore this year,
+and aims to achieve profitability by 2028</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/companies/ev-brand-e-went-eyes-mass-market-to-test-sodium-ion-batteries-from-december/article71730783.ece">thehindubusinessline.com</a>
+</em></p>
+</div>
+<div
+id="reliance-brands-cuts-fy26-losses-and-expands-portfolio-with-stella-mccartney-maxco-kurt-geiger-and-fabletics"
+class="section level2">
+<h2>Reliance Brands Cuts FY26 Losses and Expands Portfolio with
+Stella McCartney, MAX&amp;Co, Kurt Geiger, and Fabletics</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.RETAIL.html">RETAIL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.METROBRAND.html">METROBRAND</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MAXESTATES.html">MAXESTATES</a></p>
+<p>Reliance Brands Ltd reported FY26 revenue of Rs 3,390.89 crore, a
+3.77% rise year‑on‑year, while narrowing its loss to Rs 137.04 crore
+from Rs 233.79 crore in FY25. The company now operates 1,085 points of
+sale across India and has bolstered its fashion and lifestyle offerings
+by acquiring master franchise rights for Stella McCartney, MAX&amp;Co,
+Kurt Geiger, and athleisure brand Fabletics. RBL continues to manage a
+diverse portfolio of over 90 partner brands spanning luxury, premium,
+high‑street fashion, F&amp;B, eyewear, home, and toys, and maintains a
+focus on India’s affluent consumer base of 12‑15 million</p>
+<p><em><a
+href="https://economictimes.indiatimes.com/industry/services/retail/reliance-brands-trims-losses-in-fy26-adds-stella-mccartney-fabletics-to-portfolio/articleshow/136069090.cms">economictimes.indiatimes.com</a>
+</em></p>
+</div>
+<div
+id="chalet-hotels-targets-rs-3500-cr-capex-to-expand-luxury-portfolio-adds-200room-taj-airport-hotel"
+class="section level2">
+<h2>Chalet Hotels targets Rs 3,500 cr capex to expand luxury portfolio,
+adds 200‑room Taj airport hotel</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.CHALET.html">CHALET</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.NDTV.html">NDTV</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TAJGVK.html">TAJGVK</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.REGENCERAM.html">REGENCERAM</a></p>
+<p>Chalet Hotels plans to invest Rs 3,500 crore over the next three
+years, aiming to boost its luxury and upper‑upscale footprint to 5,500
+rooms by 2030. The upcoming 380‑room Taj hotel at Delhi International
+Airport, delayed by pollution‑linked GRAP restrictions, will open with
+around 200 rooms in Q1 FY27 instead of the initially planned 70. Current
+assets total about 3,300 rooms with a pipeline of 2,036. New projects
+include a Ritz‑Carlton in Hyderabad, a 150‑key Q City hotel, a 276‑key
+Hyatt Regency Airoli, and a 231‑key Pune property, slated for FY29‑FY30.
+Chalet will stay focused on luxury/upper‑upscale, cautiously develop its
+Athiva brand, and consider acquisitions that fit its strategy, while
+expecting a stronger H2 driven by revived foreign tourism and corporate
+travel</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/companies/chalet-hotels-plans-3500-cr-capex-in-3-years-ceo/article71730780.ece">thehindubusinessline.com</a>
+</em></p>
+</div>
+<div
+id="mahindra-last-mile-mobility-targets-ipo-and-global-expansion-in-18-months"
+class="section level2">
+<h2>Mahindra Last Mile Mobility Targets IPO and Global Expansion in 18
+Months</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MM.html">M&amp;M</a></p>
+<p>Mahindra Last Mile Mobility (MLMML) plans an IPO within roughly 18
+months to fund growth, including new electric three- and four‑wheel
+passenger and cargo vehicles and capacity expansion. The firm, valued
+around $1 billion, already has two investors and expects a third. While
+Mahindra &amp; Mahindra will retain a significant stake, the company
+aims to explore overseas markets—particularly Southeast Asia, Africa,
+and possibly Western nations—after its Earthshot Prize win, though
+detailed plans are pending. The £1 million prize money will support
+women drivers rather than business expansion. CEO Rajesh Jejurikar notes
+that passenger e‑three‑wheelers have driven growth so far, with cargo
+models expected to catch up, and that future pricing benefits will stem
+from scale, material cost optimisation, and customer recognition of EV
+economics, with only the PLI scheme remaining as government support</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/markets/mahindra-last-mile-mobility-eyes-ipo-in-18-months-plans-expansion-into-new-products-chairman/article71730782.ece">thehindubusinessline.com</a>
+</em></p>
+</div>
+<div
+id="reliance-brands-fy26-revenue-grows-3.8-to-3391-cr-loss-narrows-to-137-cr"
+class="section level2">
+<h2>Reliance Brands FY26 Revenue Grows 3.8% to ₹3,391 cr, Loss Narrows
+to ₹137 cr</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.RELIANCE.html">RELIANCE</a></p>
+<p>Reliance Brands Ltd (RBL) posted FY26 revenue of ₹3,390.89 cr, up
+3.77% YoY, while its loss shrank to ₹137.13 cr from ₹233.79 cr. The
+subsidiary of Reliance Retail operates 1,085 POS, including proprietary
+concepts and 90+ partner brands, and added Stella McCartney, MAX&amp;Co,
+Kurt Geiger, and Fabletics through master franchise deals. RBL continues
+to expand its fashion, lifestyle, F&amp;B, eyewear, home &amp; toy
+portfolio, with six subsidiaries, 11 JVs and four associates, and recent
+global acquisitions such as Hamleys</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/companies/reliance-brands-fy26-revenue-up-38-to-33909-cr-loss-narrows-to-137-cr/article71730785.ece">thehindubusinessline.com</a>
+</em></p>
+</div>
+<div
+id="chalet-hotels-to-invest-rs-3500-crore-in-next-three-years-expands-delhi-airport-taj-to-200-rooms"
+class="section level2">
+<h2>Chalet Hotels to Invest Rs 3,500 crore in Next Three Years, Expands
+Delhi Airport Taj to 200 Rooms</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.JUSTDIAL.html">JUSTDIAL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.CHALET.html">CHALET</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TAJGVK.html">TAJGVK</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.REGENCERAM.html">REGENCERAM</a></p>
+<p>Chalet Hotels plans a Rs 3,500 crore capex over three years, aiming
+to reach 5,500 rooms by 2030. Its Taj‑branded Delhi airport hotel will
+now open with nearly 200 rooms (up from 70) in the April‑June quarter.
+The firm currently has ~3,300 rooms with a pipeline of 2,036 rooms,
+including projects in Udaipur, Hyderabad, Q City, Airoli, and Pune. It
+will stay focused on luxury and upper‑upscale segments, postpone
+lower‑category expansion, and adopt a cautious approach to franchising
+its Athiva brand. Chalet is evaluating acquisitions, expects a stronger
+H2 driven by tourism and corporate travel rebound, and anticipates
+steady growth over the next 8‑10 quarters</p>
+<p><em><a
+href="https://economictimes.indiatimes.com/industry/services/hotels-/-restaurants/chalet-hotels-plans-rs-3500-crore-capex-in-3-years-delhi-airport-hotel-to-open-200-rooms-ceo/articleshow/136068753.cms">economictimes.indiatimes.com</a>
+</em></p>
+</div>
+<div
+id="govt-tightens-rules-for-extending-oil-gas-pscs-increases-profit-share"
+class="section level2">
+<h2>Govt Tightens Rules for Extending Oil &amp; Gas PSCs, Increases
+Profit Share</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.OIL.html">OIL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ONGC.html">ONGC</a></p>
+<p>The Indian government has revised its policy for extending
+production‑sharing contracts (PSCs) on seven pre‑NELP oil and gas
+blocks, allowing extensions up to the field’s economic life in 30‑year
+instalments. Contractors must apply two years before expiry, prove
+remaining reserves via third‑party audit, submit a detailed field
+development plan, meet performance thresholds (≥70% of wells drilled or
+production targets met), clear dues, provide a bank guarantee of 10% of
+estimated annual spend, and comply with royalty, cess and
+site‑restoration obligations. The government’s profit‑share will be
+10 pp higher than normal PSC rates for the first 10 years of extension,
+5 pp higher for the next 10 years, and 2.5 pp higher for the following
+10 years, after which standard terms apply. The Directorate General of
+Hydrocarbons will recommend extensions within six months, and the
+government will decide within three months. If contractors refuse the
+new terms, fields may be rebid or assigned to ONGC/OIL, and the
+government retains the right to deny extensions without explanation.
+Existing extensions under the 2017 framework remain unaffected</p>
+<p><em><a
+href="https://economictimes.indiatimes.com/industry/energy/oil-gas/govt-tightens-rules-for-oil-gas-block-extensions-seeks-bigger-profit-share/articleshow/136068902.cms">economictimes.indiatimes.com</a>
+</em></p>
+</div>
+<div
+id="airbnb-expands-into-emerging-indian-destinations-and-homestay-ecosystem"
+class="section level2">
+<h2>Airbnb Expands Into Emerging Indian Destinations and Homestay
+Ecosystem</h2>
+<p>Airbnb is deepening its Indian presence by targeting emerging tourism
+spots—such as spiritual corridors, nature‑led locales, and cultural
+cities—beyond traditional hubs like Goa. The company aims to boost
+quality accommodation supply, grow the host community through training
+(including partnerships with SEWA and its Entrepreneurship Academy), and
+leverage a two‑year MoU with the Ministry of Tourism to strengthen the
+homestay ecosystem. With domestic travel driving growth (85% of
+bookings, 70% first‑time bookers Gen Z), Airbnb will also enhance
+AI‑driven tools for guests and hosts, expand experiences, and support
+local economies through a multiplier effect of tourism</p>
+<p><em><a
+href="https://economictimes.indiatimes.com/industry/services/travel/airbnb-looks-beyond-traditional-holiday-hubs-to-deepen-india-presence-bets-on-homestays/articleshow/136068062.cms">economictimes.indiatimes.com</a>
+</em></p>
+</div>
+<div
+id="ashok-leyland-accelerates-ev-expansion-with-200truck-cement-contract-and-new-lcv-platforms"
+class="section level2">
+<h2>Ashok Leyland Accelerates EV Expansion with 200‑Truck Cement
+Contract and New LCV Platforms</h2>
+<p><code>AZADIND</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ASHOKLEY.html">ASHOKLEY</a></p>
+<p>Ashok Leyland’s electric‑mobility arm OHM Mobility secured a mandate
+to deploy over 200 electric trucks for cement transport, marking its
+entry into freight electrification. The company is also developing new
+light commercial vehicle (LCV) platforms to boost market coverage from
+~60% to 80‑85%. Plans include a battery‑pack plant near Chennai (4 GWh
+initial capacity, scalable to 8‑12 GWh) slated for Q3 2027, and
+continued investment in OHM and Switch Mobility. In Q2 FY27, Switch
+Mobility delivered 439 electric buses and 732 electric LCVs, with a
+pipeline of ~2,800 buses. Domestic LCV sales rose 21% YoY to 21,371
+units, while medium/heavy CV volumes grew 44%, with factory utilisation
+near 90% and FY27 capex projected at ₹1,000‑1,200 crore. The
+cement‑truck contract and bus pipeline are expected to translate into
+operating revenue while the firm manages margins and capital needs</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/companies/ashok-leyland-expands-ev-push-with-order-of-200-trucks-for-cement-transport-eyes-wider-lcv-market/article71729219.ece">thehindubusinessline.com</a>
+</em></p>
+</div>
+<div
+id="ewent-targets-massmarket-twowheelers-with-sodiumion-battery-trials"
+class="section level2">
+<h2>E‑Went Targets Mass‑Market Two‑Wheelers with Sodium‑Ion Battery
+Trials</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BLSE.html">BLSE</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.NYKAA.html">NYKAA</a></p>
+<p>Kolkata‑based Saraogi E‑Ventures, maker of the E‑Went electric
+scooters, is eyeing India’s price‑sensitive sub‑₹1 lakh segment,
+especially tier‑3 towns and rural areas. Founder‑CEO Umang Kumar Saraogi
+says the firm will begin trials of sodium‑ion‑powered scooters in
+December, testing safety and economics despite the larger,
+lower‑energy‑density packs. The move could help India indigenise battery
+production using abundant domestic materials. While national players
+focus on premium models in tier‑1/2 cities, E‑Went plans to deepen its
+footprint in states like West Bengal, Jharkhand, Bihar, Chhattisgarh,
+Odisha, Assam, Telangana and Andhra Pradesh, growing sales from ~100
+units four years ago to 1,000‑1,100 monthly, with FY26 revenue over
+₹50 cr and a target of ₹65 cr, aiming for profitability by 2028</p>
+<p><em><a
+href="https://economictimes.indiatimes.com/industry/renewables/ev-brand-e-went-eyes-mass-market-to-test-sodium-ion-batteries-from-december/articleshow/136067784.cms">economictimes.indiatimes.com</a>
+</em></p>
+</div>
+<div
+id="california-attorney-general-probe-targets-nvidias-potential-criminal-misconduct"
+class="section level2">
+<h2>California Attorney General Probe Targets Nvidia’s Potential
+Criminal Misconduct</h2>
+<p>California Attorney General Rob Bonta has issued a subpoena to Nvidia
+and its former CEO Jensen Huang as part of a preliminary investigation
+into possible state law violations. The probe examines whether Nvidia
+illegally sold advanced chips to China, misled investors about those
+sales, and concealed confidential information, potentially breaching
+both civil and criminal securities statutes. The inquiry is separate
+from allegations of Huang’s affair with a suspected Chinese spy. If
+violations are found, Nvidia could face court orders, hefty disgorgement
+of profits, civil penalties, and possibly criminal charges, depending on
+the intent and knowledge behind the conduct</p>
+<p><em><a
+href="https://www.livemint.com/companies/news/more-trouble-for-nvidia-california-issues-subpoena-probe-to-look-at-potential-criminal-law-violations-what-we-know-11795314313192.html">livemint.com</a>
+</em></p>
+</div>
+<div id="paolo-bulgari-legacy-of-a-thirdgeneration-luxury-visionary"
+class="section level2">
+<h2>Paolo Bulgari: Legacy of a Third‑Generation Luxury Visionary</h2>
+<p>Paolo Bulgari, grandson of founder Sotirio Bulgari, joined the family
+jewellery firm in 1960, mastering gemstones and shaping the brand’s
+aesthetic. As chairman from 1984, he drove international expansion into
+New York, Paris, Geneva and Monte Carlo, diversifying into watches,
+perfumes, leather goods and hotels. He oversaw the 2011 sale of a
+controlling stake to LVMH and co‑founded the Paolo Bulgari Foundation to
+aid disadvantaged youth. He died at 89, leaving six children; his
+funeral is set for 23 November at Rome’s Basilica of Santa Croce</p>
+<p><em><a
+href="https://www.livemint.com/companies/people/who-was-paolo-bulgari-third-generation-businessman-who-spearheaded-the-italian-jewellery-business-passed-away-at-89-11795310103594.html">livemint.com</a>
+</em></p>
+</div>
+<div id="paolo-bulgaris-legacy-from-greek-roots-to-global-luxury"
+class="section level2">
+<h2>Paolo Bulgari’s Legacy: From Greek Roots to Global Luxury</h2>
+<p>Paolo Bulgari, the grandson of Greek silversmith Sotirios Voulgaris,
+transformed the family jewelry business into the iconic Italian luxury
+brand Bulgari. Known for bold, colorful designs, generous use of yellow
+gold, and inspiration from ancient Rome, the brand expanded worldwide
+under his leadership, opening stores in major cities and diversifying
+into watches, perfumes, leather goods, and hotels. After selling a
+controlling stake to LVMH in 2011, Bulgari’s impact continued through
+philanthropic efforts like the Paolo Bulgari Foundation, supporting
+education and job training for disadvantaged youth in Rome. He died at
+89; his funeral will be held at Rome’s Basilica of Santa Croce</p>
+<p><em><a
+href="https://www.livemint.com/companies/paolo-bulgari-the-italian-jeweler-who-turned-a-family-business-into-global-luxury-brand-dies-at-89-11795304075645.html">livemint.com</a>
+</em></p>
+</div>
+<div
+id="crowdstrikezscaler-talks-signal-aidriven-cybersecurity-consolidation"
+class="section level2">
+<h2>CrowdStrike‑Zscaler Talks Signal AI‑Driven Cybersecurity
+Consolidation</h2>
+<p><code>AGCNET</code></p>
+<p>CrowdStrike is in confidential talks to acquire Zscaler, a move that
+would combine its endpoint protection with Zscaler’s cloud‑based network
+security, creating a broader AI‑enabled defense platform. The potential
+$267 billion deal reflects a wave of multibillion‑dollar takeovers as
+the $244 billion security market consolidates to address sophisticated
+AI‑powered attacks. While Zscaler’s revenue is growing, it remains
+unprofitable, and its cloud‑VPN technology fills a critical gap in
+network security. The merger would give CrowdStrike unprecedented
+visibility across devices, applications, and networks, enhancing
+detection of AI‑generated traffic and autonomous threats. Industry
+analysts expect continued consolidation as firms seek comprehensive
+AI‑driven protection amid rising cyber‑risk and expanding global
+security spend</p>
+<p><em><a
+href="https://www.livemint.com/companies/crowdstrikes-talks-with-zscaler-show-ai-led-cyber-consolidation-11795289624175.html">livemint.com</a>
+</em></p>
+</div>
+<div id="bloom-secures-75m-to-accelerate-expansion-and-ai-driven-tech"
+class="section level2">
+<h2>Bloom Secures $75M to Accelerate Expansion and AI-driven Tech</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.5PAISA.html">5PAISA</a></p>
+<p>Bloom, a tech-focused travel and hospitality brand, raised
+$75 million in a primary capital round led by Kedaara Capital. The funds
+will fuel its next growth phase, targeting an expansion to 12,000 rooms
+from the current 4,700, primarily in India’s domestic and outbound
+travel markets. A core focus is bolstering its proprietary cloud
+platform with AI-powered solutions and dynamic pricing to enhance
+customer experience and operational efficiency. The company, which has
+posted a 30% CAGR over five years, aims to leverage its technology‑first
+strategy and consumer‑centric model to become a leading Asian
+hospitality brand</p>
+<p><em><a
+href="https://www.livemint.com/companies/news/bloom-raises-75-million-from-kedaara-capital-to-accelerate-expansion-invest-in-ai-technology-11795284401832.html">livemint.com</a>
+</em></p>
+</div>
+
+&nbsp;
+&nbsp;
+<hr />
+<p style="text-align: center;">Copyright &copy; 2023 SAS Data Analytics Pvt. Ltd. All rights reserved.</p>
+<p style="text-align: center;"><a href="https://github.com/stockviz/reports/issues">&#x1F41E;</a></p>
+
+
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

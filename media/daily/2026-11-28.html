@@ -1,0 +1,2046 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+
+
+<title>Daily Media Digest</title>
+
+<script src="rmdlib/header-attrs-2.30/header-attrs.js"></script>
+<script src="rmdlib/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="rmdlib/bootstrap-3.3.5/css/flatly.min.css" rel="stylesheet" />
+<script src="rmdlib/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="rmdlib/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="rmdlib/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="rmdlib/navigation-1.1/tabsets.js"></script>
+<link href="rmdlib/font-awesome-6.4.0/css/all.min.css" rel="stylesheet" />
+<link href="rmdlib/font-awesome-6.4.0/css/v4-shims.min.css" rel="stylesheet" />
+<meta name="description" content="StockViz Dashboard Predicton Markets - Kalshi and Polymarket" />
+<meta property="og:image" content="https://avatars3.githubusercontent.com/u/21966469?s=400&v=4" />
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+
+
+
+
+
+
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+
+
+<div class="navbar navbar-inverse  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">StockViz</a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-globe"></span>
+     
+    Macro
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="https://stockviz.github.io/reports01/macro/rp-bnd.html">Fixed Income</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/macro/rp-cur.html">Currencies</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/macro/rp-cmdy.html">Commodities</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-arrows-v"></span>
+     
+    52w H&amp;L
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/52wk-IN.html">India</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/52wk-US.html">US</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-rocket"></span>
+     
+    ATH
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/ath-IN.html">India</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/ath-US.html">US</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-magnet"></span>
+     
+    Drawdowns
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/drawdowns-IN.html">India</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/drawdowns-US.html">US</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-train"></span>
+     
+    Streaks
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/streaks-IN.html">India</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/streaks-US.html">US</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-hand-pointer-o"></span>
+     
+    Indian Indices
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="https://stockviz.github.io/reports01/index/rp-risk.html">Performance Metrics</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/index/rp-IN.html">Index Changes</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/index/rp-MKT-CAP.html">Classification Changes</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/index/rp-industry.html">Industry Metrics</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/index/rp-syn.html">Synthetic Indices</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/index/rp-vol-NIFTY.html">NIFTY Volatility</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/index/rp-valuations.html">Valuations</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/results-IN.html">Result Dates</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports02/eq-in/rp-margin.html">Margin Report</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-shopping-bag"></span>
+     
+    Funds
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="https://stockviz.github.io/reports03/mf/rp-IN.html">Indian Mutual Funds</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports03/pms/rp-IN.html">Indian PMS</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports02/etf-us/rp-risk.html">US ETFs</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports02/etf-us/rp-sector.html">US Sector ETFs</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports02/etf-us/rp-country.html">Country $ ETFs</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-percent"></span>
+     
+    Fama-French
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="https://stockviz.github.io/reports02/etf-us/rp-fama-french-industry.html">Industry</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports02/etf-us/rp-fama-french-factors.html">Factors</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports02/etf-us/rp-fama-french-regression.html">Regressions</a>
+    </li>
+  </ul>
+</li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        <li>
+  <a href="https://stockviz.biz">
+    <span class="fa fa-home"></span>
+     
+  </a>
+</li>
+<li>
+  <a href="https://stockviz.substack.com">
+    <span class="fa fa-envelope-o"></span>
+     
+  </a>
+</li>
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+
+
+<h1 class="title toc-ignore">Daily Media Digest</h1>
+<h3 class="subtitle">2026-11-28</h3>
+
+</div>
+
+<div id="TOC">
+<ul>
+<li><a
+href="#triumph-bonneville-t40-review-retro-charm-meets-modern-comfort"
+id="toc-triumph-bonneville-t40-review-retro-charm-meets-modern-comfort">Triumph
+Bonneville T40 Review – Retro Charm Meets Modern Comfort</a></li>
+<li><a
+href="#infosys-h1b-approvals-surge-amid-texas-govelects-planned-policy-shift"
+id="toc-infosys-h1b-approvals-surge-amid-texas-govelects-planned-policy-shift">Infosys
+H‑1B Approvals Surge Amid Texas Gov‑Elect’s Planned Policy
+Shift</a></li>
+<li><a
+href="#ais-cybersecurity-threat-palo-alto-ceo-nikesh-arora-warns-of-1218-bumpy-months"
+id="toc-ais-cybersecurity-threat-palo-alto-ceo-nikesh-arora-warns-of-1218-bumpy-months">AI’s
+Cybersecurity Threat: Palo Alto CEO Nikesh Arora Warns Of 1218 Bumpy
+Months</a></li>
+<li><a href="#anand-kumar-polamada-aviation-finance-leader"
+id="toc-anand-kumar-polamada-aviation-finance-leader">Anand
+Kumar Polamada – Aviation Finance Leader</a></li>
+<li><a
+href="#from-mobilefirst-media-to-aidriven-travel-vservs-audience-pro-and-booking.coms-alternative-accommodation-strategy"
+id="toc-from-mobilefirst-media-to-aidriven-travel-vservs-audience-pro-and-booking.coms-alternative-accommodation-strategy">From
+Mobile‑First Media to AI‑Driven Travel: Vserv’s Audience Pro and
+Booking.com’s Alternative Accommodation Strategy</a></li>
+<li><a
+href="#craftsman-automation-acquires-eata-private-ltd-for-150-crore"
+id="toc-craftsman-automation-acquires-eata-private-ltd-for-150-crore">Craftsman
+Automation Acquires EATA Private Ltd for ₹150 Crore</a></li>
+<li><a
+href="#israeli-strike-kills-two-msf-workers-israel-labels-them-terrorists"
+id="toc-israeli-strike-kills-two-msf-workers-israel-labels-them-terrorists">Israeli
+Strike Kills Two MSF Workers, Israel Labels Them Terrorists</a></li>
+<li><a href="#kec-international-secures-orders-worth-rs-1407-cr"
+id="toc-kec-international-secures-orders-worth-rs-1407-cr">KEC
+International Secures Orders Worth Rs 1,407 Cr</a></li>
+<li><a href="#iit-delhi-alumnis-25000cr-cleanair-roadmap-for-delhincr"
+id="toc-iit-delhi-alumnis-25000cr-cleanair-roadmap-for-delhincr">IIT
+Delhi Alumni’s 25,000‑Cr Clean‑Air Roadmap for Delhi‑NCR</a></li>
+<li><a href="#air-indias-board-vows-turnaround-amid-losses"
+id="toc-air-indias-board-vows-turnaround-amid-losses">Air India’s Board
+Vows Turnaround Amid Losses</a></li>
+<li><a
+href="#bisleri-faces-second-fssai-prosecution-after-water-sample-fails-test"
+id="toc-bisleri-faces-second-fssai-prosecution-after-water-sample-fails-test">Bisleri
+Faces Second FSSAI Prosecution After Water Sample Fails Test</a></li>
+<li><a
+href="#oil-and-arunachal-institute-sign-mou-for-critical-mineral-exploration"
+id="toc-oil-and-arunachal-institute-sign-mou-for-critical-mineral-exploration">OIL
+and Arunachal Institute Sign MoU for Critical Mineral
+Exploration</a></li>
+<li><a
+href="#marbles-health-indias-first-medicallyapproved-brainstimulation-device"
+id="toc-marbles-health-indias-first-medicallyapproved-brainstimulation-device">Marbles
+Health: India’s First Medically‑Approved Brain‑Stimulation
+Device</a></li>
+<li><a
+href="#devyani-international-secures-nclt-approval-to-merge-three-whollyowned-subsidiaries"
+id="toc-devyani-international-secures-nclt-approval-to-merge-three-whollyowned-subsidiaries">Devyani
+International Secures NCLT Approval to Merge Three Wholly‑Owned
+Subsidiaries</a></li>
+<li><a
+href="#best-flexicap-mutual-funds-established-giants-vs-new-entrants"
+id="toc-best-flexicap-mutual-funds-established-giants-vs-new-entrants">Best
+Flexi‑Cap Mutual Funds: Established Giants vs New Entrants</a></li>
+<li><a href="#bisleri-disputes-coliform-findings-seeks-fssai-review"
+id="toc-bisleri-disputes-coliform-findings-seeks-fssai-review">Bisleri
+disputes coliform findings, seeks FSSAI review</a></li>
+<li><a
+href="#crpf-oversees-karthigai-deepam-preparations-at-thirupparankundram"
+id="toc-crpf-oversees-karthigai-deepam-preparations-at-thirupparankundram">CRPF
+Oversees Karthigai Deepam Preparations at Thirupparankundram</a></li>
+<li><a
+href="#delhi-hc-bars-old-monk-maker-from-using-iq-gin-packaging-resembling-greater-than-gin"
+id="toc-delhi-hc-bars-old-monk-maker-from-using-iq-gin-packaging-resembling-greater-than-gin">Delhi
+HC bars Old Monk maker from using ‘iQ’ gin packaging resembling Greater
+Than gin</a></li>
+<li><a
+href="#indias-ai-prospects-crude-outlook-and-us-tariff-implications"
+id="toc-indias-ai-prospects-crude-outlook-and-us-tariff-implications">India’s
+AI Prospects, Crude Outlook, and US Tariff Implications</a></li>
+<li><a
+href="#bpcl-greenfield-refinery-project-approved-1.27-lakh-crore-investment-for-9-mmtpa-refinery-and-1.5-mmtpa-ethylene-cracker-in-ramayapatnam-targeting-july-2032-commercial-ops"
+id="toc-bpcl-greenfield-refinery-project-approved-1.27-lakh-crore-investment-for-9-mmtpa-refinery-and-1.5-mmtpa-ethylene-cracker-in-ramayapatnam-targeting-july-2032-commercial-ops">BPCL
+greenfield refinery project approved – 1.27 lakh crore investment for
+9 MMTPA refinery and 1.5 MMTPA ethylene cracker in Ramayapatnam,
+targeting July 2032 commercial ops</a></li>
+<li><a
+href="#the-global-wealth-corridor-a-vision-for-crossborder-investment-and-multigenerational-wealth"
+id="toc-the-global-wealth-corridor-a-vision-for-crossborder-investment-and-multigenerational-wealth">The
+Global Wealth Corridor – A Vision for Cross‑Border Investment and
+Multi‑Generational Wealth</a></li>
+<li><a href="#fancode-wins-top-sports-awards-in-india"
+id="toc-fancode-wins-top-sports-awards-in-india">FanCode Wins Top Sports
+Awards in India</a></li>
+<li><a
+href="#technology-can-stop-mumbais-plastic-before-it-reaches-the-arabian-sea-interview-with-boyan-slat"
+id="toc-technology-can-stop-mumbais-plastic-before-it-reaches-the-arabian-sea-interview-with-boyan-slat">Technology
+Can Stop Mumbai’s Plastic Before It Reaches the Arabian Sea? – Interview
+with Boyan Slat</a></li>
+<li><a
+href="#indigo-trims-international-network-amid-airspace-and-leasing-challenges"
+id="toc-indigo-trims-international-network-amid-airspace-and-leasing-challenges">IndiGo
+Trims International Network Amid Airspace and Leasing
+Challenges</a></li>
+<li><a
+href="#rohit-sharma-on-retaking-mumbai-indians-helm-embracing-fun-overcoming-challenges-and-building-the-support-squad"
+id="toc-rohit-sharma-on-retaking-mumbai-indians-helm-embracing-fun-overcoming-challenges-and-building-the-support-squad">Rohit
+Sharma on Re‑taking Mumbai Indians’ Helm: Embracing Fun, Overcoming
+Challenges, and Building the Support Squad</a></li>
+<li><a
+href="#ubs-forecasts-lloyds-and-natwest-to-gain-most-from-uk-capital-rule-reforms"
+id="toc-ubs-forecasts-lloyds-and-natwest-to-gain-most-from-uk-capital-rule-reforms">UBS
+Forecasts Lloyds and NatWest to Gain Most from UK Capital Rule
+Reforms</a></li>
+<li><a href="#tata-sons-files-caveats-in-bombay-hc-and-supreme-court"
+id="toc-tata-sons-files-caveats-in-bombay-hc-and-supreme-court">Tata
+Sons Files Caveats in Bombay HC and Supreme Court</a></li>
+<li><a
+href="#nvidia-blackwell-chips-surface-in-shanghai-amid-exportcontrol-evasion-allegations"
+id="toc-nvidia-blackwell-chips-surface-in-shanghai-amid-exportcontrol-evasion-allegations">Nvidia
+Blackwell Chips Surface in Shanghai Amid Export‑Control Evasion
+Allegations</a></li>
+<li><a href="#raising-financially-aware-children"
+id="toc-raising-financially-aware-children">Raising Financially Aware
+Children</a></li>
+<li><a
+href="#walmarts-strategic-push-amid-flipkarts-leadership-change-and-ipo-uncertainty"
+id="toc-walmarts-strategic-push-amid-flipkarts-leadership-change-and-ipo-uncertainty">Walmart’s
+Strategic Push Amid Flipkart’s Leadership Change and IPO
+Uncertainty</a></li>
+<li><a href="#section" id="toc-section"></a></li>
+<li><a
+href="#bajajs-new-healthcare-model-aims-to-shift-care-beyond-hospitals"
+id="toc-bajajs-new-healthcare-model-aims-to-shift-care-beyond-hospitals">Bajaj’s
+New Healthcare Model Aims to Shift Care Beyond Hospitals</a></li>
+<li><a
+href="#galaxi-secures-multiyear-deal-with-bellatrix-for-30satellite-constellation"
+id="toc-galaxi-secures-multiyear-deal-with-bellatrix-for-30satellite-constellation">Galaxi
+Secures Multi‑Year Deal with Bellatrix for 30‑Satellite
+Constellation</a></li>
+<li><a href="#heritage-foods-ceo-resigns"
+id="toc-heritage-foods-ceo-resigns">Heritage Foods CEO Resigns</a></li>
+<li><a
+href="#aidriven-insurtech-distribution-reforms-impact-on-premiums-and-growth"
+id="toc-aidriven-insurtech-distribution-reforms-impact-on-premiums-and-growth">AI‑Driven
+Insurtech &amp; Distribution Reforms: Impact on Premiums and
+Growth</a></li>
+<li><a
+href="#swiggy-instamart-announces-340-layoffs-amid-losses-and-competition"
+id="toc-swiggy-instamart-announces-340-layoffs-amid-losses-and-competition">Swiggy
+Instamart Announces 340 Layoffs Amid Losses and Competition</a></li>
+<li><a
+href="#innovations-driving-early-cancer-detection-and-treatment-in-bharat"
+id="toc-innovations-driving-early-cancer-detection-and-treatment-in-bharat">Innovations
+Driving Early Cancer Detection and Treatment in Bharat</a></li>
+<li><a
+href="#fssai-prosecutes-bisleri-over-coliformpositive-water-sample"
+id="toc-fssai-prosecutes-bisleri-over-coliformpositive-water-sample">FSSAI
+Prosecutes Bisleri Over Coliform‑Positive Water Sample</a></li>
+<li><a
+href="#titans-1000-crore-perfume-goal-growth-drivers-and-market-outlook"
+id="toc-titans-1000-crore-perfume-goal-growth-drivers-and-market-outlook">Titan’s
+₹1,000 Crore Perfume Goal: Growth Drivers and Market Outlook</a></li>
+<li><a
+href="#ibm-ends-h1b-green-card-sponsorship-forcing-relocation-or-exit"
+id="toc-ibm-ends-h1b-green-card-sponsorship-forcing-relocation-or-exit">IBM
+Ends H‑1B &amp; Green Card Sponsorship, Forcing Relocation or
+Exit</a></li>
+<li><a
+href="#ai-powered-personalized-education-transforming-learning-for-every-child"
+id="toc-ai-powered-personalized-education-transforming-learning-for-every-child">AI-Powered
+Personalized Education: Transforming Learning for Every Child</a></li>
+<li><a
+href="#tata-sons-files-caveats-after-bombay-hc-declines-relief-for-tata-trusts-plea"
+id="toc-tata-sons-files-caveats-after-bombay-hc-declines-relief-for-tata-trusts-plea">Tata
+Sons Files Caveats After Bombay HC Declines Relief for Tata Trusts’
+Plea</a></li>
+<li><a
+href="#our-kids-will-be-ai-natives-we-are-immigrants-warns-palo-alto-networks-ceo-nikesh-arora-exclusive"
+id="toc-our-kids-will-be-ai-natives-we-are-immigrants-warns-palo-alto-networks-ceo-nikesh-arora-exclusive">Our
+Kids Will Be Ai-Natives, We Are Immigrants, Warns Palo Alto Networks CEO
+Nikesh Arora |Exclusive</a></li>
+<li><a href="#bisleris-bottled-water-fails-safety-test-again"
+id="toc-bisleris-bottled-water-fails-safety-test-again">Bisleri’s
+Bottled Water Fails Safety Test Again</a></li>
+<li><a
+href="#neodocs-healthcare-pitch-scalable-early-ckd-screening-solution"
+id="toc-neodocs-healthcare-pitch-scalable-early-ckd-screening-solution">Neodocs
+Healthcare Pitch: Scalable Early CKD Screening Solution</a></li>
+<li><a
+href="#tata-sons-files-caveats-as-trusts-challenge-board-meeting-and-chairmans-reappointment"
+id="toc-tata-sons-files-caveats-as-trusts-challenge-board-meeting-and-chairmans-reappointment">Tata
+Sons Files Caveats as Trusts Challenge Board Meeting and Chairman’s
+Reappointment</a></li>
+<li><a
+href="#honda-teams-up-with-four-charging-firms-to-build-indias-largest-ev-charging-network-ahead-of-alpha-suv-launch"
+id="toc-honda-teams-up-with-four-charging-firms-to-build-indias-largest-ev-charging-network-ahead-of-alpha-suv-launch">Honda
+Teams Up with Four Charging Firms to Build India’s Largest EV Charging
+Network Ahead of Alpha SUV Launch</a></li>
+<li><a
+href="#blackstone-sells-1.55-stake-in-igi-to-meet-public-shareholding-norms"
+id="toc-blackstone-sells-1.55-stake-in-igi-to-meet-public-shareholding-norms">Blackstone
+Sells 1.55% Stake in IGI to Meet Public Shareholding Norms</a></li>
+<li><a
+href="#scaler-partners-with-sarvam-to-deploy-hinglish-voice-agents-for-learner-counselling-achieving-200000-interactions"
+id="toc-scaler-partners-with-sarvam-to-deploy-hinglish-voice-agents-for-learner-counselling-achieving-200000-interactions">Scaler
+Partners with Sarvam to Deploy Hinglish Voice Agents for Learner
+Counselling, Achieving 200,000 Interactions</a></li>
+<li><a
+href="#nuvama-forecasts-double-digit-cv-growth-single-digit-pv-2w-growth-in-november"
+id="toc-nuvama-forecasts-double-digit-cv-growth-single-digit-pv-2w-growth-in-november">Nuvama
+Forecasts Double-Digit CV Growth, Single-Digit PV &amp; 2W Growth in
+November</a></li>
+<li><a
+href="#openai-countersues-apple-over-alleged-tradesecret-theft-and-supplier-pressure"
+id="toc-openai-countersues-apple-over-alleged-tradesecret-theft-and-supplier-pressure">OpenAI
+Countersues Apple Over Alleged Trade‑Secret Theft and Supplier
+Pressure</a></li>
+<li><a
+href="#campus-hiring-2027-aidriven-roles-ethical-dilemmas-and-market-pressures"
+id="toc-campus-hiring-2027-aidriven-roles-ethical-dilemmas-and-market-pressures">Campus
+Hiring 2027: AI‑Driven Roles, Ethical Dilemmas, and Market
+Pressures</a></li>
+<li><a
+href="#fssai-sanctions-bisleri-after-coliform-bacteria-detected-in-west-bengal-water-sample"
+id="toc-fssai-sanctions-bisleri-after-coliform-bacteria-detected-in-west-bengal-water-sample">FSSAI
+Sanctions Bisleri After Coliform Bacteria Detected in West Bengal Water
+Sample</a></li>
+<li><a
+href="#india-inc-tightens-vendor-checks-over-data-breach-liability-ahead-of-dpdp-act-deadline"
+id="toc-india-inc-tightens-vendor-checks-over-data-breach-liability-ahead-of-dpdp-act-deadline">India
+Inc Tightens Vendor Checks Over Data Breach Liability Ahead of DPDP Act
+Deadline</a></li>
+<li><a href="#kotaks-rise-to-dominance-in-indias-equity-capital-markets"
+id="toc-kotaks-rise-to-dominance-in-indias-equity-capital-markets">Kotak’s
+Rise to Dominance in India’s Equity Capital Markets</a></li>
+<li><a href="#armani-heirs-weigh-small-slice-of-founders-stake-sale"
+id="toc-armani-heirs-weigh-small-slice-of-founders-stake-sale">Armani
+Heirs Weigh Small Slice of Founder’s Stake Sale</a></li>
+<li><a href="#yes" id="toc-yes">Yes</a></li>
+</ul>
+</div>
+
+<div id="triumph-bonneville-t40-review-retro-charm-meets-modern-comfort"
+class="section level2">
+<h2>Triumph Bonneville T40 Review – Retro Charm Meets Modern
+Comfort</h2>
+<p>The Triumph Bonneville T40 blends classic British styling with
+contemporary tech, featuring a 349 cc liquid‑cooled single, 29 PS and
+31 Nm torque, and a 6‑speed gearbox tuned for relaxed low‑mid‑range
+power. Its 18‑inch front and 17‑inch rear aluminium wheels, teardrop
+tank, and single exhaust give it a striking retro look, while a TFT
+dash, ride‑by‑wire throttle, multiple ride modes, cruise control,
+traction control, and ABS provide modern convenience. Weighing about
+195 kg, it offers a low 790 mm seat height (optional lower seat) and
+comfortable ergonomics, though it leans more toward a commuter roadster
+than a pure sport rider. Suspension includes conventional telescopic
+forks and twin rear shocks with 130 mm travel, delivering a smooth ride.
+Overall, the T40 promises traditional Bonneville allure with everyday
+practicality, making it a compelling option in the sub‑400 cc
+segment</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/pH7ebYQyfG8"
+class="uri">https://youtu.be/pH7ebYQyfG8</a> 22:30 (354s) </em></p>
+</div>
+<div
+id="infosys-h1b-approvals-surge-amid-texas-govelects-planned-policy-shift"
+class="section level2">
+<h2>Infosys H‑1B Approvals Surge Amid Texas Gov‑Elect’s Planned Policy
+Shift</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.INFY.html">INFY</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.RISHABH.html">RISHABH</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.KOVAI.html">KOVAI</a></p>
+<p>Infosys’ FY26 new‑employment H‑1B approvals jumped to 2,088—over
+eight times FY25’s 257 but still below FY24’s 2,489. Other firms (KPMG,
+Texas Instruments, American Airlines) also saw increases, while some
+Texas public entities recorded mixed changes. The rise coincides with
+Texas Governor Greg Abbott’s directive requiring state agencies and
+public universities to obtain Texas Workforce Commission clearance for
+new H‑1B petitions, a rule set to stay until May 2027. Governor‑elect
+Gina Hinojosa plans to overturn the restriction, arguing it hinders
+recruitment for public institutions. The policy does not apply to
+private companies like Infosys. The debate focuses on balancing
+safeguards against misuse with the need for skilled foreign workers in
+public sector hiring</p>
+<p><em><a
+href="https://www.livemint.com/companies/news/infosys-records-2-088-us-h-1b-approvals-as-texas-governor-elect-gina-hinojosa-plans-policy-shift-says-report-11795887798996.html">livemint.com</a>
+22:30</em></p>
+</div>
+<div
+id="ais-cybersecurity-threat-palo-alto-ceo-nikesh-arora-warns-of-1218-bumpy-months"
+class="section level2">
+<h2>AI’s Cybersecurity Threat: Palo Alto CEO Nikesh Arora Warns Of 1218
+Bumpy Months</h2>
+<p><code>AGCNET</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.IDFCFIRSTB.html">IDFCFIRSTB</a></p>
+<p>Palo Alto Networks CEO Nikesh Arora discusses the recent wave of
+global tech outages, attributing them to AI models like “Mythos”
+exposing massive amounts of legacy bad code and tools like “Arotex”
+empowering hackers. He predicts 12 to 18 months of instability as IT
+departments struggle to patch vulnerabilities at scale, though he
+remains optimistic about AI’s long-term potential to democratize
+intelligence and create trillions in value. Arora argues that the
+current market sell-off is an overreaction compared to the 1999 internet
+crash, asserting that while training costs are high, the ROI on diffused
+AI is significant. He rejects calls for regulatory slowdowns, viewing
+them as illusory in a competitive landscape, and advocates for existing
+liability frameworks rather than new laws. Arora highlights Palo Alto’s
+strategic pivot toward open-weight models and secure inference
+infrastructure, believing enterprises will prefer control over their own
+data. On workforce impacts, he anticipates job transformation rather
+than mass layoffs, emphasizing the need for curiosity and adaptation,
+particularly in sectors like Indian IT services. He concludes that
+India’s strength lies not in inventing foundational AI models but in
+effectively diffusing them to solve local problems at scale, driven by a
+confident and resilient entrepreneurial ecosystem</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/3Uk-X8JL-sc"
+class="uri">https://youtu.be/3Uk-X8JL-sc</a> 22:00 (3465s) </em></p>
+</div>
+<div id="anand-kumar-polamada-aviation-finance-leader"
+class="section level2">
+<h2>Anand Kumar Polamada – Aviation Finance Leader</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ABB.html">ABB</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.GMRAIRPORT.html">GMRAIRPORT</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.JUBLFOOD.html">JUBLFOOD</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ABMINTLLTD.html">ABMINTLLTD</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.JUSTDIAL.html">JUSTDIAL</a></p>
+<p>Anand Kumar Polamada, a Chartered Accountant with nearly 24 years of
+experience, has held senior finance roles at Bangalore International
+Airport (VP, Finance, Controlling &amp; Regulatory Affairs) and GMR
+Hyderabad International Airport (CFO). In October 2020 he became Chief
+Financial Officer of Delhi’s Indira Gandhi International Airport, aiming
+to drive growth and operational excellence. His background also includes
+senior finance positions at Jubilant Retail and ABB, and he earned CA
+and ICWA qualifications from Sri Krishnadevaraya University</p>
+<p><em><a
+href="https://www.livemint.com/companies/people/who-is-anand-kumar-polamada-ca-professional-who-worked-at-bangalore-airport-now-heads-delhi-airports-finance-11795887398735.html">livemint.com</a>
+22:00</em></p>
+</div>
+<div
+id="from-mobilefirst-media-to-aidriven-travel-vservs-audience-pro-and-booking.coms-alternative-accommodation-strategy"
+class="section level2">
+<h2>From Mobile‑First Media to AI‑Driven Travel: Vserv’s Audience Pro
+and Booking.com’s Alternative Accommodation Strategy</h2>
+<p><strong>Summary:</strong><br />
+The conversation outlines two complementary innovations reshaping Indian
+consumer markets. Deepak of Vserv explains how the surge of smartphone
+usage prompted the creation of Audience Pro—a platform that enhances
+traditional browsing‑based audience segmentation with “transacting
+intelligence” (purchase and usage data) sourced from e‑commerce, travel
+and other platforms. By delivering richer, verifiable shopper signals,
+Audience Pro helps marketers improve ROI, reduce waste from incorrect
+targeting, and maintain transparency (“white‑box” data) that builds
+trust in India’s zero‑trust environment.</p>
+<p>The second part features Santosh Kumar of Booking.com discussing the
+rapid rise of alternative accommodations (homestays, villas, beach
+houses, etc.) in India, driven by group travel, post‑pandemic privacy
+needs, and Gen Z’s demand for spontaneous, experience‑focused trips. The
+segment is growing &gt;50% YoY with a projected 20%+ CAGR, adding
+high‑quality supply faster than traditional hotels and fostering
+micro‑entrepreneurship. Booking.com leverages data on occupancy and ADR
+spikes around events (e.g., a 68% occupancy rise for a 2025 Ed Sheeran
+concert in Shillong) to guide partners. The company is adapting to
+AI‑driven travel discovery by partnering with major LLMs, ensuring its
+content is accessible via chat‑based searches, and emphasizing direct
+traffic, transparent pricing, and localized experiences to retain Indian
+travelers in an increasingly competitive, AI‑enhanced market.</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/ldm9rDpioeo"
+class="uri">https://youtu.be/ldm9rDpioeo</a> 20:30 (2093s) </em></p>
+</div>
+<div id="craftsman-automation-acquires-eata-private-ltd-for-150-crore"
+class="section level2">
+<h2>Craftsman Automation Acquires EATA Private Ltd for ₹150 Crore</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.CRAFTSMAN.html">CRAFTSMAN</a></p>
+<p>Coimbatore‑based Craftsman Automation signed a special purchase
+agreement to buy 100 % of EATA Private Ltd, an automotive component
+maker specializing in precision‑machined aluminium and cast‑iron parts,
+from owners Batuk Popatlal Shah and Joy Joseph Malamel for ₹150 crore.
+The board also approved an additional ₹110 crore investment in its
+German subsidiary, Craftsman Germany GmbH</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/companies/craftsman-automation-to-acquire-eata-private-ltd-for-150-crore/article71754977.ece">thehindubusinessline.com</a>
+20:30</em></p>
+</div>
+<div
+id="israeli-strike-kills-two-msf-workers-israel-labels-them-terrorists"
+class="section level2">
+<h2>Israeli Strike Kills Two MSF Workers, Israel Labels Them
+Terrorists</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MOTILALOFS.html">MOTILALOFS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TVVISION.html">TVVISION</a></p>
+<p>An Israeli airstrike in Gaza killed two staff members of Médecins
+Sans Frontières (MSF). Israeli officials later described the deceased as
+“terrorists posing as humanitarian workers,” a claim that MSF and
+international observers have disputed, emphasizing the victims’
+humanitarian roles. The incident has sparked condemnation and raised
+concerns about the safety of aid workers in the conflict</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/Xx0CmPHjaoc"
+class="uri">https://youtu.be/Xx0CmPHjaoc</a> 19:41 (186s) </em></p>
+</div>
+<div id="kec-international-secures-orders-worth-rs-1407-cr"
+class="section level2">
+<h2>KEC International Secures Orders Worth Rs 1,407 Cr</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.RPGLIFE.html">RPGLIFE</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.KEC.html">KEC</a></p>
+<p>KEC International announced new orders totaling Rs 1,407 crore across
+its transmission &amp; distribution, transportation, and cables &amp;
+conductors segments. The T&amp;D orders include 220/110/30 kV
+substations in Africa, a 765 kV transmission line in India, and tower
+supplies in the Americas. The transportation segment won a railway
+track‑doubling contract in India, while the cables &amp; conductors
+business secured various domestic and overseas orders, bringing the
+company’s year‑to‑date order intake to Rs 15,000 crore</p>
+<p><em><a
+href="https://economictimes.indiatimes.com/industry/transportation/railways/kec-international-bags-new-orders-worth-rs-1407-cr/articleshow/136248236.cms">economictimes.indiatimes.com</a>
+19:41</em></p>
+</div>
+<div id="iit-delhi-alumnis-25000cr-cleanair-roadmap-for-delhincr"
+class="section level2">
+<h2>IIT Delhi Alumni’s 25,000‑Cr Clean‑Air Roadmap for Delhi‑NCR</h2>
+<p><code>TV18BRDCST</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MOTILALOFS.html">MOTILALOFS</a></p>
+<p>The 1976 IIT Delhi alumni batch proposes a ₹20‑25 k crore,
+multi‑pronged plan to bring Delhi‑NCR’s AQI below 50 by 2030. It targets
+major pollution sources via EV transit, truck monitoring, bus retrofits,
+and cleaner industry/thermal power; tackles local triggers with road
+sweepers, pothole repairs, construction monitoring, straw‑management
+rentals, and bio‑decomposers; expands green cover through Miyawaki
+micro‑forests; uses AI for forecasting; and creates a single delivery
+unit reporting to the PM, supported by 3,000 low‑cost sensors,
+green‑charge financing, and a citizen movement called PRAN. Execution,
+not magic, is emphasized as key</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/4JHv6hiiBv8"
+class="uri">https://youtu.be/4JHv6hiiBv8</a> 18:19 (181s) </em></p>
+</div>
+<div id="air-indias-board-vows-turnaround-amid-losses"
+class="section level2">
+<h2>Air India’s Board Vows Turnaround Amid Losses</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HINDUNILVR.html">HINDUNILVR</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TENNIND.html">TENNIND</a></p>
+<p>Independent director Sanjiv Mehta says external challenges have
+strengthened the board’s resolve to transform Air India, despite a
+Rs 22,000 crore net loss in FY‑26. He outlines a comprehensive
+overhaul—fleet renewal, upgraded lounges, digital platforms, and
+improved customer service—showing progress in grievance handling and net
+performance scores. Mehta also backs new CEO Tewolde Gebremariam, citing
+his global airline experience as key to sustaining the turnaround</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/companies/we-dont-use-external-headwinds-as-an-excuse-to-slow-down-says-air-india-director-sanjiv-mehta/article71754436.ece">thehindubusinessline.com</a>
+18:19</em></p>
+</div>
+<div
+id="bisleri-faces-second-fssai-prosecution-after-water-sample-fails-test"
+class="section level2">
+<h2>Bisleri Faces Second FSSAI Prosecution After Water Sample Fails
+Test</h2>
+<p>Bisleri has been hit with a second prosecution by the Food Safety and
+Standards Authority of India (FSSAI) after a recent water sample from
+its bottling plant failed safety tests. The regulatory body found the
+sample did not meet permissible limits for contaminants, prompting fresh
+legal action and potential penalties. This follows earlier scrutiny over
+Bisleri’s water quality, raising concerns about compliance and prompting
+calls for stricter monitoring of packaged drinking water
+manufacturers</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/bA4AEYWX8nM"
+class="uri">https://youtu.be/bA4AEYWX8nM</a> 16:02 (221s) </em></p>
+</div>
+<div
+id="oil-and-arunachal-institute-sign-mou-for-critical-mineral-exploration"
+class="section level2">
+<h2>OIL and Arunachal Institute Sign MoU for Critical Mineral
+Exploration</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.OIL.html">OIL</a></p>
+<p>OIL India Ltd and the Centre for Earth Sciences and Himalayan Studies
+(CES&amp;HS) in Arunachal Pradesh have inked a memorandum of
+understanding to jointly explore and develop critical and other minerals
+in the state. OIL will contribute technical expertise in exploration,
+mining, processing and project development, while CES&amp;HS will
+provide scientific support, preliminary assessments, regional geological
+studies, and coordinate with state agencies and local stakeholders. The
+partnership, endorsed by the state’s Science and Technology Minister,
+aims to promote responsible resource utilization, knowledge exchange,
+capacity building, and tangible benefits for local communities, building
+on prior collaboration in geothermal energy and aligning with the
+Atmanirbhar Bharat vision</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/companies/oil-arunachal-institute-ink-mou-for-critical-mineral-exploration/article71754409.ece">thehindubusinessline.com</a>
+16:02</em></p>
+</div>
+<div
+id="marbles-health-indias-first-medicallyapproved-brainstimulation-device"
+class="section level2">
+<h2>Marbles Health: India’s First Medically‑Approved Brain‑Stimulation
+Device</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MEDANTA.html">MEDANTA</a></p>
+<p>Lakshay, founder of Marvel’s Health, presents “Ease,” a medically
+approved device that stimulates the dorsal‑lateral prefrontal cortex and
+records brain data via a wearable band, paired with a patient app and
+doctor dashboard for remote monitoring. Over 1.5 years, Ease has
+delivered 25,000 sessions in 100+ clinics, impacting 2,000+ patients,
+with 75% showing reduced severity. Positioned as an adjunct to
+medication for treatment‑resistant mental health cases, the company
+emphasizes building medical‑community trust through clinical trials.
+Global competition exists, but none offer an integrated monitoring
+ecosystem. The main adoption hurdle is trust, which the team aims to
+overcome via data‑driven validation and increased awareness at events
+like HealthX Elevate 2026</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/JqBcSTwyyQY"
+class="uri">https://youtu.be/JqBcSTwyyQY</a> 16:00 (176s) </em></p>
+</div>
+<div
+id="devyani-international-secures-nclt-approval-to-merge-three-whollyowned-subsidiaries"
+class="section level2">
+<h2>Devyani International Secures NCLT Approval to Merge Three
+Wholly‑Owned Subsidiaries</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.DEVYANI.html">DEVYANI</a>
+<code>GRAVISSHO</code> <code>HAMPTON</code></p>
+<p>Devyani International Ltd, operator of KFC, Pizza Hut and Costa
+Coffee in India, received NCLT Chandigarh Bench approval (order dated
+Nov 27 2026) to amalgamate its subsidiaries Sky Gate Hospitality,
+Blackvelvet Hospitality and Say Chefs Eatery into the parent company.
+The merger, stemming from a controlling stake acquired on June 10 2025,
+will take effect after required legal filings and will not involve any
+new equity issuance, leaving the company’s issued, paid‑up and listed
+share capital unchanged</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/companies/devyani-international-gets-nclt-nod-to-merge-3-wholly-owned-subsidiaries-with-itself/article71754230.ece">thehindubusinessline.com</a>
+16:00</em></p>
+</div>
+<div id="best-flexicap-mutual-funds-established-giants-vs-new-entrants"
+class="section level2">
+<h2>Best Flexi‑Cap Mutual Funds: Established Giants vs New Entrants</h2>
+<p><code>HDFC</code></p>
+<p>The conversation delves into the ongoing relevance of Flexi‑Cap
+funds, which still dominate the active equity space with about
+₹6 lakh cr AUM despite a shift toward Multi‑Cap and large‑mid‑cap
+categories. Santosh Joseph explains that Flexi‑Cap offers managers
+flexibility to tilt between large, mid and small caps, whereas Multi‑Cap
+imposes a disciplined minimum exposure. Large‑cap‑heavy schemes like
+HDFC and Parag Parikh Flexi‑Cap are massive (≈₹1‑1.5 lakh cr) and
+account for roughly 25‑30 % of the category, benefitting from legacy
+performance, robust inflow management, and the ability to create
+sub‑schemes to mitigate size constraints. Newer managers (e.g., Helios,
+Abacus, White Oak) bring fresh conviction and can also be considered,
+especially for incremental allocations. The choice hinges on investor
+goals: a disciplined, steady exposure favours Multi‑Cap; a desire for
+dynamic manager conviction and market‑responsive tilting favours
+Flexi‑Cap. Portfolio size matters – a small portfolio can stay simple
+with a few schemes, while larger portfolios can afford diversification
+across multiple Flexi‑Cap or Multi‑Cap funds. Ultimately, investors
+should align fund selection with their risk‑return objectives, tolerance
+for change, and the convenience of sticking with trusted schemes versus
+experimenting with newer options</p>
+<p><em>NDTV: <a href="https://youtu.be/7sbIEpSCaWA"
+class="uri">https://youtu.be/7sbIEpSCaWA</a> 15:37 (1538s) </em></p>
+</div>
+<div id="bisleri-disputes-coliform-findings-seeks-fssai-review"
+class="section level2">
+<h2>Bisleri disputes coliform findings, seeks FSSAI review</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ABMINTLLTD.html">ABMINTLLTD</a></p>
+<p>Bisleri says its West Bengal water batch met safety standards, citing
+two FSSAI‑accredited independent lab tests that showed no coliform
+contamination, while regulator‑tested labs found coliforms. The company
+withdrew the batch, urges FSSAI to investigate sampling and testing
+procedures, and will cooperate fully. This follows a previous FSSAI
+prosecution of Bisleri over a Goa batch that exceeded bromate limits and
+contained PAHs. FSSAI is conducting a nationwide packaged water sampling
+drive to enforce compliance</p>
+<p><em><a
+href="https://www.livemint.com/companies/news/bisleri-contradicts-coliform-bacteria-findings-in-west-bengal-water-sample-seeks-fssai-review-what-did-company-say-11795858958639.html">livemint.com</a>
+15:37</em></p>
+</div>
+<div
+id="crpf-oversees-karthigai-deepam-preparations-at-thirupparankundram"
+class="section level2">
+<h2>CRPF Oversees Karthigai Deepam Preparations at
+Thirupparankundram</h2>
+<p>The Central Reserve Police Force has taken charge of security and
+coordination at Thirupparankundram, overseeing the setup for the
+Karthigai Deepam festival lighting at Deepathoon. The broadcast featured
+dramatic and upbeat music cues and concluded with a host thanking
+viewers and encouraging them to follow CNBC TV AT on social media for
+updates</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/UpRZ20rL2Tc"
+class="uri">https://youtu.be/UpRZ20rL2Tc</a> 14:59 (221s) </em></p>
+</div>
+<div
+id="delhi-hc-bars-old-monk-maker-from-using-iq-gin-packaging-resembling-greater-than-gin"
+class="section level2">
+<h2>Delhi HC bars Old Monk maker from using ‘iQ’ gin packaging
+resembling Greater Than gin</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.VINCOFE.html">VINCOFE</a></p>
+<p>The Delhi High Court has issued an interim order restraining Mohan
+Meakin Ltd, the maker of Old Monk and ‘iQ’ gin, from bottling or selling
+its gin in a packaging design that is deceptively similar to Nao
+Spirits’ ‘Greater Than’ gin. While the court permits the use of the “IQ”
+mark, it requires the defendant to adopt a distinct bottle shape, label
+size, colour arrangement, device placement, and typography so the
+overall get‑up is not confusing. The court found a prima facie case of
+passing off, noted the plaintiff’s longer goodwill, and balanced
+convenience in favour of the plaintiff. Mohan Meakin must file an
+affidavit disclosing existing stock, cease production of the impugned
+design, and has one month to clear or re‑label existing inventory. The
+order aims to prevent consumer deception while allowing the defendant to
+continue selling gin under a different packaging</p>
+<p><em><a
+href="https://economictimes.indiatimes.com/industry/cons-products/liquor/delhi-hc-restrains-old-monk-makers-from-bottling-iq-gin-packaging-similar-to-greater-than-gin/articleshow/136243836.cms">economictimes.indiatimes.com</a>
+14:59</em></p>
+</div>
+<div id="indias-ai-prospects-crude-outlook-and-us-tariff-implications"
+class="section level2">
+<h2>India’s AI Prospects, Crude Outlook, and US Tariff Implications</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.AMDIND.html">AMDIND</a></p>
+<p>The interview with chief economic advisor William Lee covers three
+main areas. First, crude oil has been volatile, trading between the
+mid‑$80s and $110‑$120 per barrel, with current prices below the range’s
+midpoint; however, diesel, jet fuel and refinery capacity constraints
+keep energy costs high, posing a global growth headwind. Second, India
+is positioned to become a key hub for AI data centers, leveraging
+abundant cheap power—including nuclear and small modular reactors—and a
+large supply of AMD chips. To sustain foreign capital inflows, India
+must improve electricity pricing, establish robust know‑your‑customer
+and audit frameworks, and align with U.S. export‑control expectations.
+Finally, Nvidia’s dominance in AI chips is eroding as competitors (e.g.,
+AMD) bypass CUDA, financing costs rise with high‑yield debt, and
+compliance concerns linger despite recent governance moves. U.S. tariff
+adjustments on China‑linked countries, including India, leave India’s
+tariff rate largely unchanged; a lower‑tariff deal hinges on attracting
+more American investment and reciprocal production in the U.S., which
+has not yet materialized</p>
+<p><em>NDTV: <a href="https://youtu.be/c_esjjT8pd0"
+class="uri">https://youtu.be/c_esjjT8pd0</a> 14:25 (583s) </em></p>
+</div>
+<div
+id="bpcl-greenfield-refinery-project-approved-1.27-lakh-crore-investment-for-9-mmtpa-refinery-and-1.5-mmtpa-ethylene-cracker-in-ramayapatnam-targeting-july-2032-commercial-ops"
+class="section level2">
+<h2>BPCL greenfield refinery project approved – 1.27 lakh crore
+investment for 9 MMTPA refinery and 1.5 MMTPA ethylene cracker in
+Ramayapatnam, targeting July 2032 commercial ops</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BPCL.html">BPCL</a></p>
+<p>BPCL’s board approved a ₹1,26,656 crore (±20%) greenfield refinery
+and petrochemical complex in Andhra Pradesh, to be built via a
+wholly‑owned subsidiary. The integrated plant will add 9 MMTPA crude
+capacity and a 1.5 MMTPA mixed‑feed ethylene cracker, totaling
+10.5 MMTPA throughput, with a 34% petrochemical intensity. Funding will
+be a mix of equity and debt, pending government and regulatory
+clearances. The project aims to close fuel deficits, reduce polymer
+imports, improve value realization, diversify earnings, and support
+downstream chemical industries, with commercial operations expected by
+July 2032</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/companies/bpcl-approves-127-lakh-crore-andhra-refinery-targets-july-2032-for-commercial-operations/article71754048.ece">thehindubusinessline.com</a>
+14:25</em></p>
+</div>
+<div
+id="the-global-wealth-corridor-a-vision-for-crossborder-investment-and-multigenerational-wealth"
+class="section level2">
+<h2>The Global Wealth Corridor – A Vision for Cross‑Border Investment
+and Multi‑Generational Wealth</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TVVISION.html">TVVISION</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SIL.html">SIL</a></p>
+<p>Standard Chartered’s series highlights global investment
+opportunities, entrepreneurial insights, and expert advice on building
+and preserving wealth across generations, featuring content on
+rethinking wealth in India and beyond, broadcast exclusively on C&amp;BC
+TV</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/KBVQiW5WZKQ"
+class="uri">https://youtu.be/KBVQiW5WZKQ</a> 13:20 (30s) </em></p>
+</div>
+<div id="fancode-wins-top-sports-awards-in-india"
+class="section level2">
+<h2>FanCode Wins Top Sports Awards in India</h2>
+<p>FanCode was honored as FICCI’s Sports Broadcaster of the Year 2026
+and Google Play’s Best App for Sports Fans in India, recognizing its
+rapid growth to over 240 million users in just seven years. The
+platform’s success stems from a fan‑focused experience, affordable live
+streaming, and a diverse multi‑sport portfolio that includes cricket,
+football, Formula 1, La Liga, MotoGP, ATP Tour and more, delivering
+greater choice and control to Indian sports fans</p>
+<p><em><a
+href="https://www.livemint.com/companies/news/fancode-wins-ficci-s-sports-broadcaster-of-the-year-2026-named-indias-best-app-for-sports-fans-by-google-play-11795856880824.html">livemint.com</a>
+13:20</em></p>
+</div>
+<div
+id="technology-can-stop-mumbais-plastic-before-it-reaches-the-arabian-sea-interview-with-boyan-slat"
+class="section level2">
+<h2>Technology Can Stop Mumbai’s Plastic Before It Reaches the Arabian
+Sea? – Interview with Boyan Slat</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ZAGGLE.html">ZAGGLE</a></p>
+<p>In this interview, Boyan Slat, CEO and founder of The Ocean Cleanup,
+discusses the severe plastic pollution problem in Mumbai—about
+5 million kg of plastic entering the Arabian Sea annually, with the
+Mallik Creek tributary accounting for 1 % of that flow. He explains the
+deployment of two river interceptors at Mallik Creek and Trombay, which
+have already removed over 120 tons of debris and operate at 1–1.5 tons
+per day, even surviving the monsoon season. Success has led to nine
+additional permits, aiming to capture 20–40 % of Mumbai’s plastic waste
+and eventually tackle the city’s entire contribution. Slat emphasizes
+that interceptors buy time while upstream waste management improves,
+noting that The Ocean Cleanup currently removes up to 5 % of global
+river‑borne plastic and aims to capture a third within three years,
+targeting a total of 30 cities. He outlines funding challenges,
+describing the organization’s nonprofit model, recent $121 million
+support from the Audacious Project, and the need for an additional
+$250 million to scale. Slat also addresses criticism, the limited impact
+of bans like straw bans, the importance of local partnerships (e.g.,
+BMC), and how individuals can help through donations and advocacy. The
+conversation concludes with quick personal insights about the most
+shocking ocean finds, motivations, and the belief that eliminating
+plastic waste at the source is essential for a clean ocean</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/RexUc42HsHg"
+class="uri">https://youtu.be/RexUc42HsHg</a> 12:44 (999s) </em></p>
+</div>
+<div
+id="indigo-trims-international-network-amid-airspace-and-leasing-challenges"
+class="section level2">
+<h2>IndiGo Trims International Network Amid Airspace and Leasing
+Challenges</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.INDIGO.html">INDIGO</a></p>
+<p>IndiGo is dropping ten overseas routes in 2026—including London,
+Manchester, Copenhagen, Guangzhou, and several Central Asian cities—due
+to airspace restrictions (Pakistani and Iranian) and the loss of leased
+Boeing 787‑9 aircraft, which forced the cancellation of European
+services and the transfer of Heathrow slots to British Airways. Weak
+commercial performance on newer routes such as Chennai‑Réunion also
+contributed. Despite cuts, the airline retains its Amsterdam service
+with A321XLRs and plans to launch A350‑900 flights in 2027, aiming to
+preserve valuable slot positions</p>
+<p><em><a
+href="https://www.livemint.com/companies/news/indigo-drops-10-international-destinations-in-2026-indias-largest-airline-is-cutting-overseas-flights-here-s-why-11795856134529.html">livemint.com</a>
+12:44</em></p>
+</div>
+<div
+id="rohit-sharma-on-retaking-mumbai-indians-helm-embracing-fun-overcoming-challenges-and-building-the-support-squad"
+class="section level2">
+<h2>Rohit Sharma on Re‑taking Mumbai Indians’ Helm: Embracing Fun,
+Overcoming Challenges, and Building the Support Squad</h2>
+<p>In a candid interview, Rohit Sharma discusses his decision to resume
+captaincy of Mumbai Indians after a disappointing season, emphasizing
+the importance of restoring confidence, fostering a fun‑focused team
+culture, and uniting a diverse squad. He reflects on past successes, the
+pressures of IPL leadership, and his belief that enjoyment on the field
+drives performance. Sharma outlines the role of key coaching staff—Robin
+Uthapa, Mitch McLanigan, Dhabal Kulkarni, and T. Dilip—in bridging
+player connections and enhancing tactics. He also highlights the
+critical support of the “1K day” fans, urging them to rally behind the
+team as they aim to reclaim their fortress status and chase future
+trophies</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/zSnMPjhDxc0"
+class="uri">https://youtu.be/zSnMPjhDxc0</a> 12:07 (1738s) </em></p>
+</div>
+<div
+id="ubs-forecasts-lloyds-and-natwest-to-gain-most-from-uk-capital-rule-reforms"
+class="section level2">
+<h2>UBS Forecasts Lloyds and NatWest to Gain Most from UK Capital Rule
+Reforms</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.LLOYDSENT.html">LLOYDSENT</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BCG.html">BCG</a></p>
+<p>The Bank of England’s Financial Policy Committee proposes easing
+capital charges for banks with UK‑focused lending, potentially trimming
+core capital requirements by about 0.33 percentage points. UBS analysts
+say this could let Lloyds and NatWest lower their capital targets below
+the current 13 % level, freeing roughly 1.5 % of each bank’s market
+value in capital—about 1‑2 % for the sector overall. While the move may
+also lift valuations and support a rerating of UK banks, UBS maintains
+“buy” calls with price targets of 125p for Lloyds and 775p for NatWest,
+seeing the biggest upside in Shawbrook Group. The proposals signal a
+shift away from tighter capital rules for UK lenders, though further
+consultation is expected in 2027</p>
+<p><em><a
+href="https://www.livemint.com/companies/news/uk-bank-capital-rule-changes-why-ubs-sees-lloyds-and-natwest-gaining-the-most-11795855835293.html">livemint.com</a>
+12:07</em></p>
+</div>
+<div id="tata-sons-files-caveats-in-bombay-hc-and-supreme-court"
+class="section level2">
+<h2>Tata Sons Files Caveats in Bombay HC and Supreme Court</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.NSIL.html">NSIL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.CAPTRUST.html">CAPTRUST</a></p>
+<p>Tata Sons (Tata Sansa) has filed caveats in both the Bombay High
+Court and the Supreme Court to ensure it is heard before any adverse
+orders are issued. This move anticipates an appeal by Tata Trust against
+a recent judgment by Justice Abhijal, who refused to stay or defer the
+upcoming November 28 meeting, stating the meeting can proceed but its
+resolutions will be subject to the case’s outcome. Consequently, the
+matter may now be escalated from a single‑judge bench to a two‑judge
+division bench in the Bombay High Court, with the Supreme Court also on
+standby, indicating the legal battle is far from concluded</p>
+<p><em>NDTV: <a href="https://youtu.be/BqeegkYovLc"
+class="uri">https://youtu.be/BqeegkYovLc</a> 11:44 (107s) </em></p>
+</div>
+<div
+id="nvidia-blackwell-chips-surface-in-shanghai-amid-exportcontrol-evasion-allegations"
+class="section level2">
+<h2>Nvidia Blackwell Chips Surface in Shanghai Amid Export‑Control
+Evasion Allegations</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HINDWAREAP.html">HINDWAREAP</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.DELTACORP.html">DELTACORP</a></p>
+<p>Documents reveal Nvidia’s Blackwell processors operating in a
+Shanghai data centre linked to Megaspeed CEO Alice Huang, who is also
+Jensen Huang’s former partner. The chips arrived as collateral for a
+$14 million loan to Yangtze River Delta Project and via a
+government‑backed loan to Shanghai Kezhan, bypassing U.S. export bans.
+Megaspeed is under a U.S. Commerce Department probe and slated for
+blacklisting over suspected diversion of advanced technology to China.
+The finding contradicts President Trump’s recent remarks that China
+would not obtain Blackwell chips for two to three years</p>
+<p><em><a
+href="https://www.livemint.com/companies/news/banned-nvidia-chips-surface-in-china-despite-trump-s-2-3-year-wait-remark-here-s-how-its-linked-to-alice-huang-11795852454950.html">livemint.com</a>
+11:44</em></p>
+</div>
+<div id="raising-financially-aware-children" class="section level2">
+<h2>Raising Financially Aware Children</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BRNL.html">BRNL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HDFCBANK.html">HDFCBANK</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.CDSL.html">CDSL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TVVISION.html">TVVISION</a></p>
+<p>The discussion, presented by Network 18 Mission Meltwise and
+sponsored by HDFC Mutual Fund, NCFE, and CDSL, highlights the importance
+of teaching children early about saving and investing. It features
+insights from HDFC Mutual Fund MD &amp; CEO Namit Manot and NCFE CEO
+Alok Chandra Jana on fostering financial literacy from a young age</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/W6l6FhGF7SA"
+class="uri">https://youtu.be/W6l6FhGF7SA</a> 11:00 (30s) </em></p>
+</div>
+<div
+id="walmarts-strategic-push-amid-flipkarts-leadership-change-and-ipo-uncertainty"
+class="section level2">
+<h2>Walmart’s Strategic Push Amid Flipkart’s Leadership Change and IPO
+Uncertainty</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.PGHL.html">PGHL</a>
+<code>HGM</code> <code>TIMESGTY</code></p>
+<p>Walmart is sending its international business chief, Chris Nicholas,
+to India on Nov 30 to meet Flipkart staff as the e‑commerce giant
+navigates a leadership transition after CEO Kalyan Krishnamurthy’s
+departure. To ease employee concerns over stalled IPO plans, Walmart is
+considering a cash payout for executives holding ESOPs, providing
+liquidity and retaining talent. The company aims to prioritize clear
+communication on the IPO timeline while ensuring staff can monetise
+their shareholdings, positioning Flipkart for long‑term growth despite
+competitive pressures</p>
+<p><em><a
+href="https://www.livemint.com/companies/news/walmarts-chris-nicholas-likely-to-visit-india-on-30-november-as-flipkarts-krishnamurthy-steps-down-what-we-know-11795853815607.html">livemint.com</a>
+11:00</em></p>
+</div>
+<div id="section" class="section level2">
+<h2></h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.DBOL.html">DBOL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MASFIN.html">MASFIN</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.EIFFL.html">EIFFL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HAL.html">HAL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BMWVENTLTD.html">BMWVENTLTD</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HONASA.html">HONASA</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.CHEVIOT.html">CHEVIOT</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BUTTERFLY.html">BUTTERFLY</a></p>
+<p>Kanwaljit Singh on Fireside Ventures’ Playbook for India’s $4
+Trillion Consumer Boom</p>
+<p>Kanwaljit Singh, founder and managing partner of Fireside Ventures,
+discusses the firm’s strategic bet on India’s consumer market, which is
+projected to reach $4 trillion by 2030. With a portfolio of over 65
+brands including Mama Earth, Boat, and Sleep Company, Fireside has
+achieved an unusually high success rate by focusing on deep consumer
+insights rather than relying solely on the traditional venture capital
+“power law.” Singh emphasizes that while AI is important, his strategy
+is to invest in consumer brands where technology serves as a tool for
+innovation and personalization. He highlights the disruptive impact of
+quick commerce and the shift from growth-at-all-costs to sustainable
+profitability, noting that companies are now scaling faster with less
+capital. Key success factors include science-backed product
+differentiation, strong brand storytelling (exemplified by Underneath),
+and effective omnichannel distribution. Singh also addresses the
+evolving consumer landscape, driven by Gen Z’s demand for health and
+sustainability, and the untapped potential in tier-2 and tier-3 cities.
+Despite global investors’ initial skepticism, international capital is
+now flocking to India’s consumption story, validating Fireside’s
+hypothesis that long-term, founder-first brands built on genuine value
+will dominate the future market</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/6TK2TAGomf0"
+class="uri">https://youtu.be/6TK2TAGomf0</a> 11:00 (3838s) </em></p>
+</div>
+<div
+id="bajajs-new-healthcare-model-aims-to-shift-care-beyond-hospitals"
+class="section level2">
+<h2>Bajaj’s New Healthcare Model Aims to Shift Care Beyond
+Hospitals</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BAJAJAUTO.html">BAJAJ-AUTO</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BAJFINANCE.html">BAJFINANCE</a></p>
+<p>Bajaj Integrated Health Systems (BIHS) is investing
+₹2,000‑₹2,500 crore in a network called Nivara that integrates medical
+centres, ambulatory centres and hospitals to deliver diagnostics,
+consultations, pharmacy, physiotherapy, home‑care, day‑surgery, dialysis
+and chemotherapy outside traditional hospitals. The first centre opens
+in Amanora, Pune, offering a one‑stop service with unified records and a
+children’s play area. The plan targets six cities in 10 years and over
+10 cities in 15 years, focusing on preventive care, coordinated
+treatment, and improved patient outcomes</p>
+<p><em><a
+href="https://www.livemint.com/companies/news/looking-for-hospitals-near-me-wait-medical-services-will-come-to-you-bajajs-2-500-cr-bet-in-healthcare-innovation-11795853045677.html">livemint.com</a>
+11:00</em></p>
+</div>
+<div
+id="galaxi-secures-multiyear-deal-with-bellatrix-for-30satellite-constellation"
+class="section level2">
+<h2>Galaxi Secures Multi‑Year Deal with Bellatrix for 30‑Satellite
+Constellation</h2>
+<p><code>TANAA</code></p>
+<p>Bengaluru‑based Galaxi has signed India’s largest private‑space B2B
+agreement by satellite count, partnering with Bellatrix Aerospace to
+supply propulsive systems for its next 30 satellites, targeting a full
+constellation by 2030. The $400 M+ project aims to deliver all‑weather,
+day‑and‑night earth imagery, with 85 % of its core imaging tech already
+validated in orbit despite a recent geomagnetic storm‑induced loss of
+contact with its first OptoSAR satellite, Drishti. The company has
+secured initial funding, including ₹63 crore from the Technology
+Development Board for a multi‑sensor satellite, and expects to raise
+additional capital to complete the constellation. Revenue is already
+flowing, with a strong order book and projected $20‑30 M in contracts
+once the next generation satellites become operational, while the
+partnership with Bellatrix is chosen for quality and indigenization
+rather than price</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/rem5xuwZCMk"
+class="uri">https://youtu.be/rem5xuwZCMk</a> 10:30 (324s) </em></p>
+</div>
+<div id="heritage-foods-ceo-resigns" class="section level2">
+<h2>Heritage Foods CEO Resigns</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HERITGFOOD.html">HERITGFOOD</a></p>
+<p>Srideep Madhavan Nair Kesavan has stepped down as CEO of Heritage
+Foods Limited, effective December 31, citing personal reasons. Appointed
+in August 2021, he highlighted the company’s shift to a consumer‑centric
+dairy FMCG model and strong repeat purchase rates, asserting that
+Heritage is now in its strongest position despite industry challenges.
+He assured a smooth handover of responsibilities</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/economy/agri-business/heritage-foods-ceo-srideep-kesavan-resigns/article71753891.ece">thehindubusinessline.com</a>
+10:30</em></p>
+</div>
+<div
+id="aidriven-insurtech-distribution-reforms-impact-on-premiums-and-growth"
+class="section level2">
+<h2>AI‑Driven Insurtech &amp; Distribution Reforms: Impact on Premiums
+and Growth</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BCG.html">BCG</a></p>
+<p>Pallavi Malani of BCG discusses India’s upcoming insurance
+distribution caps, noting they aim to cut commissions and hierarchy
+costs while preserving market reach. She highlights that 70 % of
+insurtech funding targets distribution, and these firms must pivot to
+improve economics, enabling sustainable, scalable growth. Despite broker
+concerns, reforms could boost efficiency without raising premiums—AI can
+slash renewal reminders, health claim processing, and motor fraud
+detection costs, ultimately lowering prices for customers</p>
+<p><em>NDTV: <a href="https://youtu.be/DitxJ9TyZ4E"
+class="uri">https://youtu.be/DitxJ9TyZ4E</a> 10:22 (217s) </em></p>
+</div>
+<div
+id="swiggy-instamart-announces-340-layoffs-amid-losses-and-competition"
+class="section level2">
+<h2>Swiggy Instamart Announces 340 Layoffs Amid Losses and
+Competition</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SABEVENTS.html">SABEVENTS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SWIGGY.html">SWIGGY</a></p>
+<p>Swiggy’s quick‑commerce arm Instamart will cut at least 340 support
+and corporate staff as part of a restructuring aimed at incorporating
+generative AI, improving accountability, and speeding decisions. The
+move follows mounting losses—adjusted EBITDA loss rose to ₹895 cr in Q3
+FY27—and intense competition from Blinkit, Zepto, Flipkart Minutes and
+Amazon Now. Affected employees will receive severance, statutory payouts
+and health benefits through May 2027. Under new CEO Nandita Sinha,
+Instamart will keep expanding stores, shift to an inventory‑led model,
+and focus on curated product assortments rather than sheer volume</p>
+<p><em><a
+href="https://www.livemint.com/companies/news/swiggy-instamart-to-lay-off-340-employees-amid-mounting-losses-growing-competition-heres-who-will-be-impacted-11795850655855.html">livemint.com</a>
+10:22</em></p>
+</div>
+<div
+id="innovations-driving-early-cancer-detection-and-treatment-in-bharat"
+class="section level2">
+<h2>Innovations Driving Early Cancer Detection and Treatment in
+Bharat</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.FEDERALBNK.html">FEDERALBNK</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.AJOONI.html">AJOONI</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.APOLLOHOSP.html">APOLLOHOSP</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BRNL.html">BRNL</a>
+<code>TATACAP</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.CARERATING.html">CARERATING</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.NFL.html">NFL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HALEOSLABS.html">HALEOSLABS</a></p>
+<p>The panel discussion on “Sanjeevani United Against Cancer”
+highlighted the critical role of early detection, emphasizing that
+stage‑1 cancers have 87‑92% five‑year survival versus only 6% for
+stage‑4. Dr. Shailesh Vishrikhande stressed awareness and screening for
+common cancers (aero‑digestive, head‑neck, breast, cervical,
+HPV‑related) and the potential of multi‑cancer blood tests that detect
+epigenetic changes up to 18 months before tumor formation, achieving
+80‑90% sensitivity at stage 1. Ashish Tripathi explained how
+liquid‑biopsy technology overcomes low early‑stage sensitivity by
+targeting cancer‑stem‑cell epigenetics. Dr. Akshay Tiwari described
+advances in imaging, robotics, 3D‑printed and locally produced
+prostheses that enable limb‑saving surgeries for bone and soft‑tissue
+sarcomas. Dr. Shailesh highlighted tele‑radiology, pathology and
+hub‑spoke models to extend services to rural areas, but warned that
+technology alone cannot replace the need for trained human resources.
+The panel agreed that scaling manpower, leveraging AI for early triage,
+and partnering with government schemes (Ayushman Bharat, National Cancer
+Grid) are essential to make innovations accessible nationwide. The
+concluding message urged the public to adopt “Time nikale, screen kare”
+– prioritize timely screening and lifestyle changes to catch cancer
+early and improve survival</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/ZXPZoTSPdLI"
+class="uri">https://youtu.be/ZXPZoTSPdLI</a> 10:00 (1377s) </em></p>
+</div>
+<div id="fssai-prosecutes-bisleri-over-coliformpositive-water-sample"
+class="section level2">
+<h2>FSSAI Prosecutes Bisleri Over Coliform‑Positive Water Sample</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ABMINTLLTD.html">ABMINTLLTD</a></p>
+<p>The Food Safety and Standards Authority of India has sanctioned
+prosecution against Bisleri International after a regulatory sample from
+its West Bengal plant tested positive for coliform bacteria in both
+primary and referral labs, leading to a sale ban on batch PB 201.
+Bisleri recalled the batch, commissioned independent tests that reported
+compliance, and has asked FSSAI to review the sampling and testing
+procedures. This follows a similar sanction for a Goa‑origin batch and
+comes as FSSAI urges states to intensify surveillance of packaged
+drinking water</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/companies/fssai-sanctions-prosecution-against-bisleri-over-bacteria-positive-sample/article71753820.ece">thehindubusinessline.com</a>
+10:00</em></p>
+</div>
+<div
+id="titans-1000-crore-perfume-goal-growth-drivers-and-market-outlook"
+class="section level2">
+<h2>Titan’s ₹1,000 Crore Perfume Goal: Growth Drivers and Market
+Outlook</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TITAN.html">TITAN</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.NDTV.html">NDTV</a></p>
+<p>Manish Gupta, CEO of Fragrance &amp; Fashion Accessories at Titan,
+outlines how Skin by House of Titan aims to hit a ₹1,000 crore revenue
+target by FY30 through a three‑pronged strategy—driving trials,
+expanding reach via a 5,000‑store network (including retail, e‑commerce
+and quick‑commerce), and reinforcing premium positioning. The plan
+targets roughly 8 million users (5 million for Skin, 3 million for the
+lower‑priced Fast‑Track line). Achieving this requires ~32% CAGR
+overall, with Skin growing 20‑25% and Fast‑Track (₹600‑₹700 segment)
+delivering the bulk of new sales. The Indian perfume market, especially
+the glass‑bottle premium segment, is estimated at ₹4,500‑₹5,000 crore
+and expanding at ~15% CAGR. Titan intends to capture share across price
+tiers: value (&lt;₹1,000), mass‑tech (₹1,000‑₹3,000), prestige
+(₹3,000‑₹8,000) and luxury, leveraging the new Signature collection to
+bridge into the prestige category and positioning Fast‑Track as a
+high‑growth driver</p>
+<p><em>NDTV: <a href="https://youtu.be/O87GAkVySFA"
+class="uri">https://youtu.be/O87GAkVySFA</a> 09:40 (332s) </em></p>
+</div>
+<div id="ibm-ends-h1b-green-card-sponsorship-forcing-relocation-or-exit"
+class="section level2">
+<h2>IBM Ends H‑1B &amp; Green Card Sponsorship, Forcing Relocation or
+Exit</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.INFY.html">INFY</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TCS.html">TCS</a></p>
+<p>IBM Consulting has stopped U.S. H‑1B and green‑card sponsorship for
+most roles, giving affected employees three weeks to either accept an
+overseas position—primarily in India (1,125 of 1,278 openings) with up
+to an 80% salary cut—or leave the company with three months’ severance.
+The move impacts a division of over 150,000 staff amid heightened
+Trump‑era immigration scrutiny, which has also targeted other tech firms
+and increased H‑1B costs and restrictions</p>
+<p><em><a
+href="https://www.livemint.com/companies/news/relocate-to-india-or-quit-ibm-ends-h-1b-us-visa-green-card-sponsorship-what-it-means-for-indian-techies-11795848734857.html">livemint.com</a>
+09:40</em></p>
+</div>
+<div
+id="ai-powered-personalized-education-transforming-learning-for-every-child"
+class="section level2">
+<h2>AI-Powered Personalized Education: Transforming Learning for Every
+Child</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MOTILALOFS.html">MOTILALOFS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HPAL.html">HPAL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TVVISION.html">TVVISION</a></p>
+<p>The transcript captures a speech by young Indian AI prodigy Raul John
+Aju, who has taught over half a million learners and built an app for
+personalized AI-driven education. He argues that AI can tailor learning
+to individual preferences—using pictures, videos, and games—while
+preserving teachers’ role in nurturing curiosity and critical thinking.
+The discussion also addresses concerns about over‑reliance on AI,
+emphasizing a balanced approach where foundational knowledge is taught
+first, then AI is used as a tool to enhance creativity and
+problem‑solving. The dialogue underscores the need for education systems
+to adapt to each student, leveraging AI to democratize access and foster
+human‑centric skills in the age of technology</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/AT4_JDAbkrw"
+class="uri">https://youtu.be/AT4_JDAbkrw</a> 09:30 (585s) </em></p>
+</div>
+<div
+id="tata-sons-files-caveats-after-bombay-hc-declines-relief-for-tata-trusts-plea"
+class="section level2">
+<h2>Tata Sons Files Caveats After Bombay HC Declines Relief for Tata
+Trusts’ Plea</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.NSIL.html">NSIL</a></p>
+<p>Tata Sons has filed caveats in the Bombay High Court and Supreme
+Court to ensure it can be heard if the Sir Dorabji Tata Trust and RD
+Tata Trust appeal the HC’s decision not to defer or restrain the
+November 30 board meeting or prevent chairman Natarajan Chandrasekaran’s
+casting vote. The trusts’ suits challenge Chandrasekaran’s third-term
+reappointment, alleging procedural violations under Article 121 of the
+AoA and seeking damages of ₹50 crore and ₹15 crore respectively. The HC
+ordered both parties to submit reply affidavits and scheduled further
+hearing for 18 January 2027, leaving the board meeting to proceed as
+planned. The dispute also touches on broader issues, including the
+trusts’ opposition to a mandated IPO of Tata Sons</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/companies/tata-sons-files-caveats-after-bombay-hc-refuses-relief-to-tata-trusts-plea/article71753773.ece">thehindubusinessline.com</a>
+09:30</em></p>
+</div>
+<div
+id="our-kids-will-be-ai-natives-we-are-immigrants-warns-palo-alto-networks-ceo-nikesh-arora-exclusive"
+class="section level2">
+<h2>Our Kids Will Be Ai-Natives, We Are Immigrants, Warns Palo Alto
+Networks CEO Nikesh Arora |Exclusive</h2>
+<p><code>AGCNET</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.IDFCFIRSTB.html">IDFCFIRSTB</a></p>
+<p>Nikesh Arora, CEO of Palo Alto Networks, warns that while children
+will be “AI-Natives,” adults are merely “immigrants” to the technology,
+requiring significant adaptation. He attributes recent global
+infrastructure outages not to coordinated cyberattacks, but to the
+overwhelming burden of patching vulnerabilities exposed by AI models
+like Anthropic’s Mythos and bad-actor tools like Aerotex, a situation he
+expects to persist for 12–18 months as IT departments struggle with
+urgent updates. Despite market volatility and a $4 trillion tech
+sell-off triggered by Nvidia, Arora remains bullish on AI, comparing the
+current moment to the post-dot-com crash of 1999; he argues that while
+the “AI trade” is overhyped, the technology itself will democratize
+intelligence, driving costs toward zero and creating immense value. He
+predicts a shift from closed-weight models (like ChatGPT) to open-weight
+models, which allow enterprises to retain control over their data and
+tune AI to specific corporate or national philosophies, citing his $4.5
+billion acquisition of Applied Intuition as a bet on this secure,
+customizable future. Arora dismisses fears of mass layoffs in IT
+services, viewing the sector’s transformation as a Darwinian opportunity
+for those who upskill, and identifies domain knowledge and execution
+speed as the new competitive moats rather than raw intelligence.
+Regarding India, he rejects the notion that the country is missing out
+on AI, arguing that while it may not invent foundational models, its
+strength lies in the rapid diffusion of technology to serve a massive
+population, potentially creating personal digital doctors and other
+localized solutions at unprecedented scale.</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/OwB5CcNipVM"
+class="uri">https://youtu.be/OwB5CcNipVM</a> 09:00 (3550s) </em></p>
+</div>
+<div id="bisleris-bottled-water-fails-safety-test-again"
+class="section level2">
+<h2>Bisleri’s Bottled Water Fails Safety Test Again</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TATACONSUM.html">TATACONSUM</a>
+<code>RCOM</code> <code>TATACAP</code></p>
+<p>India’s food regulator, FSSAI, issued a second notice to Bisleri
+after a new sample of its 20‑cent bottled water tested positive for
+coliform bacteria, deeming it unsafe. The company recalled the batch and
+says independent testing found no contamination, prompting calls for a
+thorough review. The regulator has ordered stricter state‑level
+oversight and sampling of the packaged‑water sector, affecting major
+players like PepsiCo, Coca‑Cola, Tata Consumer and Reliance Consumer,
+and has initiated prosecution proceedings that could include fines and
+jail time. This follows earlier findings of chemical contaminants in
+Bisleri water and a broader crackdown on food‑and‑beverage firms in
+India</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/companies/bisleri-tests-unsafe-again-as-fssai-finds-coliform-bacteria-in-new-water-sample/article71753725.ece">thehindubusinessline.com</a>
+09:00</em></p>
+</div>
+<div id="neodocs-healthcare-pitch-scalable-early-ckd-screening-solution"
+class="section level2">
+<h2>Neodocs Healthcare Pitch: Scalable Early CKD Screening Solution</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.AHCL.html">AHCL</a></p>
+<p>Nikunj presents Neodocs’s portable urine test card that delivers
+rapid CKD results via a phone photo, targeting B2B pharma partnerships
+and emerging markets. With 12 crore revenue last year and a projected
+20 crore this year, they aim to leverage new renal therapies (GLP‑1,
+finerenone, isaxaritide) and upcoming policy support for preventive
+kidney care to scale to 200 crore revenue, 30% margin, and reach
+millions of patients</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/5165sEzsqME"
+class="uri">https://youtu.be/5165sEzsqME</a> 07:00 (153s) </em></p>
+</div>
+<div
+id="tata-sons-files-caveats-as-trusts-challenge-board-meeting-and-chairmans-reappointment"
+class="section level2">
+<h2>Tata Sons Files Caveats as Trusts Challenge Board Meeting and
+Chairman’s Reappointment</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.NSIL.html">NSIL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.CAPTRUST.html">CAPTRUST</a></p>
+<p>Tata Sons has lodged caveats in the Bombay High Court and Supreme
+Court to ensure it can be heard if Sir Dorabji Tata Trust and RD Tata
+Trust appeal the court’s order allowing a November 30 board meeting. The
+trusts contest a September 17 board resolution that reappointed N.
+Chandrasekaran as executive chairman for a third term, alleging
+procedural violations under the company’s Articles of Association and
+seeking to block Chandrasekaran’s casting vote. They also claim damages
+of ₹50 crore and ₹15 crore respectively. The dispute reflects a broader
+rift between the trusts, which own 66% of Tata Sons, and the holding
+company over Chandrasekaran’s tenure and plans to list Tata Sons,
+following RBI’s directive to treat it as an NBFC‑Upper Layer. The court
+has scheduled further hearing for January 18, 2027</p>
+<p><em><a
+href="https://www.livemint.com/companies/news/tata-sons-files-caveats-in-bombay-hc-sc-ahead-of-possible-tata-trusts-appeal-over-board-meeting-all-about-the-row-11795846285289.html">livemint.com</a>
+07:00</em></p>
+</div>
+<div
+id="honda-teams-up-with-four-charging-firms-to-build-indias-largest-ev-charging-network-ahead-of-alpha-suv-launch"
+class="section level2">
+<h2>Honda Teams Up with Four Charging Firms to Build India’s Largest EV
+Charging Network Ahead of Alpha SUV Launch</h2>
+<p><code>RCOM</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.LANDMARK.html">LANDMARK</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.GOCOLORS.html">GOCOLORS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TATAPOWER.html">TATAPOWER</a>
+<code>ADANIENPP1</code></p>
+<p>Honda Cars India has partnered with Adani TotalEnergies E‑mobility,
+Reliance bp Mobility (Jio‑bp), Tata Power, GO EC and ElectreeFi to
+create an integrated, digitally connected EV charging ecosystem for the
+launch of its first electric SUV, the Alpha, on Dec 2, 2026. The
+collaboration aims to offer extensive public charging coverage across
+cities, highways and key destinations, enable seamless station
+discovery, availability checks, session initiation, and digital payments
+via Honda Connect, and reduce range anxiety to boost EV adoption in
+India</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/companies/honda-cars-partners-with-4-charging-firms-ahead-of-alpha-ev-launch/article71753691.ece">thehindubusinessline.com</a>
+</em></p>
+</div>
+<div
+id="blackstone-sells-1.55-stake-in-igi-to-meet-public-shareholding-norms"
+class="section level2">
+<h2>Blackstone Sells 1.55% Stake in IGI to Meet Public Shareholding
+Norms</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ARIHANTCAP.html">ARIHANTCAP</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.STALLION.html">STALLION</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.IGIL.html">IGIL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.RBA.html">RBA</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.NOIDATOLL.html">NOIDATOLL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BCG.html">BCG</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.5PAISA.html">5PAISA</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.IITL.html">IITL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.STANLEY.html">STANLEY</a></p>
+<p>Blackstone divested a 1.55% stake (67.16 lakh shares) in
+International Gemological Institute (IGI) for about ₹280 crore via two
+block deals at an average price of ₹417 per share. The sale, executed
+through its affiliate BCP Asia II Topco Pte Ltd, reduced Blackstone’s
+holding to 75% from 76.55%, satisfying SEBI’s minimum public
+shareholding requirements. Domestic and foreign institutional investors
+bought equal portions of the shares. IGI’s stock rose 1.52% to ₹429.65
+on the NSE after the announcement</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/companies/blackstone-sells-155-stake-in-igi-for-280-crore-to-meet-public-shareholding-norms/article71753547.ece">thehindubusinessline.com</a>
+</em></p>
+</div>
+<div
+id="scaler-partners-with-sarvam-to-deploy-hinglish-voice-agents-for-learner-counselling-achieving-200000-interactions"
+class="section level2">
+<h2>Scaler Partners with Sarvam to Deploy Hinglish Voice Agents for
+Learner Counselling, Achieving 200,000 Interactions</h2>
+<p>Scaler, an AI-native edtech platform, teamed up with Sarvam to use
+Hinglish-capable voice agents for automated learner counselling. The
+agents manage the full counseling journey, handle up to 200 calls per
+minute, and switch seamlessly between Hindi and English. In three
+months, 650,000 outbound call attempts led to roughly 200,000 unique
+learner interactions, generating 4‑5  lakh conversational minutes, with
+expectations to double to 10  lakh minutes by Q3‑Q4 FY. The deployment
+is delivering strong ROI and will be further refined using interaction
+insights</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/companies/scaler-deploys-sarvam-voice-agents-for-learner-counselling-clocks-2-lakh-interactions/article71751842.ece">thehindubusinessline.com</a>
+</em></p>
+</div>
+<div
+id="nuvama-forecasts-double-digit-cv-growth-single-digit-pv-2w-growth-in-november"
+class="section level2">
+<h2>Nuvama Forecasts Double-Digit CV Growth, Single-Digit PV &amp; 2W
+Growth in November</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ASHOKLEY.html">ASHOKLEY</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HYUNDAI.html">HYUNDAI</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MM.html">M&amp;M</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TATAMOTORS.html">TATAMOTORS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ESCORTS.html">ESCORTS</a>
+<code>AVANTEL-RE</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.EICHERMOT.html">EICHERMOT</a></p>
+<p>Commercial vehicle volumes are projected to rise about 11% YoY in
+November, led by Tata Motors‑CV (+18%), Eicher Motors‑CV (+15%) and
+Ashok Leyland (+11%). Passenger vehicle sales are expected to grow ~8%
+YoY, with Mahindra (+25%), Tata Motors (+17%), Hyundai (+9%) and Maruti
+Suzuki (+2%). Two‑wheelers should see ~7% YoY growth, driven by
+Eicher‑RE (+19%), TVS (+15%), Bajaj Auto (+8%) and Hero MotoCorp (+4%).
+Tractor volumes are forecast flat to slightly down due to weak
+West/South demand, rainfall issues and fuel inflation. Over FY26‑29,
+Nuvama sees CAGR of 11% for PVs, 7% for 2Ws and MHCVs, and 3% for
+tractors</p>
+<p><em><a
+href="https://economictimes.indiatimes.com/industry/auto/auto-news/tata-maruti-suzuki-mahindra-hyundai-commercial-vehicle-volumes-likely-to-grow-in-double-digits-yoy-in-november-pvs-and-two-wheelers-in-single-digits-nuvama/articleshow/136237077.cms">economictimes.indiatimes.com</a>
+</em></p>
+</div>
+<div
+id="openai-countersues-apple-over-alleged-tradesecret-theft-and-supplier-pressure"
+class="section level2">
+<h2>OpenAI Countersues Apple Over Alleged Trade‑Secret Theft and
+Supplier Pressure</h2>
+<p>OpenAI has filed counterclaims in a San Jose federal court accusing
+Apple of pressuring shared suppliers to sideline OpenAI projects,
+demanding disclosure of employee assignments, and using restrictive
+employment clauses that block OpenAI from hiring talent. The AI firm
+also alleges a former employee who returned to Apple stole confidential
+hardware documents and shared them with Apple executives. Apple’s
+original July lawsuit claims that former Apple engineers who joined
+OpenAI accessed and used Apple’s unreleased product information. The
+dispute centers on accusations of stolen trade secrets, supplier
+intimidation, and employee poaching, escalating into a full‑scale legal
+battle between the two tech giants</p>
+<p><em><a
+href="https://www.livemint.com/companies/news/openai-vs-apple-what-is-the-trade-secrets-dispute-and-why-are-the-two-tech-giants-heading-for-a-legal-battle-11795830326678.html">livemint.com</a>
+</em></p>
+</div>
+<div
+id="campus-hiring-2027-aidriven-roles-ethical-dilemmas-and-market-pressures"
+class="section level2">
+<h2>Campus Hiring 2027: AI‑Driven Roles, Ethical Dilemmas, and Market
+Pressures</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.NAHARCAP.html">NAHARCAP</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BBTC.html">BBTC</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.FAZE3Q.html">FAZE3Q</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.3MINDIA.html">3MINDIA</a></p>
+<p>Recruiters are probing engineering and management students on
+judgment, ethics, and policy as AI automates routine junior tasks,
+prompting firms to hire fewer but higher‑paid specialists—HFT firms now
+offer ₹90 lakh‑₹1 crore versus ₹60‑70 lakh previously. B‑school median
+packages have risen 25‑40% to ~₹35 lakh, while overall attrition hit 18%
+in 2026 and salary growth is flattening. Placement formats now blend
+technical tests with scenario questions on issues such as Jensen Huang’s
+reinstatement after misconduct, H‑1B visa curbs, the impact of a
+Democratic US mid‑term win on AI regulation, and compliance with India’s
+Digital Personal Data Protection Rules when using third‑party AI tools.
+Companies grapple with balancing cost‑effective AI adoption,
+data‑privacy safeguards, and long‑term environmental
+responsibilities</p>
+<p><em><a
+href="https://www.livemint.com/companies/news/campus-placements-2027-ai-hiring-interview-questions-11795759366908.html">livemint.com</a>
+</em></p>
+</div>
+<div
+id="fssai-sanctions-bisleri-after-coliform-bacteria-detected-in-west-bengal-water-sample"
+class="section level2">
+<h2>FSSAI Sanctions Bisleri After Coliform Bacteria Detected in West
+Bengal Water Sample</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ABMINTLLTD.html">ABMINTLLTD</a></p>
+<p>The Food Safety and Standards Authority of India (FSSAI) has
+sanctioned prosecution against Bisleri International following the
+detection of coliform bacteria in a packaged drinking water sample from
+its Jalpaiguri, West Bengal plant (batch PB 201). This is the second
+such action after a Goa plant sample failed tests for bromate and PAHs.
+FSSAI has barred sales of the specific batch and is conducting
+nationwide sampling of packaged water, emphasizing enforcement to ensure
+compliance rather than cause panic. Bisleri claims its product is safe
+and will cooperate with authorities</p>
+<p><em><a
+href="https://economictimes.indiatimes.com/industry/cons-products/fmcg/bisleri-in-fresh-trouble-after-fssai-finds-bacteria-in-west-bengal-sample/articleshow/136236026.cms">economictimes.indiatimes.com</a>
+</em></p>
+</div>
+<div
+id="india-inc-tightens-vendor-checks-over-data-breach-liability-ahead-of-dpdp-act-deadline"
+class="section level2">
+<h2>India Inc Tightens Vendor Checks Over Data Breach Liability Ahead of
+DPDP Act Deadline</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.AUBANK.html">AUBANK</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.NPST.html">NPST</a></p>
+<p>Indian companies are ramping up scrutiny of third‑party service
+providers as the May 13 2027 deadline for the Digital Personal Data
+Protection (DPDP) Act approaches. Firms are demanding concrete
+evidence—data location, storage periods, access logs, breach‑reporting
+timelines—and embedding audit rights, deletion schedules, and
+sub‑processor disclosures into contracts. Under DPDP, data fiduciaries
+remain liable for breaches even if caused by vendors, with penalties up
+to ₹250 crore, prompting a shift from simple attestations to
+back‑to‑back liability and cyber‑insurance clauses. Enterprises are
+ranking vendors by data exposure, conducting regular security audits,
+and in some cases bringing processors inside their own perimeter for
+direct oversight. The rise of “shadow AI” and recent breaches involving
+Salesforce and CoinDCX have heightened concerns. Smaller vendors face
+increased compliance costs, driving consolidation and certification as a
+market differentiator</p>
+<p><em><a
+href="https://www.livemint.com/companies/news/dpdp-act-vendor-data-security-compliance-deadline-2027-11795750619761.html">livemint.com</a>
+</em></p>
+</div>
+<div id="kotaks-rise-to-dominance-in-indias-equity-capital-markets"
+class="section level2">
+<h2>Kotak’s Rise to Dominance in India’s Equity Capital Markets</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.CANHLIFE.html">CANHLIFE</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MUTHOOTMF.html">MUTHOOTMF</a>
+<code>VISHAL</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.LENSKART.html">LENSKART</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.KOTAKBANK.html">KOTAKBANK</a>
+<code>ASHIKA</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.JSWCEMENT.html">JSWCEMENT</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MCX.html">MCX</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SHYAMTEL.html">SHYAMTEL</a>
+<code>TATACAP</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.STANLEY.html">STANLEY</a>
+<code>SBIFUNDS</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.GROWW.html">GROWW</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BAJAJHFL.html">BAJAJHFL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SBIN.html">SBIN</a>
+<code>JPL</code></p>
+<p>Over the past 15 years, Kotak Mahindra Capital Co, under
+V. Jayasankar’s leadership, transformed from a distant challenger into
+India’s leading ECM player, outpacing Wall Street rivals in deal volume
+and fees. Key to its success were deep regulatory expertise, execution
+focus, and strong client relationships cultivated by predecessors like
+S. Ramesh. The bank secured marquee mandates such as Jio Platforms and
+NSE IPOs, raised ₹1.76 trillion across 22 IPOs and seven QIPs in
+FY 2026, and contributed significant earnings to its parent. Its
+research arm’s credibility with FIIs and DIIs helped sustain demand even
+during market volatility. Looking ahead, Kotak expects more large
+conglomerate listings, leveraging its reputation as a comprehensive,
+trusted investment bank</p>
+<p><em><a
+href="https://www.livemint.com/companies/kotak-investment-banking-carves-out-ecm-top-spot-as-ipo-underwriting-competition-intensifies-11795609285380.html">livemint.com</a>
+</em></p>
+</div>
+<div id="armani-heirs-weigh-small-slice-of-founders-stake-sale"
+class="section level2">
+<h2>Armani Heirs Weigh Small Slice of Founder’s Stake Sale</h2>
+<p>Heirs of the late Giorgio Armani are considering buying 2‑3% of the
+15% stake that his will requires to be sold within 12‑18 months of his
+death. L’Oréal, which holds the Armani fragrance and cosmetics licence,
+is in talks to acquire roughly 10% of the stake, while eyewear group
+EssilorLuxottica may take another 2‑3%. The remaining 2‑3% could be
+bought by the heirs themselves. French luxury conglomerate LVMH is
+currently not involved. The initial sale is the first phase before a
+possible larger disposal of up to 30‑55% or a stock market listing, with
+the family aiming to keep options open. The Giorgio Armani Foundation
+currently owns 10% of the company and holds bare ownership of the
+remaining shares, with usufruct rights shared among the heirs</p>
+<p><em><a
+href="https://www.livemint.com/companies/armani-heirs-consider-buying-small-slice-of-fashion-house-in-stake-sale-sources-say-11795805621602.html">livemint.com</a>
+</em></p>
+</div>
+<div id="yes" class="section level2">
+<h2>Yes</h2>
+<p>Verizon Eyes $6 Billion Fidium Deal to Boost Broadband Footprint</p>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.EFCIL.html">EFCIL</a></p>
+<p>Verizon is in talks to acquire Illinois‑based broadband provider
+Fidium for roughly $6 billion, including debt, to expand its fiber
+network across more than 20 states. The move follows Verizon’s recent
+$9.6 billion purchase of Frontier Communications and aims to address
+lagging broadband growth, as the carrier seeks to meet rising consumer
+demand for higher‑speed fiber over its 5G fixed‑wireless offerings.
+While the acquisition could enhance Verizon’s service locations and
+competitive position, the deal remains tentative, with potential rival
+bidders and no guarantee of completion</p>
+<p><em><a
+href="https://www.livemint.com/companies/verizon-in-talks-to-buy-fidium-in-6-billion-deal-ft-says-11795804342081.html">livemint.com</a>
+</em></p>
+</div>
+
+&nbsp;
+&nbsp;
+<hr />
+<p style="text-align: center;">Copyright &copy; 2023 SAS Data Analytics Pvt. Ltd. All rights reserved.</p>
+<p style="text-align: center;"><a href="https://github.com/stockviz/reports/issues">&#x1F41E;</a></p>
+
+
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

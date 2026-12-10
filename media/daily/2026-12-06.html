@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+
+
+<title>Daily Media Digest</title>
+
+<script src="rmdlib/header-attrs-2.30/header-attrs.js"></script>
+<script src="rmdlib/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="rmdlib/bootstrap-3.3.5/css/flatly.min.css" rel="stylesheet" />
+<script src="rmdlib/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="rmdlib/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="rmdlib/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="rmdlib/navigation-1.1/tabsets.js"></script>
+<link href="rmdlib/font-awesome-6.4.0/css/all.min.css" rel="stylesheet" />
+<link href="rmdlib/font-awesome-6.4.0/css/v4-shims.min.css" rel="stylesheet" />
+<meta name="description" content="StockViz Dashboard Predicton Markets - Kalshi and Polymarket" />
+<meta property="og:image" content="https://avatars3.githubusercontent.com/u/21966469?s=400&v=4" />
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+
+
+
+
+
+
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+
+
+<div class="navbar navbar-inverse  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">StockViz</a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-globe"></span>
+     
+    Macro
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="https://stockviz.github.io/reports01/macro/rp-bnd.html">Fixed Income</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/macro/rp-cur.html">Currencies</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/macro/rp-cmdy.html">Commodities</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-arrows-v"></span>
+     
+    52w H&amp;L
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/52wk-IN.html">India</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/52wk-US.html">US</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-rocket"></span>
+     
+    ATH
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/ath-IN.html">India</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/ath-US.html">US</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-magnet"></span>
+     
+    Drawdowns
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/drawdowns-IN.html">India</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/drawdowns-US.html">US</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-train"></span>
+     
+    Streaks
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/streaks-IN.html">India</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/streaks-US.html">US</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-hand-pointer-o"></span>
+     
+    Indian Indices
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="https://stockviz.github.io/reports01/index/rp-risk.html">Performance Metrics</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/index/rp-IN.html">Index Changes</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/index/rp-MKT-CAP.html">Classification Changes</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/index/rp-industry.html">Industry Metrics</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/index/rp-syn.html">Synthetic Indices</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/index/rp-vol-NIFTY.html">NIFTY Volatility</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/index/rp-valuations.html">Valuations</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/results-IN.html">Result Dates</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports02/eq-in/rp-margin.html">Margin Report</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-shopping-bag"></span>
+     
+    Funds
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="https://stockviz.github.io/reports03/mf/rp-IN.html">Indian Mutual Funds</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports03/pms/rp-IN.html">Indian PMS</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports02/etf-us/rp-risk.html">US ETFs</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports02/etf-us/rp-sector.html">US Sector ETFs</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports02/etf-us/rp-country.html">Country $ ETFs</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-percent"></span>
+     
+    Fama-French
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="https://stockviz.github.io/reports02/etf-us/rp-fama-french-industry.html">Industry</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports02/etf-us/rp-fama-french-factors.html">Factors</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports02/etf-us/rp-fama-french-regression.html">Regressions</a>
+    </li>
+  </ul>
+</li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        <li>
+  <a href="https://stockviz.biz">
+    <span class="fa fa-home"></span>
+     
+  </a>
+</li>
+<li>
+  <a href="https://stockviz.substack.com">
+    <span class="fa fa-envelope-o"></span>
+     
+  </a>
+</li>
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+
+
+<h1 class="title toc-ignore">Daily Media Digest</h1>
+<h3 class="subtitle">2026-12-06</h3>
+
+</div>
+
+<div id="TOC">
+<ul>
+<li><a
+href="#lavrov-claims-western-leaders-fabricated-phone-transcript-to-provoke-russia"
+id="toc-lavrov-claims-western-leaders-fabricated-phone-transcript-to-provoke-russia">Lavrov
+Claims Western Leaders Fabricated Phone Transcript to Provoke
+Russia</a></li>
+<li><a
+href="#switch-mobility-to-invest-500-cr-in-new-ev-models-and-largescale-bus-deployments"
+id="toc-switch-mobility-to-invest-500-cr-in-new-ev-models-and-largescale-bus-deployments">Switch
+Mobility to Invest ₹500 Cr in New EV Models and Large‑Scale Bus
+Deployments</a></li>
+<li><a
+href="#remembering-warren-buffett-legacy-lessons-and-the-future-of-berkshire-hathaway"
+id="toc-remembering-warren-buffett-legacy-lessons-and-the-future-of-berkshire-hathaway">Remembering
+Warren Buffett: Legacy, Lessons, and the Future of Berkshire
+Hathaway</a></li>
+<li><a href="#indian-oils-green-ammonia-push-and-petrochemical-upgrades"
+id="toc-indian-oils-green-ammonia-push-and-petrochemical-upgrades">Indian
+Oil’s Green Ammonia Push and Petrochemical Upgrades</a></li>
+<li><a
+href="#gold-silver-outlook-20262027-volatility-demand-shifts-and-a-bullish-second-half-of-2027"
+id="toc-gold-silver-outlook-20262027-volatility-demand-shifts-and-a-bullish-second-half-of-2027">Gold
+&amp; Silver Outlook 2026‑2027: Volatility, Demand Shifts, and a Bullish
+Second Half of 2027</a></li>
+<li><a href="#swara-baby-ipo-size-cut-to-631.69-crore"
+id="toc-swara-baby-ipo-size-cut-to-631.69-crore">Swara Baby IPO Size Cut
+to ₹631.69 crore</a></li>
+<li><a
+href="#overdrive-review-honda-alpha-ev-jsw-combat-phev-and-vinfast-vf5"
+id="toc-overdrive-review-honda-alpha-ev-jsw-combat-phev-and-vinfast-vf5">Overdrive
+Review: Honda Alpha EV, JSW Combat PHEV, and VinFast VF5</a></li>
+<li><a
+href="#why-extreme-wealth-can-diminish-life-satisfaction-says-remote-ceo-job-van-der-voort"
+id="toc-why-extreme-wealth-can-diminish-life-satisfaction-says-remote-ceo-job-van-der-voort">Why
+Extreme Wealth Can Diminish Life Satisfaction, Says Remote CEO Job
+van der Voort</a></li>
+<li><a
+href="#global-investing-via-gift-city-unlocking-international-diversification-for-indian-investors"
+id="toc-global-investing-via-gift-city-unlocking-international-diversification-for-indian-investors">Global
+Investing via GIFT City: Unlocking International Diversification for
+Indian Investors</a></li>
+<li><a href="#spicejet-posts-massive-losses-amid-operational-halt"
+id="toc-spicejet-posts-massive-losses-amid-operational-halt">SpiceJet
+Posts Massive Losses Amid Operational Halt</a></li>
+<li><a href="#aidriven-memory-shortage-the-next-bubble"
+id="toc-aidriven-memory-shortage-the-next-bubble">AI‑Driven Memory
+Shortage: The Next Bubble</a></li>
+<li><a
+href="#spicejet-faces-existential-crisis-as-fy26-loss-hits-1843-crore-and-auditor-flags-goingconcern-doubts"
+id="toc-spicejet-faces-existential-crisis-as-fy26-loss-hits-1843-crore-and-auditor-flags-goingconcern-doubts">SpiceJet
+faces existential crisis as FY26 loss hits ₹1,843 crore and auditor
+flags going‑concern doubts</a></li>
+<li><a
+href="#prime-minister-modis-helicopter-ritual-at-tiruparankundrams-deepathoon"
+id="toc-prime-minister-modis-helicopter-ritual-at-tiruparankundrams-deepathoon">Prime
+Minister Modi’s Helicopter Ritual at Tiruparankundram’s
+Deepathoon</a></li>
+<li><a
+href="#elon-musk-promotes-x-moneys-postquantumready-features-amid-nsa-warning"
+id="toc-elon-musk-promotes-x-moneys-postquantumready-features-amid-nsa-warning">Elon
+Musk Promotes X Money’s Post‑Quantum‑Ready Features Amid NSA
+Warning</a></li>
+<li><a
+href="#invest-telangana-global-summit-2026-vision-investment-targets-sustainability-plans"
+id="toc-invest-telangana-global-summit-2026-vision-investment-targets-sustainability-plans">Invest
+Telangana Global Summit 2026: Vision, Investment Targets &amp;
+Sustainability Plans</a></li>
+<li><a href="#whitney-wolfe-herds-postacquisition-role-and-payout"
+id="toc-whitney-wolfe-herds-postacquisition-role-and-payout">Whitney
+Wolfe Herd’s Post‑Acquisition Role and Payout</a></li>
+<li><a
+href="#deadly-militant-attack-on-reko-diq-mine-leaves-8-dead-hostage-crisis"
+id="toc-deadly-militant-attack-on-reko-diq-mine-leaves-8-dead-hostage-crisis">Deadly
+Militant Attack on Reko Diq Mine Leaves 8 Dead, Hostage Crisis</a></li>
+<li><a
+href="#skilled-trades-outearn-entrylevel-engineers-amid-u.s.-labor-shortage"
+id="toc-skilled-trades-outearn-entrylevel-engineers-amid-u.s.-labor-shortage">Skilled
+Trades Outearn Entry‑Level Engineers Amid U.S. Labor Shortage</a></li>
+<li><a
+href="#gagan-narang-becomes-ioa-president-unopposed-succeeding-pt-usha"
+id="toc-gagan-narang-becomes-ioa-president-unopposed-succeeding-pt-usha">Gagan
+Narang Becomes IOA President Unopposed, Succeeding PT Usha</a></li>
+<li><a
+href="#sherritt-secures-c50-million-emergency-financing-amid-cuba-sanctions"
+id="toc-sherritt-secures-c50-million-emergency-financing-amid-cuba-sanctions">Sherritt
+Secures C$50 Million Emergency Financing Amid Cuba Sanctions</a></li>
+<li><a href="#christmas-lights-in-bethlehem-cnbc-promo"
+id="toc-christmas-lights-in-bethlehem-cnbc-promo">Christmas Lights in
+Bethlehem &amp; CNBC Promo</a></li>
+<li><a href="#britains-stance-on-russia-and-regional-conflicts"
+id="toc-britains-stance-on-russia-and-regional-conflicts">Britain’s
+Stance on Russia and Regional Conflicts</a></li>
+<li><a
+href="#vinfast-vf5-review-compact-ev-crossover-targeting-the-nexon-ev-market"
+id="toc-vinfast-vf5-review-compact-ev-crossover-targeting-the-nexon-ev-market">VinFast
+VF5 Review – Compact EV Crossover Targeting the Nexon EV Market</a></li>
+<li><a href="#putin-attends-launch-of-new-russian-nuclear-icebreaker"
+id="toc-putin-attends-launch-of-new-russian-nuclear-icebreaker">Putin
+Attends Launch of New Russian Nuclear Icebreaker</a></li>
+<li><a href="#pm-modis-tamil-nadu-visit-and-cnbc-tv18-promo"
+id="toc-pm-modis-tamil-nadu-visit-and-cnbc-tv18-promo">PM Modi’s Tamil
+Nadu Visit and CNBC TV18 Promo</a></li>
+<li><a href="#jsw-motors-launches-the-combat-plugin-hybrid-suv"
+id="toc-jsw-motors-launches-the-combat-plugin-hybrid-suv">JSW Motors
+Launches the Combat Plug‑in Hybrid SUV</a></li>
+<li><a href="#madeinindia-honda-alpha-ev-debuts-globally"
+id="toc-madeinindia-honda-alpha-ev-debuts-globally">Made‑In‑India Honda
+Alpha EV Debuts Globally</a></li>
+<li><a href="#coaching-controversy-sparks-former-captains-outrage"
+id="toc-coaching-controversy-sparks-former-captains-outrage">Coaching
+Controversy Sparks Former Captains’ Outrage</a></li>
+<li><a
+href="#tributes-to-warren-buffett-reflections-from-indian-investing-legends"
+id="toc-tributes-to-warren-buffett-reflections-from-indian-investing-legends">Tributes
+to Warren Buffett: Reflections from Indian Investing Legends</a></li>
+</ul>
+</div>
+
+<div
+id="lavrov-claims-western-leaders-fabricated-phone-transcript-to-provoke-russia"
+class="section level2">
+<h2>Lavrov Claims Western Leaders Fabricated Phone Transcript to Provoke
+Russia</h2>
+<p><code>TV18BRDCST</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MOTILALOFS.html">MOTILALOFS</a></p>
+<p>The speaker alleges that a leaked transcript of a conversation
+between French President Macron and a British official (named Burnburn)
+is a false fabrication used to provoke Russia, accusing France and the
+UK of seeking to prolong the Ukraine war and portray Russia as
+uncivilized. He dismisses concerns about deepfakes, criticizes European
+self‑interest and colonial attitudes, and notes that both sides have
+denied the transcript’s authenticity. The monologue also includes a
+brief, unrelated promotional plug for CNBC TV18</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/dRGBBADeQmA"
+class="uri">https://youtu.be/dRGBBADeQmA</a> 02:00 (291s) </em></p>
+</div>
+<div
+id="switch-mobility-to-invest-500-cr-in-new-ev-models-and-largescale-bus-deployments"
+class="section level2">
+<h2>Switch Mobility to Invest ₹500 Cr in New EV Models and Large‑Scale
+Bus Deployments</h2>
+<p><code>AZADIND</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HGS.html">HGS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ASHOKLEY.html">ASHOKLEY</a></p>
+<p>Ashok Leyland‑owned Switch Mobility will spend ₹500 crore on product
+development and expansion, targeting the launch of six to seven new
+electric bus and light commercial vehicle models by 2027. The firm aims
+to deploy about 1,800 e‑buses in Delhi across two phases, plus over 600
+in Mumbai and Pune, and has secured additional orders of 950 and 840
+e‑buses for Delhi, to be delivered by 2027. Internationally, it is
+expanding in Africa and West Asia, having already placed 100 e‑buses in
+Mauritius with orders from Seychelles and Bhutan. No external
+fundraising or IPO is planned, as the Hinduja‑backed subsidiary will
+continue to rely on internal funding, and recent restructuring of its UK
+operations has been completed</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/companies/switch-mobility-plans-500-crore-product-push-eyes-multi-city-e-bus-deployment-exports/article71783369.ece">thehindubusinessline.com</a>
+02:00</em></p>
+</div>
+<div
+id="remembering-warren-buffett-legacy-lessons-and-the-future-of-berkshire-hathaway"
+class="section level2">
+<h2>Remembering Warren Buffett: Legacy, Lessons, and the Future of
+Berkshire Hathaway</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.CCHHL.html">CCHHL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BFINVEST.html">BFINVEST</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.5PAISA.html">5PAISA</a>
+<code>BRIGHTBR</code></p>
+<p>The broadcast reflects on Warren Buffett’s impact as an investor,
+teacher, and moral exemplar, featuring interview snippets with Monish
+Pabra, Nigel D’Souza, and others. It recounts Pabra’s $650,000 lunch bid
+to thank Buffett, highlights Buffett’s value‑investing philosophy rooted
+in Graham, Munger, and Fisher, and shares anecdotes such as the
+contrasting strategies of Walmart and Costco. The discussion turns to
+Berkshire Hathaway’s succession, noting Greg Abel’s more hands‑on
+management style and the challenges of allocating its massive cash pile.
+Tributes from industry leaders emphasize Buffett’s integrity, humility,
+and influence on both investing practices and personal character,
+underscoring his enduring legacy</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/_3RHeVtlQqA"
+class="uri">https://youtu.be/_3RHeVtlQqA</a> 22:00 (1332s) </em></p>
+</div>
+<div id="indian-oils-green-ammonia-push-and-petrochemical-upgrades"
+class="section level2">
+<h2>Indian Oil’s Green Ammonia Push and Petrochemical Upgrades</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.IOC.html">IOC</a></p>
+<p>Indian Oil Corporation (IOC) approved 16,649 crore rupees of
+projects, with 10,071 crore earmarked for a 500,000‑tonne‑per‑year green
+ammonia plant in Nagapattinam, Tamil Nadu—India’s first such venture by
+an oil firm. The plant will use renewable‑powered green hydrogen from
+IOC’s 10,000‑tonne‑per‑year Panipat green‑hydrogen unit to produce
+ammonia for fertilizer, export and clean‑energy markets. Additional
+approvals include a 260,000‑tonne‑per‑year Linear Alkyl Benzene unit at
+Paradip, a 250,000‑tonne toluene and 28,000‑tonne benzene aromatics
+recovery unit at Gujarat, and a second 375‑tpd sulphuric acid train at
+Haldia, all aimed at expanding petrochemical integration and reducing
+reliance on imports</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/companies/ioc-plans-indias-first-green-ammonia-plant-by-an-oil-company-approves-16649-cr-projects/article71783261.ece">thehindubusinessline.com</a>
+22:00</em></p>
+</div>
+<div
+id="gold-silver-outlook-20262027-volatility-demand-shifts-and-a-bullish-second-half-of-2027"
+class="section level2">
+<h2>Gold &amp; Silver Outlook 2026‑2027: Volatility, Demand Shifts, and
+a Bullish Second Half of 2027</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.PFOCUS.html">PFOCUS</a></p>
+<p>The Commodity Champions episode highlighted the sharp volatility in
+gold and silver throughout 2026, with prices swinging from all‑time
+highs to deep corrections and modest rebounds. Analyst Philip Newman
+expects continued pressure on prices into early 2027, driven by possible
+Fed rate hikes and thin trading, but predicts a strong recovery in the
+second half, with gold likely reclaiming the $5,000 level and silver
+following suit. Central‑bank buying is projected at around 900 tons for
+2026—still high but marginally lower than previous years—while India’s
+gold imports remain weak and silver imports robust. Asian retail demand
+shows mixed signals: bargain hunting persists in Thailand and Malaysia,
+but institutional and ETF participation is subdued until clearer price
+direction emerges. Silver’s industrial demand is shifting, with
+photovoltaic demand declining but automotive and data‑center uses
+offsetting losses; a modest surplus is expected in 2027 after years of
+deficits, supporting a bullish price outlook. Overall, the market is
+poised for a volatile start to 2027 but a markedly stronger second half
+for both metals</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/7mTLJlV5bG4"
+class="uri">https://youtu.be/7mTLJlV5bG4</a> 20:30 (670s) </em></p>
+</div>
+<div id="swara-baby-ipo-size-cut-to-631.69-crore"
+class="section level2">
+<h2>Swara Baby IPO Size Cut to ₹631.69 crore</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.DYNPRO.html">DYNPRO</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ZYDUSWELL.html">ZYDUSWELL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.JMFINANCIL.html">JMFINANCIL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.5PAISA.html">5PAISA</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.PGHH.html">PGHH</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.3MINDIA.html">3MINDIA</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.PPLPHARMA.html">PPLPHARMA</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.FIRSTCRY.html">FIRSTCRY</a></p>
+<p>Brainbees Solutions, the parent of FirstCry, announced that Swara
+Baby Products’ IPO has been trimmed from the originally planned
+₹800 crore to ₹631.69 crore, comprising a fresh issue of ₹450 crore and
+an offer‑for‑sale of ₹181.69 crore. The company raised ₹239.62 crore
+from anchor investors, set a price band of ₹105‑111 per share, and on
+the final bidding day achieved a 66% overall subscription (QIBs 1.6×,
+retail 28%). Funds from the fresh issue will finance a new manufacturing
+plant in Madhya Pradesh, repay/ pre‑pay borrowings, support
+subsidiaries, pursue acquisitions, and cover general corporate needs.
+The listing is slated for 9 December 2026 on NSE and BSE</p>
+<p><em><a
+href="https://www.livemint.com/companies/news/firstcry-parent-brainbees-solutions-swara-baby-ipo-cut-rs-800-crore-to-631-crore-file-prospectus-markets-subscribe-66-pc-11796535008774.html">livemint.com</a>
+20:30</em></p>
+</div>
+<div
+id="overdrive-review-honda-alpha-ev-jsw-combat-phev-and-vinfast-vf5"
+class="section level2">
+<h2>Overdrive Review: Honda Alpha EV, JSW Combat PHEV, and VinFast
+VF5</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HONDAPOWER.html">HONDAPOWER</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.JSWCEMENT.html">JSWCEMENT</a></p>
+<p>The episode spotlights three new entrants to the Indian market.
+Honda’s first Indian‑made EV, the Alpha, starts at ₹18.99‑20.99 L
+(₹10.89 L base + ₹3.89 L battery‑as‑a‑service), offers a single 51.3 kWh
+pack (≈502 km range), fast AC/DC charging, a spacious cabin with flat
+floor, dual‑screen layout, 10.25‑in digital cluster and 12.9‑in
+infotainment, 62+ connected services, 10‑year battery warranty
+(transferable) and a buy‑back program. JSW Motors debuts its first SUV,
+the Combat, a ₹41 L plug‑in hybrid built on a Jetta‑T2 platform. It
+features a 1.5 L turbo engine paired with an 18.4 kWh battery (≈89 km EV
+range, &gt;1,100 km total), 360 PS output, 9.5 s 0‑100 km/h, 20‑inch
+wheels, 2,800 mm wheelbase, premium interior with a 15.6‑in screen,
+crystal shifter and fast DC charging, but with limited localisation
+(≈8‑9 % domestic content). Finally, Vietnamese brand VinFast presents
+the VF5, aiming at the Tata Nexon EV segment. The model ships with
+either a 37 kWh (≈320 km) or 43 kWh (≈370 km) battery, delivering 98 PS
+and 80 Nm, a minimalist cabin dominated by a 10‑in screen, flat floor,
+wireless charging, but lacking a sunroof and rear charging ports. Its
+2,513 mm wheelbase, 17‑inch wheels, 178 mm ground clearance and 335 L
+boot put it on par with rivals, while pricing is expected around ₹15 L.
+The show wraps up encouraging viewers to follow Overdrive on social
+media</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/oaaQQ5wMFAU"
+class="uri">https://youtu.be/oaaQQ5wMFAU</a> 20:00 (1333s) </em></p>
+</div>
+<div
+id="why-extreme-wealth-can-diminish-life-satisfaction-says-remote-ceo-job-van-der-voort"
+class="section level2">
+<h2>Why Extreme Wealth Can Diminish Life Satisfaction, Says Remote CEO
+Job van der Voort</h2>
+<p>Remote CEO Job van der Voort, a self‑made billionaire, warns that
+amassing extreme wealth brings no real improvement to daily life and
+often makes it worse. After becoming rich, he’s bombarded with
+unsolicited pitches for yachts, private jets, and requests for money,
+highlighting how wealth changes others’ treatment without enhancing
+personal fulfillment. He agrees with research showing money boosts
+well‑being only up to the point it eliminates basic financial
+stress—roughly $75,000–$500,000 annual income—beyond which additional
+wealth yields diminishing returns on happiness</p>
+<p><em><a
+href="https://www.livemint.com/companies/people/remote-ceo-job-van-der-voort-says-millionaire-status-mostly-makes-life-worse-here-s-why-11796533601599.html">livemint.com</a>
+20:00</em></p>
+</div>
+<div
+id="global-investing-via-gift-city-unlocking-international-diversification-for-indian-investors"
+class="section level2">
+<h2>Global Investing via GIFT City: Unlocking International
+Diversification for Indian Investors</h2>
+<p><code>JPL</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.PARAGMILK.html">PARAGMILK</a>
+<code>HDFC</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.CANHLIFE.html">CANHLIFE</a>
+<code>ARCIL</code></p>
+<p>The CNBC TV18 show “Let’s Talk Money” featured host Surabhi Upadhyay
+with Sid Swaminathan (Jio BlackRock AMC) and Swarup Mohanty (Mirai
+Asset) discussing why Indian investors are turning to global equity
+exposure, especially through Gujarat International Finance Tec-City
+(GIFT). They explained the growing demand for geographic diversification
+after recent domestic market underperformance, the regulatory caps on
+Indian‑domiciled global funds, and how GIFT City’s IFSC framework
+sidesteps these limits. The conversation covered the structure of new
+retail‑focused, dollar‑denominated feeder funds (e.g., a
+BlackRock‑managed active equity fund) with minimum investments around
+$5,000, the digitised onboarding process, and the broader push by
+multiple AMCs to launch similar products. Practical
+considerations—allocation sizing (5‑10 % initially), currency conversion
+costs, fund management fees (≈90 bps plus distribution charges), and the
+two‑tier tax implications for fund‑of‑fund structures—were outlined. The
+experts urged investors to start modestly, understand fees and tax, and
+use GIFT City as a gateway to own global companies and achieve
+diversified, long‑term wealth creation</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/fhUznkbqhBE"
+class="uri">https://youtu.be/fhUznkbqhBE</a> 19:00 (1549s) </em></p>
+</div>
+<div id="spicejet-posts-massive-losses-amid-operational-halt"
+class="section level2">
+<h2>SpiceJet Posts Massive Losses Amid Operational Halt</h2>
+<p><code>SPICEJET</code></p>
+<p>Crisis‑riddled SpiceJet reported a standalone net loss of
+₹704.61 crore for Q4 FY 2025‑26, turning a ₹324.87 crore profit from a
+year earlier. Full‑year losses deepened to ₹1,842.76 crore versus a
+modest ₹58 crore profit previously. Revenue fell to ₹1,273.50 crore in
+the quarter and ₹4,317 crore for the year. The airline blamed
+non‑operational aircraft, airspace bans due to West Asia tensions,
+soaring fuel prices and a weaker rupee. Cash‑flow strains forced
+deferment of payments to staff, vendors and lessors, with current
+liabilities exceeding assets by over ₹5,006 crore, raising serious
+going‑concern doubts. Auditors could not verify management’s
+going‑concern assessment. The carrier has raised ₹4,172 crore via equity
+warrants and shares in past years, suspended scheduled flights until
+Dec 10, and is seeking new investors while operating only about six
+aircraft</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/companies/spicejet-posts-705-crore-net-loss-in-march-quarter/article71783139.ece">thehindubusinessline.com</a>
+19:00</em></p>
+</div>
+<div id="aidriven-memory-shortage-the-next-bubble"
+class="section level2">
+<h2>AI‑Driven Memory Shortage: The Next Bubble</h2>
+<p>The article argues that the rapid rise in AI demand has created a
+severe shortage of DRAM and HBM memory chips, driving explosive price
+gains for companies like Micron and SanDisk. The market is highly
+concentrated, with Samsung, SK‑Hynix, and Micron controlling ~87% of
+DRAM, and SK‑Hynix dominating HBM. This concentration, combined with
+limited new capacity (factories take years to build) and geopolitical
+tensions over Chinese producers CXMT and YMTC, mirrors the conditions
+that led to the dot‑com and 2008 housing crashes: a compelling future
+narrative, massive capital inflows, and risk concentrated in a few
+unseen players. The article outlines three ways the scarcity could
+impact markets—through national indices, cost pressures on downstream
+manufacturers, and the typical supply‑demand cycle—and highlights that
+the bubble’s fate hinges on continued AI spending, financing, slow
+factory roll‑out, and US restrictions on Chinese chips versus potential
+price drops if Chinese supply expands</p>
+<p><em>NDTV: <a href="https://youtu.be/KZ_lfQsFQyA"
+class="uri">https://youtu.be/KZ_lfQsFQyA</a> 18:30 (613s) </em></p>
+</div>
+<div
+id="spicejet-faces-existential-crisis-as-fy26-loss-hits-1843-crore-and-auditor-flags-goingconcern-doubts"
+class="section level2">
+<h2>SpiceJet faces existential crisis as FY26 loss hits ₹1,843 crore and
+auditor flags going‑concern doubts</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.INDIGO.html">INDIGO</a>
+<code>SPICEJET</code> <code>TIMEX</code></p>
+<p>SpiceJet posted a massive FY26 loss of ₹1,842.8 crore, reversing a
+prior profit, with quarterly loss widening and revenue down 12.3%. An
+auditor issued a disclaimer of opinion, questioning the airline’s
+ability to continue operating due to deteriorating finances, liquidity
+strains and dependence of subsidiaries on the holding company. The
+carrier suspended all scheduled flights for six days to stabilize
+operations, while seeking to raise up to ₹55 billion through rights and
+preference shares and courting investors. Ongoing cash woes have led to
+delayed salaries, unpaid dues to airports, fuel suppliers and lessors,
+and a sharply reduced market share. The airline aims to resume scheduled
+services after the brief shutdown</p>
+<p><em><a
+href="https://www.livemint.com/companies/news/spicejet-posts-1-843-crore-fy26-loss-auditor-flags-doubts-over-airlines-survival-11796530628534.html">livemint.com</a>
+18:30</em></p>
+</div>
+<div
+id="prime-minister-modis-helicopter-ritual-at-tiruparankundrams-deepathoon"
+class="section level2">
+<h2>Prime Minister Modi’s Helicopter Ritual at Tiruparankundram’s
+Deepathoon</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TVVISION.html">TVVISION</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MOTILALOFS.html">MOTILALOFS</a></p>
+<p>A televised broadcast described PM Modi’s arrival in Madurai, where
+he oversaw flower petals being dropped from a helicopter onto the sacred
+Deepathoon at Tiruparankundram hill during the Karthigai Deepam
+festival. The segment recapped the longstanding legal dispute over
+lighting a lamp on the hill’s stone pillar, noting court rulings that
+affirmed the temple’s right to the practice. Guest expert Dushyant
+Sridhar explained the religious and cultural significance of Karthigai
+Deepam, the historic importance of Tiruparankundram among Murugan’s six
+abodes, and the broader Tamil literary and linguistic heritage tied to
+the site. The commentary also critiqued political and communal
+narratives surrounding the issue, emphasizing that the matter is
+fundamentally about religious tradition and temple rights rather than
+sectarian politics. The broadcast concluded with a promotional plug for
+CNBC TV18</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/wikgAppJ5ao"
+class="uri">https://youtu.be/wikgAppJ5ao</a> 17:24 (831s) </em></p>
+</div>
+<div
+id="elon-musk-promotes-x-moneys-postquantumready-features-amid-nsa-warning"
+class="section level2">
+<h2>Elon Musk Promotes X Money’s Post‑Quantum‑Ready Features Amid NSA
+Warning</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HEALTHX.html">HEALTHX</a></p>
+<p>Billionaire Elon Musk praised X’s new payment service “X Money,”
+calling it “awesome” and “secure.” X Money, launched in July for Premium
+subscribers, claims post‑quantum readiness by using TLS 1.3 with a
+hybrid X25519 + ML‑KEM‑768 key exchange and P‑384 certificates, aligning
+with interim NSA guidance. The hybrid exchange combines classic
+elliptic‑curve and lattice‑based cryptography, requiring both to be
+broken to expose session keys, but authentication still relies on
+conventional ECC signatures. The NSA recently urged national‑security
+systems to adopt post‑quantum cryptography, warning that adversaries are
+harvesting encrypted data for future decryption. Concurrently, AI firms
+Anthropic and OpenAI reported AI‑found weaknesses in older cryptographic
+algorithms, underscoring the urgency for stronger, quantum‑resistant
+encryption</p>
+<p><em><a
+href="https://www.livemint.com/companies/news/elon-musk-asks-x-users-to-use-x-money-says-service-is-post-quantum-ready-amid-nsa-s-advisory-details-11796527796066.html">livemint.com</a>
+17:24</em></p>
+</div>
+<div
+id="invest-telangana-global-summit-2026-vision-investment-targets-sustainability-plans"
+class="section level2">
+<h2>Invest Telangana Global Summit 2026: Vision, Investment Targets
+&amp; Sustainability Plans</h2>
+<p>In an interview, Special Chief Secretary Navin Mittal outlines the
+upcoming Invest Telangana Global Summit 2026, expecting 3,000 CXO
+delegates (including 500 from abroad) and marquee participants such as
+Airbus, Safran, OpenAI, and others. The state aims to surpass the
+5 lakh‑crore MOUs signed at the first summit, but emphasizes delivery
+over headline numbers. Telangana will showcase the Bharat Future City—a
+flagship hub for data centers (20 GW of expressed interest), industrial
+parks, and other projects—supported by 51 plug‑and‑play parks. Water
+sustainability will rely on recycled wastewater, while green power plans
+target an additional 20,000 MW of renewable capacity by 2035 to meet the
+data‑center demand. Mittal affirms confidence in achieving the state’s
+ambitious ₹3 trillion GDP goal by 2047, stressing that bold targets
+drive coordinated effort and growth</p>
+<p><em>NDTV: <a href="https://youtu.be/2TNW0vr_T-M"
+class="uri">https://youtu.be/2TNW0vr_T-M</a> 16:03 (491s) </em></p>
+</div>
+<div id="whitney-wolfe-herds-postacquisition-role-and-payout"
+class="section level2">
+<h2>Whitney Wolfe Herd’s Post‑Acquisition Role and Payout</h2>
+<p><code>AHL</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BCG.html">BCG</a></p>
+<p>After Bumble’s $1.3 billion sale to Ithaca Holdings, founder‑CEO
+Whitney Wolfe Herd will step down as CEO and become a board member of
+the new parent company, serving as a strategic advisor to Bumble for one
+year (without direct compensation, but with a budget equal to 10 % of
+Bumble’s marketing spend). She will receive a $5.7 million exit package,
+including $650 k severance, a $650 k target bonus, $4.375 million from
+fully‑vested RSUs (valued at $6.05 per share), and about $38 k of
+healthcare coverage. Additionally, an entity she controls will roll over
+$72.6 million in equity into Ithaca. The deal also imposes a three‑year
+non‑compete, non‑solicitation, and mutual non‑disparagement agreement.
+Co‑CEOs Ravi Gupta and John Hegeman will take over Bumble’s
+leadership</p>
+<p><em><a
+href="https://www.livemint.com/companies/people/what-will-bumble-ceo-whitney-wolfe-herd-get-after-1-3-billion-ithaca-deal-inside-her-5-7-million-exit-payout-11796523462009.html">livemint.com</a>
+16:03</em></p>
+</div>
+<div
+id="deadly-militant-attack-on-reko-diq-mine-leaves-8-dead-hostage-crisis"
+class="section level2">
+<h2>Deadly Militant Attack on Reko Diq Mine Leaves 8 Dead, Hostage
+Crisis</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BVCL.html">BVCL</a>
+<code>CMLL</code></p>
+<p>Militants from the Balochistan Liberation Front stormed the Barak
+Mining Reko‑Diq copper‑gold project in Balochistan, killing eight
+civilians—including an Australian and two South Africans—and a Pakistani
+soldier, while taking dozens hostage. Pakistani forces later killed all
+seven attackers and rescued many, evacuating over 1,000 employees. The
+incident sparked international concern, diplomatic tensions, and a
+suspension of operations by Barrick Mining, highlighting security risks
+for foreign investors in Pakistan’s mining sector</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/_U0StCsd4pg"
+class="uri">https://youtu.be/_U0StCsd4pg</a> 16:01 (196s) </em></p>
+</div>
+<div
+id="skilled-trades-outearn-entrylevel-engineers-amid-u.s.-labor-shortage"
+class="section level2">
+<h2>Skilled Trades Outearn Entry‑Level Engineers Amid U.S. Labor
+Shortage</h2>
+<p>SpaceX President Gwynne Shotwell highlighted that experienced
+tradespeople—welders, plumbers, electricians—are now earning higher
+salaries than entry‑level engineers, citing wages exceeding $120 k in
+aerospace and a 20% pay boost for workers on a data‑center project. The
+trend reflects a broader U.S. skilled‑labor shortage as baby‑boomers
+retire, with industry leaders like JPMorgan’s Jamie Dimon and Ford’s
+Jim Farley warning of millions of unfilled trades jobs by 2030,
+potentially costing up to $1 trillion annually. This shift underscores
+the growing value of practical, specialized skills over traditional
+engineering entry‑level roles</p>
+<p><em><a
+href="https://www.livemint.com/companies/news/skilled-tradespeople-vs-engineers-spacex-president-says-specialised-workers-earning-more-as-us-faces-labour-shortage-11796523757681.html">livemint.com</a>
+16:01</em></p>
+</div>
+<div
+id="gagan-narang-becomes-ioa-president-unopposed-succeeding-pt-usha"
+class="section level2">
+<h2>Gagan Narang Becomes IOA President Unopposed, Succeeding
+PT Usha</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TVVISION.html">TVVISION</a></p>
+<p>Olympic shooter Gagan Narang has been elected without opposition as
+the new President of the Indian Olympic Association, taking over from
+former athlete PT Usha. The news was announced on CNBC TV 18,
+accompanied by upbeat music and a thank‑you message to viewers,
+encouraging them to follow the channel on social media for more
+updates</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/P4iHOsdEbTs"
+class="uri">https://youtu.be/P4iHOsdEbTs</a> 14:59 (198s) </em></p>
+</div>
+<div
+id="sherritt-secures-c50-million-emergency-financing-amid-cuba-sanctions"
+class="section level2">
+<h2>Sherritt Secures C$50 Million Emergency Financing Amid Cuba
+Sanctions</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.5PAISA.html">5PAISA</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.DELTACORP.html">DELTACORP</a></p>
+<p>Sherritt International Corp. reached a deal with creditors to raise
+roughly C$50 million through the issuance of secured notes at a
+discount, offering a 12‑13% interest rate and equity warrants to
+backstop the financing. The cash will help the company navigate a
+liquidity crunch caused by U.S. sanctions on its Cuban Moa nickel‑cobalt
+joint venture, cover missed interest payments, and potentially restart
+Moa operations. The transaction, backed by Kyma Capital and other
+creditors, also brings new board appointments and is slated to close
+around Dec. 14, pending approvals</p>
+<p><em><a
+href="https://www.livemint.com/companies/sherritt-gets-c-50-million-lifeline-to-survive-cuba-sanctions-11796499381573.html">livemint.com</a>
+14:59</em></p>
+</div>
+<div id="christmas-lights-in-bethlehem-cnbc-promo"
+class="section level2">
+<h2>Christmas Lights in Bethlehem &amp; CNBC Promo</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TVVISION.html">TVVISION</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MOTILALOFS.html">MOTILALOFS</a></p>
+<p>The video showcases a dazzlingly illuminated Christmas tree in
+Bethlehem, set to festive music, followed by a series of CNBC TV 18
+promotional messages highlighting its 25‑year legacy, market insights,
+and invitation to follow their digital platforms</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/FVb15ywnmvg"
+class="uri">https://youtu.be/FVb15ywnmvg</a> 14:36 (192s) </em></p>
+</div>
+<div id="britains-stance-on-russia-and-regional-conflicts"
+class="section level2">
+<h2>Britain’s Stance on Russia and Regional Conflicts</h2>
+<p><code>TV18BRDCST</code></p>
+<p>MI6 chief Blaise Metreweli emphasizes that the UK has no intention or
+plan to seek a strategic defeat of Russia and seeks a just, sustainable
+peace, while continuing support for Ukraine. He warns against
+misunderstandings about Britain’s intent, cites Iran’s expanded missile
+and drone attacks—including cooperation with Russia—and the resulting
+threats to global shipping. Metreweli calls for diplomatic solutions to
+restore navigation freedoms, curb Iran’s nuclear ambitions, and achieve
+lasting peace, while noting the UK’s ongoing efforts to disrupt Iranian
+proxy operations in Europe</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/H7cG01chn2I"
+class="uri">https://youtu.be/H7cG01chn2I</a> 14:22 (243s) </em></p>
+</div>
+<div
+id="vinfast-vf5-review-compact-ev-crossover-targeting-the-nexon-ev-market"
+class="section level2">
+<h2>VinFast VF5 Review – Compact EV Crossover Targeting the Nexon EV
+Market</h2>
+<p>Overdrive’s quick test drive highlights the VF5’s 43 kWh battery
+(claimed 370 km, real‑world 315 km) and 98 PS output, smooth but
+lightweight steering, and comfortable turning radius. The cabin is
+minimalistic with a 10‑inch infotainment screen controlling most
+functions, flat floor, modest rear headroom, and limited rear charging
+ports. Exterior updates add chrome accents, 17‑inch wheels, 178 mm
+ground clearance, and a 360° camera. Practical interior space includes a
+335 L boot, but taller occupants may feel cramped. Overall, the VF5
+offers decent ride quality and practicality at an expected sub‑₹15 lakh
+price, aiming to undercut Tata’s Nexon EV in India</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/lQFeD34m5oY"
+class="uri">https://youtu.be/lQFeD34m5oY</a> 14:00 (484s) </em></p>
+</div>
+<div id="putin-attends-launch-of-new-russian-nuclear-icebreaker"
+class="section level2">
+<h2>Putin Attends Launch of New Russian Nuclear Icebreaker</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.COCHINSHIP.html">COCHINSHIP</a>
+<code>MCDOWELL-N</code></p>
+<p>Russian President Vladimir Putin attended the ceremony marking the
+launch of the nuclear‑powered icebreaker Leningrad, highlighting
+Russia’s expanding Arctic fleet and its commitment to advanced maritime
+capabilities</p>
+<p><em>NDTV: <a href="https://youtu.be/91Y_PHz9Xrs"
+class="uri">https://youtu.be/91Y_PHz9Xrs</a> 13:43 (191s) </em></p>
+</div>
+<div id="pm-modis-tamil-nadu-visit-and-cnbc-tv18-promo"
+class="section level2">
+<h2>PM Modi’s Tamil Nadu Visit and CNBC TV18 Promo</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TVVISION.html">TVVISION</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MOTILALOFS.html">MOTILALOFS</a></p>
+<p>The clip references Prime Minister Narendra Modi’s visit to
+Tamil Nadu, highlighting tight security at the Tirupparankundram Temple
+in Madurai. It is interspersed with background chatter and upbeat music,
+followed by a CNBC TV 18 advertisement promoting its market‑focused
+programming, encouraging viewers to follow the channel for investment
+insights, strategies, and live analysis</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/bJR72-0k_ck"
+class="uri">https://youtu.be/bJR72-0k_ck</a> 13:35 (254s) </em></p>
+</div>
+<div id="jsw-motors-launches-the-combat-plugin-hybrid-suv"
+class="section level2">
+<h2>JSW Motors Launches the Combat Plug‑in Hybrid SUV</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.JSWCEMENT.html">JSWCEMENT</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BCG.html">BCG</a></p>
+<p>JSW Motors debuts its first vehicle, the Combat, a rugged‑styled
+plug‑in hybrid SUV priced at ₹41 lakh. Based on the Jetta T2 platform,
+it blends Chinese‑sourced components with increasing Indian
+localisation. Highlights include a 1.5 L turbo‑petrol engine paired with
+an 18.4 kWh battery delivering ~89 km electric‑only range, a total
+claimed range of over 1,100 km, 360 PS, 599 Nm, and 0‑100 km/h in 9.5 s.
+The SUV features a boxy, off‑road‑ready exterior, 20‑inch wheels, DC
+fast‑charging, a 15.6‑inch infotainment screen, premium interior
+finishes, a crystal shifter, and ample cabin space with 2,800 mm
+wheelbase. JSW emphasises the model’s role in advancing India’s
+self‑reliant EV ecosystem despite reliance on Chinese technology</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/sP5VBx7acH4"
+class="uri">https://youtu.be/sP5VBx7acH4</a> 13:00 (444s) </em></p>
+</div>
+<div id="madeinindia-honda-alpha-ev-debuts-globally"
+class="section level2">
+<h2>Made‑In‑India Honda Alpha EV Debuts Globally</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HONDAPOWER.html">HONDAPOWER</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.JSWCEMENT.html">JSWCEMENT</a></p>
+<p>Honda’s first electric SUV, built in India for worldwide markets
+(except the US), launches with a 51.3 kWh battery delivering 502 km
+range and AC/DC fast‑charging. Prices start at ₹10.89 L
+(battery‑as‑a‑service) or ₹18.99‑₹20.99 L (owned battery), with a
+subscription fee of ₹3.89 L. The Alpha features a bold front fascia,
+distinctive rear U‑shaped LED strip, a long wheelbase, flat floor,
+leather‑trimmed cabin, 10.25‑inch digital instrument cluster, 12.9‑inch
+gesture‑controlled infotainment, wireless charging, ventilated front
+seats, and a 548‑litre (expandable to 1,120 L) boot. It offers 62+
+connected services via Honda Connect, access to 48,000 charging points
+across 35+ providers, a 10‑year battery warranty transferable to future
+owners, a buy‑back scheme (up to 70 % of original value), and new
+flexible financing options. The vehicle’s design receives mixed
+feedback, especially on window lines and rear‑passenger visibility, but
+overall positions Honda for a strong EV entry in the Indian and global
+markets</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/X7EhQyZ0N0E"
+class="uri">https://youtu.be/X7EhQyZ0N0E</a> 12:00 (370s) </em></p>
+</div>
+<div id="coaching-controversy-sparks-former-captains-outrage"
+class="section level2">
+<h2>Coaching Controversy Sparks Former Captains’ Outrage</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TVVISION.html">TVVISION</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MOTILALOFS.html">MOTILALOFS</a></p>
+<p>Head coach Kotham Ghamir’s remarks about team selection and criticism
+of former great Saniba have drawn sharp rebuke from ex‑captains
+Kapil Dev and Mohammad Azharuddin, who accuse him of crossing the line
+and demeaning cricket legends. Both demand BCCI intervention as the
+Indian side faces scrutiny after a drawn Test series with New Zealand,
+with the coach defending his right to question decisions but insisting
+his intentions remain pure and focused on fielding the best XI</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/XWmKWDYoVgA"
+class="uri">https://youtu.be/XWmKWDYoVgA</a> 10:57 (218s) </em></p>
+</div>
+<div
+id="tributes-to-warren-buffett-reflections-from-indian-investing-legends"
+class="section level2">
+<h2>Tributes to Warren Buffett: Reflections from Indian Investing
+Legends</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.INFY.html">INFY</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.AFSL.html">AFSL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BCG.html">BCG</a></p>
+<p><strong>Summary:</strong><br />
+Warren Buffett’s death at 96 prompted a heartfelt tribute on CNBC TV18,
+featuring Indian investors Ramdiyogarwal, Ramesh Damani, and
+Vallabh Bansali. They recalled first learning about Buffett in the 1990s
+and described how his writings—especially the 2007 “Great, Good,
+Gruesome” letter—reshaped their investment philosophy. Key lessons
+highlighted were the focus on return on equity, a concentrated
+portfolio, the power of compounding, and the importance of temperament
+(being fearful when others are greedy and vice‑versa). Ramdiyogarwal
+recounted trimming his holdings from 225 to 15 stocks, which doubled his
+portfolio, while Damani emphasized Buffett’s belief that investing is
+simple but not easy, and that long‑term compounding is often
+misunderstood. Bansali stressed Buffett’s broader life
+principles—contentment, using money as a tool, and integrating business
+understanding with investing. All agreed that Buffett’s legacy has
+profoundly influenced a generation of Indian investors, fostering a
+culture of patient, value‑focused investing, even if replicating his
+success remains challenging. The discussion concluded that Buffett’s
+teachings—freely available through his letters and interviews—will
+continue to guide investors for years to come.</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/A-vYPyveHSI"
+class="uri">https://youtu.be/A-vYPyveHSI</a> 09:00 (1635s) </em></p>
+</div>
+
+&nbsp;
+&nbsp;
+<hr />
+<p style="text-align: center;">Copyright &copy; 2023 SAS Data Analytics Pvt. Ltd. All rights reserved.</p>
+<p style="text-align: center;"><a href="https://github.com/stockviz/reports/issues">&#x1F41E;</a></p>
+
+
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

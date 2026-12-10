@@ -1,0 +1,2306 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+
+
+<title>Daily Media Digest</title>
+
+<script src="rmdlib/header-attrs-2.30/header-attrs.js"></script>
+<script src="rmdlib/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="rmdlib/bootstrap-3.3.5/css/flatly.min.css" rel="stylesheet" />
+<script src="rmdlib/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="rmdlib/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="rmdlib/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="rmdlib/navigation-1.1/tabsets.js"></script>
+<link href="rmdlib/font-awesome-6.4.0/css/all.min.css" rel="stylesheet" />
+<link href="rmdlib/font-awesome-6.4.0/css/v4-shims.min.css" rel="stylesheet" />
+<meta name="description" content="StockViz Dashboard Predicton Markets - Kalshi and Polymarket" />
+<meta property="og:image" content="https://avatars3.githubusercontent.com/u/21966469?s=400&v=4" />
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+
+
+
+
+
+
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+
+
+<div class="navbar navbar-inverse  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">StockViz</a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-globe"></span>
+     
+    Macro
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="https://stockviz.github.io/reports01/macro/rp-bnd.html">Fixed Income</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/macro/rp-cur.html">Currencies</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/macro/rp-cmdy.html">Commodities</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-arrows-v"></span>
+     
+    52w H&amp;L
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/52wk-IN.html">India</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/52wk-US.html">US</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-rocket"></span>
+     
+    ATH
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/ath-IN.html">India</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/ath-US.html">US</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-magnet"></span>
+     
+    Drawdowns
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/drawdowns-IN.html">India</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/drawdowns-US.html">US</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-train"></span>
+     
+    Streaks
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/streaks-IN.html">India</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/streaks-US.html">US</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-hand-pointer-o"></span>
+     
+    Indian Indices
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="https://stockviz.github.io/reports01/index/rp-risk.html">Performance Metrics</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/index/rp-IN.html">Index Changes</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/index/rp-MKT-CAP.html">Classification Changes</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/index/rp-industry.html">Industry Metrics</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/index/rp-syn.html">Synthetic Indices</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/index/rp-vol-NIFTY.html">NIFTY Volatility</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/index/rp-valuations.html">Valuations</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/results-IN.html">Result Dates</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports02/eq-in/rp-margin.html">Margin Report</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-shopping-bag"></span>
+     
+    Funds
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="https://stockviz.github.io/reports03/mf/rp-IN.html">Indian Mutual Funds</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports03/pms/rp-IN.html">Indian PMS</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports02/etf-us/rp-risk.html">US ETFs</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports02/etf-us/rp-sector.html">US Sector ETFs</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports02/etf-us/rp-country.html">Country $ ETFs</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-percent"></span>
+     
+    Fama-French
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="https://stockviz.github.io/reports02/etf-us/rp-fama-french-industry.html">Industry</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports02/etf-us/rp-fama-french-factors.html">Factors</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports02/etf-us/rp-fama-french-regression.html">Regressions</a>
+    </li>
+  </ul>
+</li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        <li>
+  <a href="https://stockviz.biz">
+    <span class="fa fa-home"></span>
+     
+  </a>
+</li>
+<li>
+  <a href="https://stockviz.substack.com">
+    <span class="fa fa-envelope-o"></span>
+     
+  </a>
+</li>
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+
+
+<h1 class="title toc-ignore">Daily Media Digest</h1>
+<h3 class="subtitle">2026-11-29</h3>
+
+</div>
+
+<div id="TOC">
+<ul>
+<li><a
+href="#welspun-groups-aggressive-growth-roadmap-and-strategic-priorities"
+id="toc-welspun-groups-aggressive-growth-roadmap-and-strategic-priorities">Welspun
+Group’s Aggressive Growth Roadmap and Strategic Priorities</a></li>
+<li><a
+href="#adanis-ambitious-push-into-nuclear-power-aerospace-and-infrastructure"
+id="toc-adanis-ambitious-push-into-nuclear-power-aerospace-and-infrastructure">Adani’s
+Ambitious Push into Nuclear Power, Aerospace and Infrastructure</a></li>
+<li><a
+href="#tvs-family-feud-venu-srinivasans-legal-response-to-lakshmi-venus-partition-notice"
+id="toc-tvs-family-feud-venu-srinivasans-legal-response-to-lakshmi-venus-partition-notice">TVS
+Family Feud: Venu Srinivasan’s Legal Response to Lakshmi Venu’s
+Partition Notice</a></li>
+<li><a
+href="#adani-groups-expansion-blueprint-executiondriven-growth-and-diversification"
+id="toc-adani-groups-expansion-blueprint-executiondriven-growth-and-diversification">Adani
+Group’s Expansion Blueprint: Execution‑Driven Growth and
+Diversification</a></li>
+<li><a
+href="#tata-steel-ceo-responds-to-market-backlash-over-apl-apollotaurus-deal"
+id="toc-tata-steel-ceo-responds-to-market-backlash-over-apl-apollotaurus-deal">Tata
+Steel CEO Responds to Market Backlash Over APL Apollo–Taurus
+Deal</a></li>
+<li><a href="#bat-to-exit-itc-hotels-stake-via-block-deal"
+id="toc-bat-to-exit-itc-hotels-stake-via-block-deal">BAT to Exit ITC
+Hotels Stake via Block Deal</a></li>
+<li><a href="#trumps-tariff-playbook-indias-strategic-choices"
+id="toc-trumps-tariff-playbook-indias-strategic-choices">Trump’s Tariff
+Playbook: India’s Strategic Choices</a></li>
+<li><a
+href="#tata-steel-faces-shareholder-backlash-over-apl-apollo-deal"
+id="toc-tata-steel-faces-shareholder-backlash-over-apl-apollo-deal">Tata
+Steel Faces Shareholder Backlash Over APL Apollo Deal</a></li>
+<li><a href="#roborts-hybrid-physiotherapy-platform"
+id="toc-roborts-hybrid-physiotherapy-platform">Roborts’ Hybrid
+Physiotherapy Platform</a></li>
+<li><a
+href="#tata-steel-board-to-review-stakeholder-feedback-on-apl-apollo-deal"
+id="toc-tata-steel-board-to-review-stakeholder-feedback-on-apl-apollo-deal">Tata
+Steel Board to Review Stakeholder Feedback on APL Apollo Deal</a></li>
+<li><a
+href="#mg-hector-tomahawk-phev-road-test-triumph-bonneville-t40-review"
+id="toc-mg-hector-tomahawk-phev-road-test-triumph-bonneville-t40-review">MG
+Hector Tomahawk PHEV Road Test &amp; Triumph Bonneville T40
+Review</a></li>
+<li><a
+href="#tata-steel-board-to-review-shareholder-feedback-on-apl-apollo-deal"
+id="toc-tata-steel-board-to-review-shareholder-feedback-on-apl-apollo-deal">Tata
+Steel Board to Review Shareholder Feedback on APL Apollo Deal</a></li>
+<li><a href="#honduras-bus-crash-claims-nine-lives-injures-28"
+id="toc-honduras-bus-crash-claims-nine-lives-injures-28">Honduras Bus
+Crash Claims Nine Lives, Injures 28</a></li>
+<li><a
+href="#tata-sons-board-meeting-critical-decisions-on-ipo-leadership-and-trust-disputes"
+id="toc-tata-sons-board-meeting-critical-decisions-on-ipo-leadership-and-trust-disputes">Tata
+Sons Board Meeting: Critical Decisions on IPO, Leadership, and Trust
+Disputes</a></li>
+<li><a
+href="#pm-modi-reaffirms-commitment-to-womens-empowerment-ahead-of-delimitation-bill"
+id="toc-pm-modi-reaffirms-commitment-to-womens-empowerment-ahead-of-delimitation-bill">PM
+Modi Reaffirms Commitment to Women’s Empowerment Ahead of Delimitation
+Bill</a></li>
+<li><a
+href="#louis-vuitton-plans-china-leadership-change-amid-sales-slump"
+id="toc-louis-vuitton-plans-china-leadership-change-amid-sales-slump">Louis
+Vuitton Plans China Leadership Change Amid Sales Slump</a></li>
+<li><a
+href="#amit-shah-hails-lighting-of-historic-karthigai-deepam-at-deepathon-amid-political-tussle"
+id="toc-amit-shah-hails-lighting-of-historic-karthigai-deepam-at-deepathon-amid-political-tussle">Amit
+Shah hails lighting of historic Karthigai Deepam at Deepathon amid
+political tussle</a></li>
+<li><a
+href="#sp-group-presses-tata-sons-for-share-buyback-over-capitalreduction-plan"
+id="toc-sp-group-presses-tata-sons-for-share-buyback-over-capitalreduction-plan">SP
+Group Presses Tata Sons for Share Buyback Over Capital‑Reduction
+Plan</a></li>
+<li><a
+href="#los-angeles-magnitude-5.0-quake-forces-delta-flights-to-abort-landing"
+id="toc-los-angeles-magnitude-5.0-quake-forces-delta-flights-to-abort-landing">Los
+Angeles Magnitude 5.0 Quake Forces Delta Flights to Abort
+Landing</a></li>
+<li><a
+href="#steady-fmcg-demand-in-h1-amid-inflationary-pressures-and-weather-risks"
+id="toc-steady-fmcg-demand-in-h1-amid-inflationary-pressures-and-weather-risks">Steady
+FMCG Demand in H1 Amid Inflationary Pressures and Weather Risks</a></li>
+<li><a
+href="#gold-silver-market-volatility-insights-from-exgjepc-chairman"
+id="toc-gold-silver-market-volatility-insights-from-exgjepc-chairman">Gold
+&amp; Silver Market Volatility: Insights from Ex‑GJEPC Chairman</a></li>
+<li><a href="#cars24s-ai-spinout-seeks-520-million-funding"
+id="toc-cars24s-ai-spinout-seeks-520-million-funding">Cars24’s AI
+Spin‑out Seeks $5‑20 Million Funding</a></li>
+<li><a href="#nume-care-endtoend-womens-health-platform-in-india"
+id="toc-nume-care-endtoend-womens-health-platform-in-india">NuMe Care:
+End‑to‑End Women’s Health Platform in India</a></li>
+<li><a
+href="#tata-sons-board-to-approve-air-india-funding-and-ipo-plans"
+id="toc-tata-sons-board-to-approve-air-india-funding-and-ipo-plans">Tata
+Sons Board to Approve Air India Funding and IPO Plans</a></li>
+<li><a
+href="#leadership-language-nestle-md-suresh-narayanan-on-why-classic-hierarchies-are-dead-and-the-power-of-transparency"
+id="toc-leadership-language-nestle-md-suresh-narayanan-on-why-classic-hierarchies-are-dead-and-the-power-of-transparency">Leadership
+Language: Nestle MD Suresh Narayanan on Why Classic Hierarchies Are Dead
+and the Power of Transparency</a></li>
+<li><a
+href="#indias-sustainable-aviation-fuel-push-could-unlock-7580-billion-in-investments-by-2040"
+id="toc-indias-sustainable-aviation-fuel-push-could-unlock-7580-billion-in-investments-by-2040">India’s
+Sustainable Aviation Fuel Push Could Unlock $75‑80 Billion in
+Investments by 2040</a></li>
+<li><a href="#financial-planning-for-dink-sink-and-duke-households"
+id="toc-financial-planning-for-dink-sink-and-duke-households">Financial
+Planning for DINK, SINK, and DUKE Households</a></li>
+<li><a href="#ratnaveer-precision-targets-32-revenue-growth-by-fy27"
+id="toc-ratnaveer-precision-targets-32-revenue-growth-by-fy27">Ratnaveer
+Precision Targets 32% Revenue Growth by FY27</a></li>
+<li><a href="#mg-hector-tomahawk-phev-1000-km-roadtrip-review"
+id="toc-mg-hector-tomahawk-phev-1000-km-roadtrip-review">MG Hector
+Tomahawk PHEV 1,000 km Road‑Trip Review</a></li>
+<li><a
+href="#greaves-electric-eyes-capacity-boost-as-ampere-sales-surge"
+id="toc-greaves-electric-eyes-capacity-boost-as-ampere-sales-surge">Greaves
+Electric eyes capacity boost as Ampere sales surge</a></li>
+<li><a
+href="#market-masters-with-utpal-nipah-seth-equity-rally-credit-growth-and-debt-market-challenges"
+id="toc-market-masters-with-utpal-nipah-seth-equity-rally-credit-growth-and-debt-market-challenges">Market
+Masters with Utpal &amp; Nipah Seth: Equity Rally, Credit Growth, and
+Debt Market Challenges</a></li>
+<li><a
+href="#tata-sons-board-meeting-to-decide-on-listing-and-leadership-amidst-noel-tatas-dissent"
+id="toc-tata-sons-board-meeting-to-decide-on-listing-and-leadership-amidst-noel-tatas-dissent">Tata
+Sons Board Meeting to Decide on Listing and Leadership Amidst Noel
+Tata’s Dissent</a></li>
+<li><a
+href="#active-vs-passive-funds-tactical-allocation-in-a-reviving-indian-market"
+id="toc-active-vs-passive-funds-tactical-allocation-in-a-reviving-indian-market">Active
+vs Passive Funds: Tactical Allocation in a Reviving Indian
+Market</a></li>
+<li><a href="#ntpc-plans-4.8-gw-new-thermal-capacity"
+id="toc-ntpc-plans-4.8-gw-new-thermal-capacity">NTPC Plans 4.8 GW New
+Thermal Capacity</a></li>
+<li><a
+href="#amazon-tops-fortune-500-as-bezos-bankruptcy-warning-resurfaces"
+id="toc-amazon-tops-fortune-500-as-bezos-bankruptcy-warning-resurfaces">Amazon
+Tops Fortune 500 as Bezos’ Bankruptcy Warning Resurfaces</a></li>
+<li><a
+href="#volkswagen-faces-10000-crore-tax-battle-what-is-case-why-has-india-rejected-its-mercedes-bmw-comparison"
+id="toc-volkswagen-faces-10000-crore-tax-battle-what-is-case-why-has-india-rejected-its-mercedes-bmw-comparison">Volkswagen
+faces ₹10,000-crore tax battle: What is case? Why has India rejected its
+Mercedes, BMW comparison?</a></li>
+<li><a
+href="#fancode-explores-overseas-expansion-via-acquisitions-and-jvs-amid-parent-company-restructuring"
+id="toc-fancode-explores-overseas-expansion-via-acquisitions-and-jvs-amid-parent-company-restructuring">FanCode
+Explores Overseas Expansion via Acquisitions and JVs Amid Parent Company
+Restructuring</a></li>
+<li><a
+href="#lodha-developers-plans-over-rs-6000-crore-construction-spend-in-fy27"
+id="toc-lodha-developers-plans-over-rs-6000-crore-construction-spend-in-fy27">Lodha
+Developers Plans Over Rs 6,000 Crore Construction Spend in FY27</a></li>
+<li><a href="#lekha-wireless-targets-6g-deployment-by-2032"
+id="toc-lekha-wireless-targets-6g-deployment-by-2032">Lekha Wireless
+Targets 6G Deployment by 2032</a></li>
+<li><a href="#ntpc-plans-4.8-gw-thermal-expansion-tenders-by-h1-fy28"
+id="toc-ntpc-plans-4.8-gw-thermal-expansion-tenders-by-h1-fy28">NTPC
+Plans 4.8 GW Thermal Expansion; Tenders by H1 FY28</a></li>
+<li><a
+href="#hindustan-copper-aims-to-triple-output-to-120-lakh-tonnes-in-3-years"
+id="toc-hindustan-copper-aims-to-triple-output-to-120-lakh-tonnes-in-3-years">Hindustan
+Copper Aims to Triple Output to 120 Lakh Tonnes in 3 Years</a></li>
+<li><a
+href="#indian-cement-industry-forecasts-7-8-h2-fy27-growth-amidst-infrastructure-and-housing-demand"
+id="toc-indian-cement-industry-forecasts-7-8-h2-fy27-growth-amidst-infrastructure-and-housing-demand">Indian
+Cement Industry Forecasts 7-8% H2 FY27 Growth Amidst Infrastructure and
+Housing Demand</a></li>
+<li><a
+href="#ikea-plans-to-double-indian-production-and-expand-furniture-manufacturing-over-next-five-years"
+id="toc-ikea-plans-to-double-indian-production-and-expand-furniture-manufacturing-over-next-five-years">IKEA
+Plans to Double Indian Production and Expand Furniture Manufacturing
+Over Next Five Years</a></li>
+<li><a
+href="#vedanta-resources-posts-nearfourfold-profit-surge-in-h1-fy27"
+id="toc-vedanta-resources-posts-nearfourfold-profit-surge-in-h1-fy27">Vedanta
+Resources Posts Near‑Fourfold Profit Surge in H1 FY27</a></li>
+<li><a href="#andrej-karpathys-aigenerated-civilizationstyle-us-map"
+id="toc-andrej-karpathys-aigenerated-civilizationstyle-us-map">Andre​j
+Karpathy’s AI‑Generated Civilization‑Style US Map</a></li>
+<li><a href="#bat-to-exit-itc-hotels-stake-in-246-million-block-deal"
+id="toc-bat-to-exit-itc-hotels-stake-in-246-million-block-deal">BAT to
+Exit ITC Hotels Stake in $246 Million Block Deal</a></li>
+<li><a
+href="#jai-raj-ispat-to-expand-kurnool-steel-plant-with-3378-crore-investment"
+id="toc-jai-raj-ispat-to-expand-kurnool-steel-plant-with-3378-crore-investment">Jai Raj Ispat
+to Expand Kurnool Steel Plant with ₹3,378 crore Investment</a></li>
+<li><a href="#top-5-luxury-watch-releases-of-november-2026"
+id="toc-top-5-luxury-watch-releases-of-november-2026">Top 5 Luxury Watch
+Releases of November 2026</a></li>
+<li><a
+href="#jsx-dulux-fined-rs-5.8-lakh-by-bse-and-nse-for-boardcomposition-breach"
+id="toc-jsx-dulux-fined-rs-5.8-lakh-by-bse-and-nse-for-boardcomposition-breach">JSX
+Dulux fined Rs 5.8 lakh by BSE and NSE for board‑composition
+breach</a></li>
+<li><a
+href="#india-accuses-volkswagen-of-misleading-claims-in-1.2-billion-tax-dispute"
+id="toc-india-accuses-volkswagen-of-misleading-claims-in-1.2-billion-tax-dispute">India
+Accuses Volkswagen of Misleading Claims in $1.2 Billion Tax
+Dispute</a></li>
+<li><a href="#india-challenges-vws-lowtariff-import-claims"
+id="toc-india-challenges-vws-lowtariff-import-claims">India challenges
+VW’s low‑tariff import claims</a></li>
+<li><a
+href="#itc-eyes-smarter-sourcing-and-cost-efficiencies-amid-inflation-concerns"
+id="toc-itc-eyes-smarter-sourcing-and-cost-efficiencies-amid-inflation-concerns">ITC
+Eyes Smarter Sourcing and Cost Efficiencies Amid Inflation
+Concerns</a></li>
+<li><a
+href="#bajaj-auto-wage-talks-stall-chakan-workers-producing-pulsar-avenger-motorcycles-warn-of-escalation"
+id="toc-bajaj-auto-wage-talks-stall-chakan-workers-producing-pulsar-avenger-motorcycles-warn-of-escalation">Bajaj
+Auto wage talks stall; Chakan workers producing Pulsar, Avenger
+motorcycles warn of escalation</a></li>
+<li><a
+href="#indias-podcast-landscape-youtube-leads-reach-regional-apps-drive-daily-engagement"
+id="toc-indias-podcast-landscape-youtube-leads-reach-regional-apps-drive-daily-engagement">India’s
+Podcast Landscape: YouTube Leads Reach, Regional Apps Drive Daily
+Engagement</a></li>
+<li><a
+href="#archer-hospitalitys-ambitious-expansion-plan-300-cr-revenue-750-keys-by-2031"
+id="toc-archer-hospitalitys-ambitious-expansion-plan-300-cr-revenue-750-keys-by-2031">Archer
+Hospitality’s Ambitious Expansion Plan: 300 Cr Revenue, 750 Keys by
+2031</a></li>
+<li><a
+href="#gail-seeks-5050-jv-partner-to-launch-5-mw-data-centre-in-haryana"
+id="toc-gail-seeks-5050-jv-partner-to-launch-5-mw-data-centre-in-haryana">GAIL
+Seeks 50:50 JV Partner to Launch 5 MW Data Centre in Haryana</a></li>
+<li><a
+href="#archer-hospitality-aims-for-rs-300-cr-revenue-and-750-keys-by-2031-with-rs-200-cr-expansion-plan"
+id="toc-archer-hospitality-aims-for-rs-300-cr-revenue-and-750-keys-by-2031-with-rs-200-cr-expansion-plan">Archer
+Hospitality Aims for Rs 300 cr Revenue and 750 Keys by 2031 with
+Rs 200 cr Expansion Plan</a></li>
+<li><a href="#sarvams-trillionparameter-model-costs-150200-million"
+id="toc-sarvams-trillionparameter-model-costs-150200-million">Sarvam’s
+Trillion‑Parameter Model Costs $150‑200 Million</a></li>
+<li><a
+href="#indias-russian-oil-imports-decline-as-refineries-shift-to-middle-east-and-diversify-sources"
+id="toc-indias-russian-oil-imports-decline-as-refineries-shift-to-middle-east-and-diversify-sources">India’s
+Russian Oil Imports Decline as Refineries Shift to Middle East and
+Diversify Sources</a></li>
+<li><a href="#starlink-used-by-iran-in-conflict-with-u.s"
+id="toc-starlink-used-by-iran-in-conflict-with-u.s">Starlink Used by
+Iran in Conflict with U.S</a></li>
+<li><a href="#tata-sons-pushes-ahead-with-ipo-amid-internal-dispute"
+id="toc-tata-sons-pushes-ahead-with-ipo-amid-internal-dispute">Tata Sons
+Pushes Ahead with IPO Amid Internal Dispute</a></li>
+<li><a
+href="#russian-vc-vitaly-bezrodnykh-holds-secret-billion-dollar-stake-in-tether"
+id="toc-russian-vc-vitaly-bezrodnykh-holds-secret-billion-dollar-stake-in-tether">Russian
+VC Vitaly Bezrodnykh Holds Secret Billion-Dollar Stake in
+Tether</a></li>
+<li><a
+href="#india-revamps-deepwater-oil-licensing-to-attract-foreign-investors-drops-revenueshare-bids"
+id="toc-india-revamps-deepwater-oil-licensing-to-attract-foreign-investors-drops-revenueshare-bids">India
+Revamps Deepwater Oil Licensing to Attract Foreign Investors, Drops
+Revenue‑Share Bids</a></li>
+<li><a
+href="#samsung-to-unveil-humanoid-robot-prototype-at-ces-in-january"
+id="toc-samsung-to-unveil-humanoid-robot-prototype-at-ces-in-january">Samsung
+to Unveil Humanoid Robot Prototype at CES in January</a></li>
+<li><a href="#mercor" id="toc-mercor">Mercor</a></li>
+<li><a href="#aliko-dangotes-mega-refinery-targets-africas-largest-ipo"
+id="toc-aliko-dangotes-mega-refinery-targets-africas-largest-ipo">Aliko Dangote’s
+Mega Refinery Targets Africa’s Largest IPO</a></li>
+<li><a href="#united-fidelity-bank-closure-and-fdic-takeover"
+id="toc-united-fidelity-bank-closure-and-fdic-takeover">United Fidelity
+Bank Closure and FDIC Takeover</a></li>
+<li><a
+href="#trump-backed-world-liberty-token-drops-50-amid-binance-auto-closure-and-legal-scrutiny"
+id="toc-trump-backed-world-liberty-token-drops-50-amid-binance-auto-closure-and-legal-scrutiny">Trump-backed
+World Liberty token drops 50% amid Binance auto-closure and legal
+scrutiny</a></li>
+<li><a
+href="#brazil-federal-police-arrest-former-banco-master-partner-over-credcesta-fraud"
+id="toc-brazil-federal-police-arrest-former-banco-master-partner-over-credcesta-fraud">Brazil
+Federal Police Arrest Former Banco Master Partner Over Credcesta
+Fraud</a></li>
+</ul>
+</div>
+
+<div
+id="welspun-groups-aggressive-growth-roadmap-and-strategic-priorities"
+class="section level2">
+<h2>Welspun Group’s Aggressive Growth Roadmap and Strategic
+Priorities</h2>
+<p><code>SINTEX</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.WELCORP.html">WELCORP</a></p>
+<p>The management outlined a 25% CAGR target across all units, backed by
+a ₹3,200 cr capex plan—₹1,600 cr for towel expansion and ₹1,600 cr for
+backward‑integration of yarn to boost margins. They expect EBITDA
+margins to rise to the high‑teens, aiming for revenues of ~₹15,000 cr
+and EBITDA of ₹2,000‑₹2,200 cr by FY‑29. A robust order book of roughly
+₹50,000 cr provides a long runway, while the pipe, water‑infra, and
+global textile businesses target market‑leader positions, especially
+with new FTAs opening 50‑plus countries. Sintex’s turnaround is
+progressing, and the B2C brand Syntax is expected to scale over the next
+2‑3 years, though a listing is not imminent. The group will stay focused
+on core listed businesses—textiles, pipes, infra, and specialty—while
+deeming non‑core areas like new‑energy as low priority. Overall, the
+firm aims to become the world leader in its segments, leveraging global
+expansion, vertical integration, and disciplined capital allocation</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/hpJC6Yc57CI"
+class="uri">https://youtu.be/hpJC6Yc57CI</a> 23:00 (1433s) </em></p>
+</div>
+<div
+id="adanis-ambitious-push-into-nuclear-power-aerospace-and-infrastructure"
+class="section level2">
+<h2>Adani’s Ambitious Push into Nuclear Power, Aerospace and
+Infrastructure</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BCG.html">BCG</a></p>
+<p>Gautam Adani disclosed that the group is evaluating five‑six nuclear
+projects across Gujarat, Rajasthan, Maharashtra and Madhya Pradesh,
+targeting over ₹2.5 lakh crore (≈$32 billion) and 10 GW of capacity by
+2035, pending the final SHANTI Act rules. Simultaneously, Adani plans a
+partnership with Brazil’s Embraer to build 140‑seat short‑haul aircraft
+at Dholera, Gujarat. The conglomerate expects to spend ₹12 lakh crore
+over the next five‑six years, having already invested ₹1.54 lakh crore
+last year and projecting ₹1.9‑2 lakh crore this year. Investment focus
+is shifting to eastern states (Bihar, UP, Jharkhand, West Bengal,
+Odisha) with over ₹1 lakh crore slated for Bihar’s power, transmission,
+roads, airport, smart metering and hospitals. Post‑Hindenburg, Adoni’s
+size has more than doubled, debt metrics have improved and most entities
+now carry sovereign‑level credit ratings. Future growth areas include
+AI, space and robotics</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/companies/adani-plans-25-lakh-cr-nuclear-investment-across-four-states/article71751814.ece">thehindubusinessline.com</a>
+23:00</em></p>
+</div>
+<div
+id="tvs-family-feud-venu-srinivasans-legal-response-to-lakshmi-venus-partition-notice"
+class="section level2">
+<h2>TVS Family Feud: Venu Srinivasan’s Legal Response to Lakshmi Venu’s
+Partition Notice</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TVSMOTOR.html">TVSMOTOR</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SUNCLAY.html">SUNCLAY</a></p>
+<p>In a CNBC‑TV18 interview, senior advocate Abhishek Manu Singhvi—also
+a Congress MP—defended Venu Srinivasan’s position against his daughter
+Lakshmi Venu’s partition notice. Singhvi asserted that three binding
+settlements (2017 HOF dissolution, 2020 family settlement, and a 2024
+demarcation) already divided the TVS group assets, allocating the auto
+business to the son and the tractor and ancillary businesses to the
+daughter. He emphasized that these agreements were documented, signed,
+and unchallenged for eight years, and that the HOF (joint family
+property) was legally dissolved, eliminating any claim of co‑parcenary
+ownership. Singhvi contended that the MOU of 2020 covered economic and
+management aspects, with valuations performed by professional valuers,
+and that the trust controlling Sundaram Clayton ultimately benefits
+Lakshmi’s son. He dismissed the notion of mediation, stating the “ship
+sailed” after the formal partitions, and warned that any further dispute
+would likely proceed to court</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/5bcNVguZdkc"
+class="uri">https://youtu.be/5bcNVguZdkc</a> 22:30 (1611s) </em></p>
+</div>
+<div
+id="adani-groups-expansion-blueprint-executiondriven-growth-and-diversification"
+class="section level2">
+<h2>Adani Group’s Expansion Blueprint: Execution‑Driven Growth and
+Diversification</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BCG.html">BCG</a></p>
+<p>Gautam Adani outlined the Group’s post‑Hindenburg evolution,
+highlighting doubled size, improved financial metrics and
+sovereign‑level credit ratings. The Group plans to invest
+over 2.5 lakh crore in nuclear power (targeting 10 GW by 2035), launch a
+140‑seat aircraft manufacturing plant in partnership with Embraer at
+Dholera, and spend 12 lakh crore in capex over the next five‑six years,
+including 1‑2 lakh crore annually. Focus is shifting to eastern and
+northern states—Bihar, Uttar Pradesh, Jharkhand, West Bengal,
+Odisha—alongside Tamil Nadu, Andhra Pradesh, Telangana and Kerala, with
+projects in power, transmission, roads, airports, smart metering and
+hospitals. The Group stresses execution as its USP, cites robust
+regulatory clearances after investigations, and mentions emerging
+interests in AI, robotics, space and defence. Family leadership involves
+the Adani brothers and the next generation, while political criticism
+from Rahul Gandhi is dismissed as partisan</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/companies/the-main-usp-of-the-adani-group-is-execution-gautam-adani/article71751477.ece">thehindubusinessline.com</a>
+22:30</em></p>
+</div>
+<div
+id="tata-steel-ceo-responds-to-market-backlash-over-apl-apollotaurus-deal"
+class="section level2">
+<h2>Tata Steel CEO Responds to Market Backlash Over APL Apollo–Taurus
+Deal</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SGFIN.html">SGFIN</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.APLAPOLLO.html">APLAPOLLO</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TATASTEEL.html">TATASTEEL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TARACHAND.html">TARACHAND</a></p>
+<p>The APL Apollo–Taurus merger was announced in two stages, triggering
+sharp criticism over the high valuation multiples, the Rs 28,000 crore
+debt load, the complex financing structure, and the perceived conflict
+of interest involving outgoing promoter Sanjay Gupta. Shareholders and
+analysts questioned why a simple asset‑for‑equity swap wasn’t used, the
+purpose of the Rs 18,000 crore recapitalisation, and whether the
+promoter could profit while the company commits to an unfavorable deal.
+In a televised interview, MD &amp; CEO TV Narendran defended the
+strategic logic—combining downstream assets to boost EBITDA and market
+share—but acknowledged the feedback on debt and minority‑shareholder
+concerns. He said Tata Steel will review the structure, explore possible
+re‑workings, and ensure any changes protect both Tata Steel and
+APL Apollo investors without abandoning the strategic intent. Narendran
+also clarified the sequencing of the announcements (regulatory timing)
+and reiterated that the MOU with Gupta’s new venture is separate and
+still under discussion. The deal remains on track, with no plan to
+abandon it, but Tata Steel is actively considering adjustments to
+address the concerns raised</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/SnobarO8bMc"
+class="uri">https://youtu.be/SnobarO8bMc</a> 22:00 (1323s) </em></p>
+</div>
+<div id="bat-to-exit-itc-hotels-stake-via-block-deal"
+class="section level2">
+<h2>BAT to Exit ITC Hotels Stake via Block Deal</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ITCHOTELS.html">ITCHOTELS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ITC.html">ITC</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.3MINDIA.html">3MINDIA</a>
+<code>GOLDENTOBC</code></p>
+<p>British American Tobacco plans to sell its remaining 6.28% stake in
+ITC Hotels through a block deal valued at about ₹2,288 crore, setting a
+floor price of ₹175 per share (5.2% below the closing price). Jefferies
+India is the sole bookrunner. BAT previously sold a 9% stake for over
+₹3,800 crore in December 2025, reducing its holding to the current
+level. ITC Ltd remains the largest shareholder with 39.85%. ITC Hotels
+reported a 52% YoY rise in Q2 net profit to ₹202.65 crore, with gross
+revenue up 25% to ₹1,047.72 crore, crossing the ₹1,100 crore
+consolidated income milestone. The sale aligns with BAT’s strategy to
+exit non‑core hospitality assets</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/companies/bat-to-sell-remaining-628-stake-in-itc-hotels-through-block-deal/article71758296.ece">thehindubusinessline.com</a>
+22:00</em></p>
+</div>
+<div id="trumps-tariff-playbook-indias-strategic-choices"
+class="section level2">
+<h2>Trump’s Tariff Playbook: India’s Strategic Choices</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.AVANTIFEED.html">AVANTIFEED</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.GOKEX.html">GOKEX</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.APEX.html">APEX</a></p>
+<p>The episode dissects the Trump administration’s proposal to impose a
+25% tariff on Indian imports, the prospect of lowering it to 17% through
+a pending US‑India trade agreement, and the broader implications for
+India. Analysts note that only about half of India’s $104 bn US‑bound
+exports are affected, so the tariff shift is unlikely to move market
+sentiment dramatically, leading to “tariff fatigue.” They discuss the
+legal backdrop of the 301 probe versus the earlier AIPA ruling, the
+difficulty of proving “structural overcapacity,” and the risk of the US
+demanding further concessions. Sectoral impacts appear modest, with
+textiles and chemicals seeing limited reaction, while firms like
+Gokaldas and Apex are already diversifying into Africa and the EU to
+hedge US risk. The consensus leans toward using the 17% offer as
+leverage rather than accepting it, stressing the need for
+predictability, legal clarity, and broader export diversification.
+Meanwhile, the upcoming India‑EU FTA and domestic policy factors
+(currency, corporate earnings, wage hikes) also shape the strategic
+calculus. The panel concludes that India should negotiate from a
+position of strength, avoid being pressured into a rushed deal, and
+continue building resilience across markets</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/VdbRhYoCA1Y"
+class="uri">https://youtu.be/VdbRhYoCA1Y</a> 20:00 (1670s) </em></p>
+</div>
+<div id="tata-steel-faces-shareholder-backlash-over-apl-apollo-deal"
+class="section level2">
+<h2>Tata Steel Faces Shareholder Backlash Over APL Apollo Deal</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TATASTEEL.html">TATASTEEL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.APLAPOLLO.html">APLAPOLLO</a></p>
+<p>Tata Steel’s board will meet on Dec 1 to consider revisions to its
+₹28,000 cr deal with APL Apollo, after minority shareholders and proxy
+advisors raised concerns about the transaction’s structure, debt
+allocation, and fairness. The company has also delayed its open‑offer
+deadline to Dec 8 to address these issues, while SEBI reviews the deal
+for investor protection</p>
+<p><em><a
+href="https://www.livemint.com/companies/news/tata-steel-board-to-weigh-changes-to-apl-apollo-deal-open-offer-extended-11795968567282.html">livemint.com</a>
+20:00</em></p>
+</div>
+<div id="roborts-hybrid-physiotherapy-platform" class="section level2">
+<h2>Roborts’ Hybrid Physiotherapy Platform</h2>
+<p>Venkat Khirat outlines Roborts’ hardware‑software solution—a
+sensor‑enabled “spot” device paired with orchestration software that
+digitizes physiotherapy prescriptions. The business model focuses on
+selling devices to clinics and offering B2B2C rentals for home use,
+enabling guided exercises in‑clinic and independent rehab at home. Data
+collected from sessions will feed an AI‑driven engine to prescribe
+progressive rehab protocols</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/xK1imblEVZA"
+class="uri">https://youtu.be/xK1imblEVZA</a> 19:15 (117s) </em></p>
+</div>
+<div
+id="tata-steel-board-to-review-stakeholder-feedback-on-apl-apollo-deal"
+class="section level2">
+<h2>Tata Steel Board to Review Stakeholder Feedback on APL Apollo
+Deal</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TATASTEEL.html">TATASTEEL</a></p>
+<p>Tata Steel’s board will meet on December 1 to assess feedback from
+investors and other stakeholders regarding its proposed acquisition of a
+26.38% stake in APL Apollo Tubes (≈₹15,511 crore) and the associated
+restructuring of its steel tubes and colour‑coated business. Management
+is evaluating concerns over the deal’s financial structure and debt
+impact and will consider proposals to address them. The company also
+received a SEBI extension to publish the Detailed Public Statement for
+the mandatory open offer by December 8, instead of the original
+December 1 deadline</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/companies/tata-steel-board-to-review-stakeholder-feedback-on-apl-apollo-deal-on-dec-1/article71758384.ece">thehindubusinessline.com</a>
+19:15</em></p>
+</div>
+<div
+id="mg-hector-tomahawk-phev-road-test-triumph-bonneville-t40-review"
+class="section level2">
+<h2>MG Hector Tomahawk PHEV Road Test &amp; Triumph Bonneville T40
+Review</h2>
+<p>The Overdrive episode tests the MG Hector Tomahawk plug‑in hybrid on
+a 1,000 km Delhi‑Ahmedabad trip, examining its dual‑mode powertrain,
+fuel‑electric range, driving dynamics, comfort, and practical features.
+The PHEV delivers smooth, refined performance with decent fuel economy
+(≈1.1 L/100 km in EV mode, ≈5.5 L/100 km on highway) and good overtaking
+ability, though sport mode drains the battery quickly. Cabin space is
+ample, but infotainment, blind‑spot camera UI, and climate‑control
+quirks fall short. Overall, it can rival diesel SUVs for long trips if
+charging is convenient, but the overall package needs refinement. The
+segment then shifts to the Triumph Bonneville T40 (and T4) – a
+retro‑styled 349 cc single‑cylinder bike with 29 PS, 31 Nm, TFT dash,
+ride‑by‑wire, multiple modes, and comfortable ergonomics. Weighing
+195 kg, it offers relaxed low‑mid‑range torque, good ride quality, and
+classic British charm, positioning it as a stylish, everyday motorcycle
+in the sub‑400 cc segment</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/d7D17G6Yt5A"
+class="uri">https://youtu.be/d7D17G6Yt5A</a> 17:30 (1279s) </em></p>
+</div>
+<div
+id="tata-steel-board-to-review-shareholder-feedback-on-apl-apollo-deal"
+class="section level2">
+<h2>Tata Steel Board to Review Shareholder Feedback on APL Apollo
+Deal</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TATASTEEL.html">TATASTEEL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.APLAPOLLO.html">APLAPOLLO</a></p>
+<p>The board will meet on Dec 1 to consider stakeholder reactions to its
+plan to acquire a 26.6% promoter stake in APL Apollo Tubes for
+Rs 15,510 cr and an additional 26% via open offer for Rs 16,756 cr. The
+proposal has drawn a lukewarm response from shareholders of both
+companies. Tata Steel is studying the feedback, seeking a SEBI extension
+for its detailed public statement, while SEBI’s chairman reaffirms
+priority on protecting minority shareholders</p>
+<p><em><a
+href="https://economictimes.indiatimes.com/industry/indl-goods/svs/steel/tata-steel-board-to-meet-on-december-1-to-discuss-shareholders-feedback-on-apl-apollo-deal/articleshow/136271638.cms">economictimes.indiatimes.com</a>
+17:30</em></p>
+</div>
+<div id="honduras-bus-crash-claims-nine-lives-injures-28"
+class="section level2">
+<h2>Honduras Bus Crash Claims Nine Lives, Injures 28</h2>
+<p>A passenger bus traveling from Tegucigalpa to La Esperanza plunged
+into a ravine on the winding CA5 highway after colliding with a pickup
+truck, killing nine (including the driver) and injuring 28. The accident
+occurred on November 28 near Cuesta de la Virgen in Comayagua. Rescue
+crews used heavy machinery to extract victims; the injured were taken to
+hospitals in Comayagua and Tegucigalpa while authorities launch an
+investigation</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/S8rD4lPylGE"
+class="uri">https://youtu.be/S8rD4lPylGE</a> 17:14 (188s) </em></p>
+</div>
+<div
+id="tata-sons-board-meeting-critical-decisions-on-ipo-leadership-and-trust-disputes"
+class="section level2">
+<h2>Tata Sons Board Meeting: Critical Decisions on IPO, Leadership, and
+Trust Disputes</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.NSIL.html">NSIL</a></p>
+<p>The November 30 Tata Sons board meeting is pivotal for resolving key
+issues including the mandatory stock market listing driven by RBI
+regulations, the reappointment of chairman N. Chandrasekaran, and a
+potential ₹25,000 crore liquidity arrangement for the Shapoorji Pallonji
+Group. The agenda also addresses the ongoing legal dispute between Tata
+Trusts and management over voting rights, with implications for
+corporate governance and future capital allocation across group
+companies like Air India and Agratas</p>
+<p><em><a
+href="https://www.livemint.com/companies/news/tata-sons-board-meeting-why-nov-30-matters-for-n-chandrasekaran-noel-tata-and-every-shareholder-top-discussion-points-11795965431906.html">livemint.com</a>
+17:14</em></p>
+</div>
+<div
+id="pm-modi-reaffirms-commitment-to-womens-empowerment-ahead-of-delimitation-bill"
+class="section level2">
+<h2>PM Modi Reaffirms Commitment to Women’s Empowerment Ahead of
+Delimitation Bill</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TVVISION.html">TVVISION</a></p>
+<p>Prime Minister Narendra Modi released a fresh video message urging
+that India’s progress reflect women’s aspirations and advocating for a
+33% reservation for women in the upcoming delimitation bill. He
+emphasizes that women’s rights are a top priority, calls on opposition
+parties to support the legislation, and highlights the broader political
+context, including remarks from senior BJP leaders and references to
+media coverage</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/HVAeerBA-dg"
+class="uri">https://youtu.be/HVAeerBA-dg</a> 17:06 (273s) </em></p>
+</div>
+<div id="louis-vuitton-plans-china-leadership-change-amid-sales-slump"
+class="section level2">
+<h2>Louis Vuitton Plans China Leadership Change Amid Sales Slump</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.EUROPRATIK.html">EUROPRATIK</a>
+<code>ASIANTNE</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.RADIOCITY.html">RADIOCITY</a></p>
+<p>Louis Vuitton is set to replace its China regional head, Daniel
+DiCicco, after less than two years due to disappointing sales and LVMH’s
+dissatisfaction with the brand’s performance in China. The move follows
+a 5% revenue decline in Asia‑Pacific (excluding Japan) in Q3, driven by
+weak Chinese demand, a nationalist backlash over a trademark case, and
+broader economic pressures. LVMH is considering a new role for DiCiccó
+in Japan, while the company grapples with a broader luxury slowdown in
+China that has hurt investor sentiment and driven a 38% drop in its
+stock this year</p>
+<p><em><a
+href="https://www.livemint.com/companies/news/louis-vuitton-plans-china-leadership-change-amid-sales-slump-daniel-dicicco-may-exit-role-11795965920286.html">livemint.com</a>
+17:06</em></p>
+</div>
+<div
+id="amit-shah-hails-lighting-of-historic-karthigai-deepam-at-deepathon-amid-political-tussle"
+class="section level2">
+<h2>Amit Shah hails lighting of historic Karthigai Deepam at Deepathon
+amid political tussle</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MOTILALOFS.html">MOTILALOFS</a>
+<code>TV18BRDCST</code></p>
+<p>Home Minister Amit Shah praised the lighting of the Karthigai Deepam
+at the traditional Deepathon spot, which occurred four days after a
+Supreme Court order was ignored. Only 50 devotees were allowed on the
+hill, while thousands gathered below. Shah declared the sacred light
+dispels darkness and prayed for Lord Murugan’s blessings of joy,
+well‑being and prosperity. The BJP accused the Congress and the India
+Alliance of trying to block the ceremony, while supporters celebrated
+with emotions and firecrackers. The coverage also included a brief
+promotional plug for CNBC TV18</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/9Yvpxk4Hr_o"
+class="uri">https://youtu.be/9Yvpxk4Hr_o</a> 15:07 (253s) </em></p>
+</div>
+<div
+id="sp-group-presses-tata-sons-for-share-buyback-over-capitalreduction-plan"
+class="section level2">
+<h2>SP Group Presses Tata Sons for Share Buyback Over Capital‑Reduction
+Plan</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.NSIL.html">NSIL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BCG.html">BCG</a></p>
+<p>The Shapoorji Pallonji (SP) group, holding an 18% stake in Tata Sons,
+urged Chairman N. Chandrasekaran to opt for a share buyback—or a direct
+sale of shares—to obtain urgent liquidity for debt repayment, rejecting
+a capital‑reduction scheme that would require lengthy NCLT approval.
+SP’s Chairman Shapoorji Mistry emphasized that the proposed
+₹25,000 crore share monetisation should be treated as a standalone
+commercial transaction, with the full or majority consideration paid
+upfront, rather than being tied to broader governance or restructuring
+initiatives</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/companies/sp-group-backs-share-buyback-for-liquidity-opposes-capital-reduction-plan/article71758170.ece">thehindubusinessline.com</a>
+15:07</em></p>
+</div>
+<div
+id="los-angeles-magnitude-5.0-quake-forces-delta-flights-to-abort-landing"
+class="section level2">
+<h2>Los Angeles Magnitude 5.0 Quake Forces Delta Flights to Abort
+Landing</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.DELTACORP.html">DELTACORP</a></p>
+<p>A 5.0‑magnitude earthquake struck off Manhattan Beach on Nov 28, the
+strongest in the area since 2014, with a depth of ~12 km and over 40
+aftershocks (largest 4.5). No injuries or major damage were reported,
+though glass shattered at LAX and a walkway was blocked. Chevron’s
+El Segundo refinery activated safety flaring. Delta Flight 1972 from
+Kansas City and another from Seattle aborted their landings at LAX as a
+precaution, later landing safely after a brief delay. Officials
+confirmed no tsunami risk and urged residents to stay alert for
+aftershocks</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/iX7yR2Cc8JQ"
+class="uri">https://youtu.be/iX7yR2Cc8JQ</a> 14:44 (188s) </em></p>
+</div>
+<div
+id="steady-fmcg-demand-in-h1-amid-inflationary-pressures-and-weather-risks"
+class="section level2">
+<h2>Steady FMCG Demand in H1 Amid Inflationary Pressures and Weather
+Risks</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MOTILALOFS.html">MOTILALOFS</a></p>
+<p>FMCG firms saw stable demand in the first half of FY27, with some
+achieving multi‑quarter volume highs in Q3. However, macro‑inflation, a
+weak monsoon and the waning GST benefits could temper growth. Commodity
+price corrections may aid margin recovery in H2, supported by selective
+price hikes and grammage adjustments. Companies face cost pressures from
+crude‑linked inputs, palm oil, agri‑inputs, and fuels, prompting
+calibrated price increases across laundry, soaps, beverages and packaged
+foods. Home and personal care businesses are better positioned than food
+firms against cost inflation. Rural consumption outpaced urban, while
+General Trade volumes rose and e‑commerce continued to grow. Risks
+include El Niño’s impact on palm and agri‑inputs, though easing
+geopolitical tensions may provide some relief. Paints and quick‑service
+restaurants are expected to benefit from an extended festive season,
+though elevated input costs could limit margin gains</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/companies/steady-demand-trends-seen-by-fmcg-players-in-h1-inflationary-pressures-weak-monsoon-remain-a-risk-analysts/article71758095.ece">thehindubusinessline.com</a>
+14:44</em></p>
+</div>
+<div id="gold-silver-market-volatility-insights-from-exgjepc-chairman"
+class="section level2">
+<h2>Gold &amp; Silver Market Volatility: Insights from Ex‑GJEPC
+Chairman</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.DIACABS.html">DIACABS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MUTHOOTFIN.html">MUTHOOTFIN</a></p>
+<p>The discussion highlighted sharp recent swings in gold and silver
+prices, driven mainly by U.S. Fed rate expectations, bond yields, and
+geopolitical tensions. The ex‑chairman of the Gems and Jewellery Export
+Promotion Council, Praveen Chankar Pandya, explained that gold’s
+short‑term range will likely stay between $3,500‑$4,000, with
+central‑bank buying providing a floor despite potential rate‑driven
+pressure. He noted India’s gold loan sector faces stress as falling
+prices erode collateral, prompting RBI surveillance. Silver is more
+volatile but currently undervalued; its price may rebound sharply, with
+a medium‑to‑long‑term bullish outlook due to industrial demand.
+Investors are advised to adopt a cautious, staggered accumulation
+strategy rather than rush in, aligning with broader macro‑economic and
+domestic demand factors</p>
+<p><em>NDTV: <a href="https://youtu.be/n_DlulwmV48"
+class="uri">https://youtu.be/n_DlulwmV48</a> 12:31 (675s) </em></p>
+</div>
+<div id="cars24s-ai-spinout-seeks-520-million-funding"
+class="section level2">
+<h2>Cars24’s AI Spin‑out Seeks $5‑20 Million Funding</h2>
+<p><code>AGL</code></p>
+<p>Deployment Inc., Cars24’s enterprise AI venture launched in Aug 2026,
+is in early talks with VCs and existing investors (DST Global, Peak XV,
+SoftBank) to raise $5‑10 million (offers up to $20 million) to become an
+independent tech company. The 10‑person team, led by co‑founders Jayesh
+and Aayush Gupta, provides forward‑deployed AI engineers to automate
+workflows for clients in BFSI, consumer internet, telecom and more,
+initially targeting India, Australia, NZ and UAE, with a San Francisco
+office for talent. Cars24, the first client, uses Deployment’s AI for
+support, sales, financing, inspections, credit‑risk and multilingual
+speech. The spin‑out aims to create a higher‑margin software stream to
+offset the thin margins of Cars24’s used‑car marketplace, which faced
+declining revenue and a net loss of ₹441.1 cr in FY26. Deployment has no
+paying external customers yet but is courting prospects. Cars24 plans to
+be IPO‑ready by May 2027, contingent on capital needs and valuation</p>
+<p><em><a
+href="https://www.livemint.com/companies/cars24-fundraise-ai-venture-deployment-inc-11795956262671.html">livemint.com</a>
+12:31</em></p>
+</div>
+<div id="nume-care-endtoend-womens-health-platform-in-india"
+class="section level2">
+<h2>NuMe Care: End‑to‑End Women’s Health Platform in India</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.CARERATING.html">CARERATING</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TVVISION.html">TVVISION</a></p>
+<p>NuMe Care, founded by Sanjay Tagarwal and co‑founder Aditi, offers a
+comprehensive outpatient‑focused health ecosystem for Indian women from
+menarche to menopause, including cancer care. Their model combines
+physical OPD centers, a digital platform, and an AI assistant (“Ask
+NuMe”) powered by a proprietary dataset of 100,000+ women’s clinical
+records. Integrated with insurers, they aim to acquire 1 million paid
+users in three years, leveraging low‑cost customer acquisition,
+longitudinal data, and an intelligence layer for proactive, preventive
+care while scaling through both physical and digital touchpoints</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/bW-1Bfxk29Q"
+class="uri">https://youtu.be/bW-1Bfxk29Q</a> 12:30 (205s) </em></p>
+</div>
+<div id="tata-sons-board-to-approve-air-india-funding-and-ipo-plans"
+class="section level2">
+<h2>Tata Sons Board to Approve Air India Funding and IPO Plans</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TEJASNET.html">TEJASNET</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.NSIL.html">NSIL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ICICIGI.html">ICICIGI</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TENNIND.html">TENNIND</a></p>
+<p>The Tata Sons board meeting on Monday will consider a large equity
+infusion into Air India and other group firms, alongside an IPO to meet
+RBI norms for NBFCs. Despite a Bombay High Court refusal to grant
+interim relief to Tata Trusts over a vote requirement, the meeting will
+proceed, addressing minutes from the contentious September 17 session
+where the group opposed Chandrasekaran’s re‑appointment. Proposals
+include a ₹25,000 cr liquidity boost to Shapoorji Pallonji,
+restructuring to avoid a listing, and a possible extra‑ordinary general
+meeting to amend the Articles. Board members will also review H1 FY27
+performance and consider capital injections into Air India, Agratas,
+Tata AIG General Insurance, and Tejas Networks, with Tata Sons and
+Singapore Airlines slated to commit ₹10,000 cr to Air India. The court
+noted the agenda contains items beyond the minutes confirmation,
+allowing the meeting to continue subject to pending applications</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/companies/tata-sons-board-to-consider-fund-infusion-in-air-india-ipo-plans/article71757944.ece">thehindubusinessline.com</a>
+12:30</em></p>
+</div>
+<div
+id="leadership-language-nestle-md-suresh-narayanan-on-why-classic-hierarchies-are-dead-and-the-power-of-transparency"
+class="section level2">
+<h2>Leadership Language: Nestle MD Suresh Narayanan on Why Classic
+Hierarchies Are Dead and the Power of Transparency</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HAL.html">HAL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.DRREDDY.html">DRREDDY</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.NESTLEIND.html">NESTLEIND</a></p>
+<p>In this interview, Nestle India Chairman and Managing Director Suresh
+Narayanan reflects on his four-decade career, emphasizing that
+traditional hierarchical organizations are obsolete in today’s volatile
+environment. He recounts returning to India in 2015 to navigate the
+Maggi crisis, crediting his success to radical transparency, a deep
+commitment to product quality, and treating employees with empathy
+rather than just managing them as assets. Narayanan argues that the
+modern CEO’s primary role is sensing change, building a culture of
+happiness and trust, and developing future leaders, asserting that
+companies fail due to poor leadership and ethics rather than bad
+strategy. He highlights the irreverent nature of Gen Z consumers who
+prioritize value and purpose over brand legacy, and advocates for agile,
+networked team structures over rigid chains of command. Key lessons
+include valuing humility and empathy as strengths, focusing on holistic
+well-being over mere material success, and ensuring that business
+performance is always aligned with community impact and ethical
+governance</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/ZTWooIb43r8"
+class="uri">https://youtu.be/ZTWooIb43r8</a> 12:30 (3310s) </em></p>
+</div>
+<div
+id="indias-sustainable-aviation-fuel-push-could-unlock-7580-billion-in-investments-by-2040"
+class="section level2">
+<h2>India’s Sustainable Aviation Fuel Push Could Unlock $75‑80 Billion
+in Investments by 2040</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.IOC.html">IOC</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TENNIND.html">TENNIND</a></p>
+<p>India aims to blend 1% SAF in aviation fuel from 2027, rising to 5%
+by 2030, targeting up to 10 million tonnes of SAF production annually.
+Airbus sees the market potential at $75‑80 bn by 2040, citing diverse
+feedstock, lower capex, and growing domestic ecosystem—including draft
+policy, Indian Oil’s SAF approval, and Air India‑Airbus voluntary SAF
+programme. Government incentives and stable regulations are deemed
+essential to attract private investment and reduce fossil fuel imports
+by $5‑7 bn while bolstering energy sovereignty</p>
+<p><em><a
+href="https://economictimes.indiatimes.com/industry/transportation/airlines-/-aviation/indias-sustainable-fuel-push-takes-off-as-airbus-flags-80-billion-investment-potential/articleshow/136268027.cms">economictimes.indiatimes.com</a>
+12:30</em></p>
+</div>
+<div id="financial-planning-for-dink-sink-and-duke-households"
+class="section level2">
+<h2>Financial Planning for DINK, SINK, and DUKE Households</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.AFSL.html">AFSL</a></p>
+<p>The conversation defines DINK (dual‑income, no kids), SINK
+(single‑income, no kids) and DUKE (dual‑income with kids) and explores
+how each household should approach financial planning. Megha Malpani
+emphasizes early, comprehensive planning before having children,
+covering emergency buffers, risk‑transfer (insurance), and disciplined
+budgeting. For single‑income families, she stresses living within
+current income, building a robust emergency fund, and ensuring the
+non‑earning partner understands financial decisions. Transitioning from
+DINK to DUKE requires revisiting health and term insurance, starting
+long‑term equity investments for the child, and maintaining flexibility
+for career changes. She advises “rehearsing” a single‑income lifestyle
+before a child arrives and carefully weighing the financial impact of
+career breaks, skill relevance, and future earning potential to avoid
+derailing long‑term wealth creation</p>
+<p><em>NDTV: <a href="https://youtu.be/z5oEaFzqGXA"
+class="uri">https://youtu.be/z5oEaFzqGXA</a> 11:45 (680s) </em></p>
+</div>
+<div id="ratnaveer-precision-targets-32-revenue-growth-by-fy27"
+class="section level2">
+<h2>Ratnaveer Precision Targets 32% Revenue Growth by FY27</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.RATNAVEER.html">RATNAVEER</a></p>
+<p>Ratnaveer Precision Engineering aims to boost FY27 revenue by 32% to
+Rs 1,414 crore, up from Rs 1,068.74 crore in FY26, and project revenues
+of Rs 2,434 crore in FY28 and Rs 3,914 crore in FY29. Consolidated
+EBITDA is expected to rise from Rs 180 crore (FY27) to Rs 399 crore
+(FY28) and Rs 775 crore (FY29), driven by expansion in its copper‑clad
+laminate (CCL) business and continued stainless‑steel growth.
+Stainless‑steel capacity will reach 72,621 tonnes by March 2027 and
+74,770 tonnes by FY28, while CCL capacity will grow to 15.84 lakh tonnes
+(FY27) and 63.36 lakh tonnes (FY28), surpassing 79.20 lakh tonnes by
+March 2029. The company is installing India’s first CCL plant to replace
+imports, targeting a large domestic demand‑supply gap. Ratnaveer’s
+product portfolio includes stainless‑steel washers, sheet‑metal
+components, tubes, pipes, and finished sheets, positioning it for
+sustained revenue expansion, operating leverage, and profitability</p>
+<p><em><a
+href="https://economictimes.indiatimes.com/industry/indl-goods/svs/steel/stainless-player-ratnaveer-precision-looks-32-revenue-growth-in-fy27/articleshow/136267629.cms">economictimes.indiatimes.com</a>
+11:45</em></p>
+</div>
+<div id="mg-hector-tomahawk-phev-1000-km-roadtrip-review"
+class="section level2">
+<h2>MG Hector Tomahawk PHEV 1,000 km Road‑Trip Review</h2>
+<p><code>TATACAP</code></p>
+<p>The Overdrive team put the new MG Hector Tomahawk plug‑in hybrid on a
+1,000 km Delhi‑Ahmedabad journey to test its claimed 1,125 km combined
+range (≈1,000 km petrol + 125 km electric). With a full tank and a fully
+charged 13 kWh battery, the car started with an electric‑only range of
+about 125 km and fuel consumption as low as 1.1 L/100 km in city
+driving, rising to ~5.5 L/100 km on highway. The powertrain feels
+refined; the engine runs quietly, and the electric assist provides brisk
+acceleration even when the state‑of‑charge drops below 20 %. Sport mode
+drains the battery faster but retains performance. Ride quality is
+comfortable, suspension handles rough surfaces well, and steering is
+stable though not overly communicative. Cabin space is adequate, with
+good driver ergonomics; rear‑seat height is limited by the floor‑mounted
+battery, affecting headroom for tall passengers. The 15.6‑inch
+infotainment system is large but suffers from a bright UI, clunky
+CarPlay navigation, and sub‑par camera quality. The climate control
+exhibited uneven vent performance on the test vehicle. Overall, the
+Tomahawk PHEV can match diesel SUVs in torque, overtaking ability and
+long‑distance practicality, especially for owners with home charging,
+but interior tech and climate‑control issues prevent a full endorsement.
+MG’s hybrid powertrain is impressive, yet the vehicle needs refinement
+before it can outright replace a diesel SUV</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/cZeTKSyhjdU"
+class="uri">https://youtu.be/cZeTKSyhjdU</a> 10:30 (903s) </em></p>
+</div>
+<div id="greaves-electric-eyes-capacity-boost-as-ampere-sales-surge"
+class="section level2">
+<h2>Greaves Electric eyes capacity boost as Ampere sales surge</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.OLAELEC.html">OLAELEC</a></p>
+<p>Greaves Electric Mobility, which currently manufactures 480,000
+electric two-wheelers annually at its Ranipet plant, says its existing
+capacity will suffice for only the next couple of years. With Ampere
+sales hitting 62,600 units in FY 2025‑26 and growing 92% YoY, the firm
+expects sales to more than double this year and aims for a double‑digit
+market share. The company will evaluate brownfield and greenfield
+expansion options based on commercial viability, location and state
+incentives. It also plans to launch a mass‑market scooter for the
+sub‑₹1 lakh segment and develop customized gig‑economy e‑bikes with
+swappable batteries, while its retail network has already doubled to
+over 600 outlets</p>
+<p><em><a
+href="https://economictimes.indiatimes.com/industry/renewables/greaves-electric-eyes-fresh-manufacturing-capacity-as-ampere-sales-surge/articleshow/136266911.cms">economictimes.indiatimes.com</a>
+10:30</em></p>
+</div>
+<div
+id="market-masters-with-utpal-nipah-seth-equity-rally-credit-growth-and-debt-market-challenges"
+class="section level2">
+<h2>Market Masters with Utpal &amp; Nipah Seth: Equity Rally, Credit
+Growth, and Debt Market Challenges</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.CAPTRUST.html">CAPTRUST</a>
+<code>AVAILFC</code> <code>ABANSENT</code></p>
+<p>Utpal and Nipah Seth discuss India’s strong November equity
+rally—driven by record earnings growth rather than mere valuation
+correction—and the resilience of corporate and financial balance sheets.
+They note that while index multiples have risen, sectoral valuations,
+especially financials, remain attractive. On the rate front, they expect
+a few more RBI hikes, but credit quality stays robust, with low NPAs and
+diversified NBFC books. The duo highlights a rare convergence of a
+high‑teens credit growth cycle and a multi‑year capex boom, likening it
+to a 2004‑style environment, and stresses the need for deeper debt
+market development. They critique the disparity between long‑term
+capital gains tax on equity (lower) and on debt (higher), warning it
+could misallocate assets, and call for stable tax policy. Retail
+participation in bonds is lagging due to limited product simplicity and
+secondary‑market liquidity, but regulatory improvements and tech
+advances are beginning to address this. Their upcoming India Debt
+Capital Market Summit will focus on infrastructure financing,
+securitisation, NBFC evolution, and policy reforms to accelerate market
+depth. Utpal remains optimistic, targeting 12‑15% equity returns over
+the next five years</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/HIO3_8YSL1s"
+class="uri">https://youtu.be/HIO3_8YSL1s</a> 09:30 (1295s) </em></p>
+</div>
+<div
+id="tata-sons-board-meeting-to-decide-on-listing-and-leadership-amidst-noel-tatas-dissent"
+class="section level2">
+<h2>Tata Sons Board Meeting to Decide on Listing and Leadership Amidst
+Noel Tata’s Dissent</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BCG.html">BCG</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TEJASNET.html">TEJASNET</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.NSIL.html">NSIL</a>
+<code>TATACAP</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TENNIND.html">TENNIND</a></p>
+<p>The Tata Sons board will convene on Monday to address critical
+issues, including the mandatory listing of the holding company as per
+RBI directives and the reappointment of Chairman N Chandrasekaran.
+Despite concerns raised by majority shareholder Noel Tata regarding
+corporate governance and the potential dilution of the “Tata way,”
+management is expected to proceed with an Extraordinary General Meeting
+(EGM) for the IPO, citing a three-month compliance deadline. While Tata
+Trusts continue to oppose the listing and advocate for restructuring,
+past voting patterns suggest Noel will likely be outvoted, with the
+board also reviewing financial performance and equity infusions into key
+group subsidiaries</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/companies/tata-sons-board-to-discuss-way-ahead-on-listing-chandra-reappointment-amid-noel-concerns/article71757401.ece">thehindubusinessline.com</a>
+09:30</em></p>
+</div>
+<div
+id="active-vs-passive-funds-tactical-allocation-in-a-reviving-indian-market"
+class="section level2">
+<h2>Active vs Passive Funds: Tactical Allocation in a Reviving Indian
+Market</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ICICIBANK.html">ICICIBANK</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.DAMCAPITAL.html">DAMCAPITAL</a></p>
+<p>The episode opens with Surabhi highlighting a sharp inflow of foreign
+money that boosted Indian indices over 10% in a month, prompting
+investors to wonder if it’s time to re‑balance. Vishal stresses a
+disciplined, diversified, goal‑based strategic asset allocation (short‑,
+medium‑ and long‑term horizons) and suggests earmarking about 20% of the
+portfolio for tactical moves. Chintan adds that current tactical
+opportunities include silver, gold, large‑cap banks, and copper, noting
+the price‑volatility of silver and the undervaluation of large‑caps amid
+fresh foreign inflows. Both agree that tactical bets should be
+size‑capped, valuation‑ or momentum‑driven, and managed with strict risk
+limits. They contrast active and passive funds, pointing out that most
+active managers under‑performed the index during the recent rally, and
+advise investors to decide upfront how much exposure to allocate to
+low‑cost passive indices versus active strategies. For a mid‑career
+professional with a 3‑5‑year horizon, they sketch a sample portfolio:
+~50% passive equity (domestic &amp; global), ~10‑15% debt, ~10% precious
+metals, and a 20% tactical slice (banking, IT, or commodities). The
+final take‑away cautions against chasing recent dips in US or Indian
+mid‑/small‑caps, urges disciplined entry/exit timing for commodities,
+and reinforces the need for regular rebalancing and risk management</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/NOcyZitnzqk"
+class="uri">https://youtu.be/NOcyZitnzqk</a> 08:30 (1502s) </em></p>
+</div>
+<div id="ntpc-plans-4.8-gw-new-thermal-capacity" class="section level2">
+<h2>NTPC Plans 4.8 GW New Thermal Capacity</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.NTPC.html">NTPC</a></p>
+<p>NTPC intends to add 4.8 gigawatts of new thermal power capacity
+across four states, with tenders expected by the first half of FY28.
+This addition will be split equally between standalone projects and
+joint venture subsidiaries. The expansion aims to address future power
+demand and grid stability, especially as coal plant utilization has
+risen due to lower hydro output and sustained high demand. Currently,
+NTPC has over 37 GW under construction, including significant renewable
+and hydro assets, while continuing to rely on thermal energy for
+reliable baseload power</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/companies/ntpc-plans-48-gw-of-fresh-thermal-capacity-to-float-tenders-by-h1-fy28/article71757405.ece">thehindubusinessline.com</a>
+08:30</em></p>
+</div>
+<div id="amazon-tops-fortune-500-as-bezos-bankruptcy-warning-resurfaces"
+class="section level2">
+<h2>Amazon Tops Fortune 500 as Bezos’ Bankruptcy Warning Resurfaces</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.EICHERMOT.html">EICHERMOT</a></p>
+<p>Amazon has surpassed Walmart to claim the No. 1 spot on the 2026
+Fortune 500 list, marking its first time leading the ranking of
+America’s largest corporations by revenue. This achievement echoes a
+2018 warning from founder Jeff Bezos, who predicted that Amazon would
+eventually go bankrupt because no large company is invincible and
+typically lasts only 30-plus years. The article notes that General
+Motors was the previous Fortune 500 leader to file for bankruptcy in
+2009, though it survived through restructuring. Bezos emphasizes that
+Amazon’s survival depends on avoiding complacency, maintaining a
+relentless focus on customers, and continuing to innovate rather than
+prioritizing short-term gains or internal interests</p>
+<p><em><a
+href="https://www.livemint.com/companies/news/amazon-now-tops-fortune-500-but-jeff-bezos-once-predicted-its-downfall-this-former-no-1-giant-actually-went-bankrupt-11795948178523.html">livemint.com</a>
+</em></p>
+</div>
+<div
+id="volkswagen-faces-10000-crore-tax-battle-what-is-case-why-has-india-rejected-its-mercedes-bmw-comparison"
+class="section level2">
+<h2>Volkswagen faces ₹10,000-crore tax battle: What is case? Why has
+India rejected its Mercedes, BMW comparison?</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BMWVENTLTD.html">BMWVENTLTD</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HYUNDAI.html">HYUNDAI</a></p>
+<p>Volkswagen faces a $1.2 billion tax demand in India over allegations
+that it split car component imports to pay lower duties instead of
+higher rates for semi-knocked-down kits. The company defended its
+practices by citing similar methods used by rivals like Mercedes-Benz
+and BMW, but Indian authorities rejected this comparison, arguing that
+complete sets of components intended for assembly must be taxed at the
+higher rate regardless of how they are shipped. The dispute, which
+Volkswagen calls existential for its Indian operations, is currently
+before the Bombay High Court, with a key hearing scheduled for November
+30.</p>
+<p><em><a
+href="https://www.livemint.com/companies/news/volkswagen-faces-10-000-crore-tax-battle-what-is-case-why-has-india-rejected-its-mercedes-bmw-comparison-11795946353580.html">livemint.com</a>
+</em></p>
+</div>
+<div
+id="fancode-explores-overseas-expansion-via-acquisitions-and-jvs-amid-parent-company-restructuring"
+class="section level2">
+<h2>FanCode Explores Overseas Expansion via Acquisitions and JVs Amid
+Parent Company Restructuring</h2>
+<p><code>TOYAMSL</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ZEEL.html">ZEEL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.PFOCUS.html">PFOCUS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.AAATECH.html">AAATECH</a>
+<code>SUNSHINE</code></p>
+<p>Sports streaming platform FanCode is pursuing acquisitions, joint
+ventures, and partnerships in Europe, Australia, North America, and
+Southeast Asia to expand beyond India. This strategic shift occurs as
+parent company Dream Sports rebuilds its business following a regulatory
+ban on real-money gaming that wiped out nearly 95% of its revenue. While
+FanCode maintains operational independence with positive unit economics
+driven by subscriptions, it aims to leverage its technology and product
+capabilities in collaboration with local partners to reach younger
+demographics. The expansion follows the closure of FanCode’s merchandise
+business and coincides with increased competition in the digital sports
+broadcasting market from rivals like JioStar and Sony</p>
+<p><em><a
+href="https://www.livemint.com/companies/news/fancode-global-expansion-acquisitions-partnerships-dream-sports-11795890524239.html">livemint.com</a>
+</em></p>
+</div>
+<div
+id="lodha-developers-plans-over-rs-6000-crore-construction-spend-in-fy27"
+class="section level2">
+<h2>Lodha Developers Plans Over Rs 6,000 Crore Construction Spend in
+FY27</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.LODHA.html">LODHA</a></p>
+<p>Lodha Developers will invest more than Rs 6,000 crore in construction
+this fiscal year, up from Rs 4,800 crore in 2025‑26, after already
+spending Rs 2,600 crore in the first half. The company aims to boost
+execution capabilities, reduce debt, generate free cash flow, and become
+net cash‑positive within 2‑3 years. With an inventory worth
+Rs 2 lakh crore, Lodha will focus less on land acquisition and more on
+operational efficiency. Sales bookings have risen 7% to Rs 9,670 crore
+in the first six months, targeting Rs 24,000 crore for FY26‑27. Recent
+results showed a 28% jump in net profit to Rs 1,013.5 crore and a rise
+in total income to Rs 4,584.9 crore. The firm has a strong presence in
+Mumbai, Pune, Bengaluru, and is expanding into Delhi‑NCR</p>
+<p><em><a
+href="https://economictimes.indiatimes.com/industry/services/property-/-cstruction/lodha-developers-to-invest-over-rs-6000-crore-in-fy27-to-boost-construction-and-strengthen-execution-capabilities/articleshow/136264427.cms">economictimes.indiatimes.com</a>
+</em></p>
+</div>
+<div id="lekha-wireless-targets-6g-deployment-by-2032"
+class="section level2">
+<h2>Lekha Wireless Targets 6G Deployment by 2032</h2>
+<p><code>ESDS</code></p>
+<p>Indian telecom gear maker Lekha Wireless aims to launch a 6G trial
+network with Technology Readiness Level (TRL) 4 by 2029 and achieve TRL
+9 for commercial-grade 6G equipment by 2032. Founder and CEO Ramu
+Srinivasaiah stated that the company, which has already deployed 4G
+solutions for Indian defense forces and is conducting trials on BSNL’s
+network, has contributed 112 papers to 3GPP standards and secured
+private funding for its R&amp;D efforts. With existing private 5G
+deployments in the US and Japan, Lekha Wireless expects its FY26 revenue
+to exceed Rs 100 crore, driven largely by export orders</p>
+<p><em><a
+href="https://economictimes.indiatimes.com/industry/telecom/telecom-news/indian-telecom-gear-maker-lekha-wireless-expects-to-deploy-6g-by-2032/articleshow/136264330.cms">economictimes.indiatimes.com</a>
+</em></p>
+</div>
+<div id="ntpc-plans-4.8-gw-thermal-expansion-tenders-by-h1-fy28"
+class="section level2">
+<h2>NTPC Plans 4.8 GW Thermal Expansion; Tenders by H1 FY28</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.NTPC.html">NTPC</a></p>
+<p>Power giant NTPC intends to add 4.8 gigawatts of new thermal capacity
+across four states to address future power demand, with tenders expected
+in the first half of FY28. Half of this capacity will be developed
+through joint venture subsidiaries and the other half on a standalone
+basis, covering projects in Jhabua, Talcher, Bhilai, and BRBCL. This
+expansion follows recent peak shortages and higher coal plant load
+factors, as the company currently has over 37 GW under construction
+while continuing to rely on thermal power for grid stability amid lower
+hydro output</p>
+<p><em><a
+href="https://economictimes.indiatimes.com/industry/energy/power/ntpc-plans-4-8-gw-of-fresh-thermal-capacity-to-float-tenders-by-h1-fy28/articleshow/136264036.cms">economictimes.indiatimes.com</a>
+</em></p>
+</div>
+<div
+id="hindustan-copper-aims-to-triple-output-to-120-lakh-tonnes-in-3-years"
+class="section level2">
+<h2>Hindustan Copper Aims to Triple Output to 120 Lakh Tonnes in 3
+Years</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HINDCOPPER.html">HINDCOPPER</a></p>
+<p>Hindustan Copper Ltd (HCL) Chairman and Managing Director Anupam
+Misra announced an ambitious plan to triple domestic copper production
+from 40 lakh tonnes to 120 lakh tonnes over the next three years. This
+initiative aims to enhance India’s mineral security, reduce reliance on
+imports which exceeded Rs 50,000 crore in 2025-26, and support critical
+sectors like AI, semiconductors, and electric vehicles. The strategy
+involves scaling up existing mines, reopening closed ones, developing
+new projects, and exploring overseas opportunities, with specific
+targets including doubling output at Khetri and Malanjkhand and a
+tenfold increase at the Indian Copper Complex in Ghatsila</p>
+<p><em><a
+href="https://economictimes.indiatimes.com/industry/indl-goods/svs/metals-mining/hindustan-copper-sets-ambitious-goal-to-triple-production-by-2026-aiming-for-self-reliance-in-copper-industry/articleshow/136263889.cms">economictimes.indiatimes.com</a>
+</em></p>
+</div>
+<div
+id="indian-cement-industry-forecasts-7-8-h2-fy27-growth-amidst-infrastructure-and-housing-demand"
+class="section level2">
+<h2>Indian Cement Industry Forecasts 7-8% H2 FY27 Growth Amidst
+Infrastructure and Housing Demand</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.AMBUJACEM.html">AMBUJACEM</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.DALBHARAT.html">DALBHARAT</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SHREECEM.html">SHREECEM</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ULTRACEMCO.html">ULTRACEMCO</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.NUVOCO.html">NUVOCO</a></p>
+<p>Indian cement manufacturers anticipate a 7-8% industry growth in the
+second half of FY27, driven by robust demand in infrastructure, urban
+housing, data centers, and semiconductor manufacturing. Top producers
+including UltraTech Cement, Ambuja Cements, Shree Cement, and Dalmia
+Bharat expect stronger sales realizations to offset elevated fuel and
+logistics costs, with companies focusing on cost discipline and
+structural efficiencies to protect margins despite potential
+monsoon-related challenges</p>
+<p><em><a
+href="https://economictimes.indiatimes.com/industry/indl-goods/svs/cement/indian-cement-industry-anticipates-7-8-growth-in-h2-fy27-driven-by-infrastructure-and-housing-demand/articleshow/136263917.cms">economictimes.indiatimes.com</a>
+</em></p>
+</div>
+<div
+id="ikea-plans-to-double-indian-production-and-expand-furniture-manufacturing-over-next-five-years"
+class="section level2">
+<h2>IKEA Plans to Double Indian Production and Expand Furniture
+Manufacturing Over Next Five Years</h2>
+<p>IKEA aims to double its production in India over the next five years,
+leveraging the country as a strategic sourcing market where 95% of
+current goods are exported globally. The company plans to shift work
+chair production from China to India and expand into wooden furniture
+manufacturing, including bedroom collections and mango wood coffee
+tables. Key enablers for this expansion include access to affordable,
+FSC-certified sustainable wood and the anticipated India-EU free trade
+agreement. Additionally, IKEA seeks to increase local sourcing for its
+domestic Indian market to up to 50%, supported by a new product
+development centre in Bengaluru designed to accelerate innovation and
+optimize supply chains</p>
+<p><em><a
+href="https://economictimes.indiatimes.com/industry/services/retail/ikea-aims-to-double-production-in-india-in-next-5-years-increase-furniture-manufacturing/articleshow/136263304.cms">economictimes.indiatimes.com</a>
+</em></p>
+</div>
+<div id="vedanta-resources-posts-nearfourfold-profit-surge-in-h1-fy27"
+class="section level2">
+<h2>Vedanta Resources Posts Near‑Fourfold Profit Surge in H1 FY27</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.VEDL.html">VEDL</a></p>
+<p>Vedanta Resources reported a profit of $2.14 bn for April‑September
+FY27, up from $559 m a year earlier, driven by higher production, better
+efficiencies and strong commodity prices. Revenue rose to $12.29 bn from
+$9.37 bn. Robust cash flow and disciplined spending cut net debt by
+$1.7 bn to $8.84 bn, while liquidity grew 25% to $4.2 bn. The firm
+invested $600 m in growth capex and highlighted its demerged structure
+of five focused listed companies, positioning it to benefit from rising
+global demand for metals and minerals across its diversified
+portfolio</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/companies/vedanta-resources-profit-jumps-nearly-fourfold-to-2139-million-in-apr-sep-period/article71757263.ece">thehindubusinessline.com</a>
+</em></p>
+</div>
+<div id="andrej-karpathys-aigenerated-civilizationstyle-us-map"
+class="section level2">
+<h2>Andre​j Karpathy’s AI‑Generated Civilization‑Style US Map</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.EUREKAFORB.html">EUREKAFORB</a></p>
+<p>AI researcher Andrej Karpathy, now at Anthropic, used Claude Code to
+build an interactive, hex‑grid map of the United States in about seven
+hours, generating ~45 K lines of code from 31 public data sources. The
+map visualizes population, income, jobs, infrastructure and natural
+disasters in a game‑like “Civilization” format, offering 19 data views
+across 524 metros and 3 100+ counties. Karpathy, who coined “vibe
+coding” (AI‑driven instruction‑only programming) and has a background
+spanning Stanford, OpenAI, Tesla and Google, noted some states were
+omitted and suggested the project could evolve into a game. The effort
+showcases how AI coding tools can rapidly create complex, data‑rich
+applications</p>
+<p><em><a
+href="https://www.livemint.com/companies/people/who-is-andrej-karpathy-meet-ai-researcher-at-anthropic-who-made-a-civilisation-style-us-map-coined-vibe-coding-11795940843778.html">livemint.com</a>
+</em></p>
+</div>
+<div id="bat-to-exit-itc-hotels-stake-in-246-million-block-deal"
+class="section level2">
+<h2>BAT to Exit ITC Hotels Stake in $246 Million Block Deal</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ITCHOTELS.html">ITCHOTELS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ITC.html">ITC</a>
+<code>GOLDENTOBC</code></p>
+<p>British American Tobacco will sell its remaining 6.3% holding in ITC
+Hotels for about $246 million via a block deal at a floor price of ₹175
+per share (≈5.2% below Friday’s close). Jefferies is the sole advisor.
+This follows a prior sale of a 9% stake for roughly ₹3,800 crore,
+reducing BAT’s holding to 6.3% in December. CEO Tadeu Marroco has
+reiterated that BAT has no intention of remaining a long‑term
+shareholder and aims to divest when it maximises value, targeting a
+leverage ratio of 2‑2.5 by 2026. ITC Hotels, which demerged from ITC
+Ltd. in January 2025, saw its shares fall 6% YTD to ₹184.60, but
+reported a 52% YoY rise in net profit to ₹203 crore and a 26% increase
+in revenue to ₹1,054 crore for the September quarter of FY27, driven by
+higher occupancy and room rates</p>
+<p><em><a
+href="https://www.livemint.com/companies/news/bat-to-sell-entire-stake-in-itc-hotels-246-million-block-deal-11795939382059.html">livemint.com</a>
+</em></p>
+</div>
+<div
+id="jai-raj-ispat-to-expand-kurnool-steel-plant-with-3378-crore-investment"
+class="section level2">
+<h2>Jai Raj Ispat to Expand Kurnool Steel Plant with ₹3,378 crore
+Investment</h2>
+<p><code>AGASTYAEN</code></p>
+<p>Jai Raj Ispat will invest ₹3,378 crore to launch a second phase at
+its Orvakal Mega Industrial Hub steel plant in Kurnool, Andhra Pradesh,
+covering 600 acres and adding 934 jobs. The first phase, built on
+430 acres with a ₹2,100 crore outlay, features Asia’s first endless
+casting and rolling line and employs 65 % local workers. The land was
+allotted in 2016, foundation stone laid in 2018, and the campus includes
+significant green cover and a 45‑acre rainwater reservoir. The expansion
+follows other anchor projects at Orvakal, including Reliance’s large
+beverage plant and solar manufacturers Jakson and Agastya Green Energy,
+with a drone city also under development</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/companies/jai-raj-ispat-to-invest-3378-crore-in-second-phase-of-kurnool-steel-plant/article71757209.ece">thehindubusinessline.com</a>
+</em></p>
+</div>
+<div id="top-5-luxury-watch-releases-of-november-2026"
+class="section level2">
+<h2>Top 5 Luxury Watch Releases of November 2026</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ZENITHEXPO.html">ZENITHEXPO</a>
+<code>LAXMIMACH</code></p>
+<p>This week’s standout pieces include Panerai’s Submersible Marina
+Militare Destro (a left‑handed, 44 mm stainless‑steel diver priced at
+₹12.3 L), Zenith’s limited‑edition G.F.J. Calibre 135 co‑designed with
+J.N. Shapiro (18K rose‑gold, 25‑piece run, CHF 68,900),
+Laurent Ferrier’s Grand Sport Tourbillon Iceberg (44 mm Grade‑5 titanium
+with integrated bracelet, CHF 175 k), Archi Works’ AVW The Diplomat 1.87
+(35 mm case, lab‑grown emerald or sapphire gems, 100‑piece variants,
+₹2.25 k), and Piaget’s Andy Warhol “Camouflage” (45 mm 18K white‑gold
+cushion case, stone‑marquetry dial, 86‑piece run, ₹91 L). Prices range
+from roughly ₹2.2 k to CHF 175 k, showcasing a mix of distinctive
+designs and high‑end mechanical complications</p>
+<p><em><a
+href="https://www.livemint.com/companies/top-5-luxury-watches-of-the-week-from-piaget-s-andy-warhol-edition-to-panerai-s-left-handed-diver-11795938753053.html">livemint.com</a>
+</em></p>
+</div>
+<div
+id="jsx-dulux-fined-rs-5.8-lakh-by-bse-and-nse-for-boardcomposition-breach"
+class="section level2">
+<h2>JSX Dulux fined Rs 5.8 lakh by BSE and NSE for board‑composition
+breach</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.JSWDULUX.html">JSWDULUX</a></p>
+<p>BSE and NSE each imposed a Rs 2,90,000 penalty on JSW Dulux (formerly
+Akzo Nobel India) for not complying with Regulation 17(1) of SEBI’s
+LODR, which mandates appropriate executive, non‑executive, independent
+and women director representation. The violation spanned
+Aug 4‑Sep 30 2026. The company is reviewing the notices and may file
+waiver applications, stating the issue won’t materially affect its
+operations or finances</p>
+<p><em><a
+href="https://economictimes.indiatimes.com/industry/cons-products/paints/bse-nse-fine-jsw-dulux-rs-5-8-lakh-over-alleged-non-compliance-with-board-composition-rules/articleshow/136262647.cms">economictimes.indiatimes.com</a>
+</em></p>
+</div>
+<div
+id="india-accuses-volkswagen-of-misleading-claims-in-1.2-billion-tax-dispute"
+class="section level2">
+<h2>India Accuses Volkswagen of Misleading Claims in $1.2 Billion Tax
+Dispute</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BMWVENTLTD.html">BMWVENTLTD</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HYUNDAI.html">HYUNDAI</a></p>
+<p>The Indian government has rejected Volkswagen’s assertion that rivals
+like Mercedes-Benz and Kia follow similar import practices to evade
+higher tariffs, labeling the carmaker’s comparisons as “misleading” and
+based on fragmented data. Authorities argue that while Volkswagen
+classified hundreds of parts as individual components to pay lower 10%
+duties over 12 years, competitors importing pre-assembled units like
+engines or gearboxes correctly adhere to the 30-35% duty applicable to
+complete car kits. As Volkswagen faces a record $1.2 billion tax demand
+and describes the case as existential for its business in India, the
+Mumbai High Court is set to decide whether to scrutinize these import
+practices, marking a significant test for foreign investors amidst
+ongoing trade disputes</p>
+<p><em><a
+href="https://economictimes.indiatimes.com/industry/auto/auto-news/india-says-volkswagen-misrepresented-rivals-import-practices-in-1-2-billion-tax-fight/articleshow/136262012.cms">economictimes.indiatimes.com</a>
+</em></p>
+</div>
+<div id="india-challenges-vws-lowtariff-import-claims"
+class="section level2">
+<h2>India challenges VW’s low‑tariff import claims</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HYUNDAI.html">HYUNDAI</a></p>
+<p>Indian tax authorities allege Volkswagen imported Audi, Skoda and VW
+parts over 12 years and paid only a 10% duty by classifying them as
+components, evading the 30‑35% tariff required for complete car kits. VW
+argues that rivals like Mercedes, BMW and Kia use the same practice, but
+the government says those firms follow the rules and cites Hyundai and
+Mercedes as examples of compliant importers. A Mumbai court is set to
+decide on the back‑tax demand of $1.2 billion, which would be the
+largest tariff dispute in India’s history</p>
+<p><em><a
+href="https://www.livemint.com/companies/india-says-vws-claim-rivals-import-car-parts-the-same-way-is-misleading-11795936865271.html">livemint.com</a>
+</em></p>
+</div>
+<div
+id="itc-eyes-smarter-sourcing-and-cost-efficiencies-amid-inflation-concerns"
+class="section level2">
+<h2>ITC Eyes Smarter Sourcing and Cost Efficiencies Amid Inflation
+Concerns</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ITC.html">ITC</a></p>
+<p>ITC Ltd is prioritizing cost management through smarter sourcing,
+product reformulation, and manufacturing efficiencies to mitigate rising
+input and packaging costs, rather than immediately implementing further
+price hikes. While the company has already executed selective price
+increases of 3-8% over the past six months, it remains cautious about
+additional measures until inflation trends stabilize. Despite these
+pressures, ITC’s FMCG segment EBITDA margins expanded by over 50 basis
+points in the September quarter. The conglomerate is also focusing on
+strategic growth by scaling core personal care brands and expanding into
+high-margin, underpenetrated categories, highlighted by its upcoming
+acquisition of baby care brand Mother Sparsh</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/companies/smarter-sourcing-cost-efficiencies-in-focus-as-itc-eyes-inflation-before-fresh-price-moves/article71757122.ece">thehindubusinessline.com</a>
+</em></p>
+</div>
+<div
+id="bajaj-auto-wage-talks-stall-chakan-workers-producing-pulsar-avenger-motorcycles-warn-of-escalation"
+class="section level2">
+<h2>Bajaj Auto wage talks stall; Chakan workers producing Pulsar,
+Avenger motorcycles warn of escalation</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BAJAJAUTO.html">BAJAJ-AUTO</a></p>
+<p>Bajaj Auto’s wage negotiations at its Chakan Plant 1 have stalled due
+to an impasse between management and the Vishwa Kalyan Kamgar Sanghatana
+(VKKS) union over leave entitlements and proposed salary conditions. The
+union, representing approximately 600 workers, is demanding 42 days of
+annual leave for L5 grade employees—matching benefits held by lower
+grades—and seeks safeguards for variable dearness allowance (VDA) and
+bonuses, which management’s proposal allegedly threatens to freeze.
+While production remains unaffected, VKKS has issued a warning of
+escalated industrial action if demands are not met, having already
+conducted symbolic protests. Management attributes the deadlock to the
+union’s insistence on resolving leave issues before discussing wages,
+citing business viability concerns, whereas the union argues all demands
+should be addressed independently.</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/companies/bajaj-auto-wage-talks-stall-chakan-workers-producing-pulsar-avenger-motorcycles-warn-of-escalation/article71757096.ece">thehindubusinessline.com</a>
+</em></p>
+</div>
+<div
+id="indias-podcast-landscape-youtube-leads-reach-regional-apps-drive-daily-engagement"
+class="section level2">
+<h2>India’s Podcast Landscape: YouTube Leads Reach, Regional Apps Drive
+Daily Engagement</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SPAL.html">SPAL</a></p>
+<p>According to an S&amp;P Global Market Intelligence Kagan report,
+YouTube dominates podcast reach in India at 55% of total respondents and
+85% among active listeners, followed by Spotify and JioSaavn. While
+global platforms like YouTube and Spotify have broader reach, regional
+services such as Gaana and JioSaavn exhibit higher daily engagement
+rates (54% and 46% respectively) compared to YouTube (35%). The audience
+is predominantly young (70% under 45), educated, and listens primarily
+from home. Comedy, sports, and news are the top genres across platforms,
+with niche apps catering to specific interests like true crime and
+gaming</p>
+<p><em><a
+href="https://economictimes.indiatimes.com/industry/media/entertainment/media/youtube-accounts-for-55-of-podcast-reach-in-india-while-regional-platforms-drive-higher-daily-engagement-sp/articleshow/136261729.cms">economictimes.indiatimes.com</a>
+</em></p>
+</div>
+<div
+id="archer-hospitalitys-ambitious-expansion-plan-300-cr-revenue-750-keys-by-2031"
+class="section level2">
+<h2>Archer Hospitality’s Ambitious Expansion Plan: 300 Cr Revenue, 750
+Keys by 2031</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HILTON.html">HILTON</a>
+<code>GRAVISSHO</code></p>
+<p>Archer Hospitality aims to double its portfolio from 200 to 750 rooms
+by 2031, targeting ₹300 cr in revenue and ₹100 cr free cash flow. The
+company will invest about ₹200 cr—₹70 cr already earmarked—for adding
+100 rooms to its DoubleTree by Hilton in Agra (making it a 200‑key MICE
+hotel), expanding two Goa properties (Vagator to 40 keys), and signing
+new hotels, reaching ~375 keys in the next 18 months. Growth will focus
+on its home‑grown upscale boutique Astor brand, with mixed owned,
+leased, and managed models, and funding will come mainly from internal
+accruals and bank loans, keeping the firm debt‑free. Future prospects
+include boutique properties in Coorg, wildlife parks, and another
+branded hotel in Kolkata</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/companies/archer-hospitality-targets-300-cr-revenue-750-keys-by-2031-plans-200-cr-investment/article71757026.ece">thehindubusinessline.com</a>
+</em></p>
+</div>
+<div
+id="gail-seeks-5050-jv-partner-to-launch-5-mw-data-centre-in-haryana"
+class="section level2">
+<h2>GAIL Seeks 50:50 JV Partner to Launch 5 MW Data Centre in
+Haryana</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.GAIL.html">GAIL</a></p>
+<p>GAIL (India) Ltd is inviting expressions of interest for a 50:50
+joint venture to develop and operate a minimum 5 MW data centre at its
+Chhainsa site in Faridabad, Haryana. The JV will use GAIL’s 2,100 sq m
+land parcel and a share of its 15,800 km optical fibre network, while
+the partner must bring data‑centre operating expertise, a strong
+customer pipeline, and financial strength. The partner’s off‑take
+commitment (up to 80 % of capacity) carries the highest evaluation
+weight, followed by turnover, number and size of existing data centres.
+If successful, the venture could expand to other GAIL locations across
+India. The initiative aims to diversify GAIL’s business by monetising
+its existing infrastructure assets in the growing Indian data‑centre
+market</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/companies/gail-plans-data-centre-foray-seeks-5050-jv-partner-for-5-mw-haryana-facility/article71757025.ece">thehindubusinessline.com</a>
+</em></p>
+</div>
+<div
+id="archer-hospitality-aims-for-rs-300-cr-revenue-and-750-keys-by-2031-with-rs-200-cr-expansion-plan"
+class="section level2">
+<h2>Archer Hospitality Aims for Rs 300 cr Revenue and 750 Keys by 2031
+with Rs 200 cr Expansion Plan</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HILTON.html">HILTON</a>
+<code>GRAVISSHO</code></p>
+<p>Archer Hospitality targets a portfolio of 750 hotel keys and
+Rs 300 crore revenue by 2031, planning a Rs 200 crore investment funded
+mainly by internal accruals and limited borrowing. The company will
+expand its DoubleTree by Hilton in Agra to 200 keys with a large
+convention space, add 200 keys in Goa (including a 40‑key beach hotel),
+and grow its home‑grown Astor boutique brand. Within 18 months, it
+expects to reach about 375 keys and Rs 150 crore revenue, then double to
+750 keys and Rs 300 crore by 2031, generating at least Rs 100 crore free
+cash flow. Archer remains debt‑free, focuses on owned, leased, and
+managed properties, and is exploring new locations like Coorg and
+wildlife parks</p>
+<p><em><a
+href="https://economictimes.indiatimes.com/industry/services/hotels-/-restaurants/archer-hospitality-targets-rs-300-cr-revenue-750-keys-by-2031-plans-rs-200-cr-investment/articleshow/136260591.cms">economictimes.indiatimes.com</a>
+</em></p>
+</div>
+<div id="sarvams-trillionparameter-model-costs-150200-million"
+class="section level2">
+<h2>Sarvam’s Trillion‑Parameter Model Costs $150‑200 Million</h2>
+<p>Sarvam plans to build a trillion‑parameter AI model in India,
+estimating a $150‑200 million spend on data, compute, and research. The
+effort follows its 105‑billion‑parameter flagship and aims to launch
+within months, while the company expands revenue through voice AI, token
+services, compute rentals, and a training program, positioning itself
+alongside government‑backed BharatGen as a key AI developer in India</p>
+<p><em><a
+href="https://www.livemint.com/companies/news/sarvams-trillion-parameter-model-to-cost-150-200-million-says-co-founder-pratyush-kumar-report-11795930164736.html">livemint.com</a>
+</em></p>
+</div>
+<div
+id="indias-russian-oil-imports-decline-as-refineries-shift-to-middle-east-and-diversify-sources"
+class="section level2">
+<h2>India’s Russian Oil Imports Decline as Refineries Shift to Middle
+East and Diversify Sources</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HINDPETRO.html">HINDPETRO</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BPCL.html">BPCL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.IOC.html">IOC</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ATHERENERG.html">ATHERENERG</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.RELIANCE.html">RELIANCE</a></p>
+<p>India’s Russian crude imports fell to about 1.65 mbd in November from
+a July peak of 2.8 mbd, as higher freight costs, narrower discounts, and
+improved Middle‑Eastern supplies—especially from Saudi Arabia and
+Iraq—prompt refiners to diversify. Overall crude imports stay strong,
+driven by high refinery utilization and export opportunities. While most
+refiners are balancing Russian, Middle‑Eastern, and Atlantic‑Basin
+barrels, Reliance has increased its Russian purchases, whereas Nayara
+remains heavily reliant on Russia. State‑run refiners are expected to
+maintain a mixed sourcing strategy. Kpler projects Russian imports to
+hold at 1.5‑1.7 mbd in December, with continued competition from
+Middle‑Eastern, Brazilian, Venezuelan, and West African supplies</p>
+<p><em><a
+href="https://economictimes.indiatimes.com/industry/energy/oil-gas/indias-russian-oil-imports-slide-as-middle-east-supplies-recover-refiners-diversify-crude-sourcing/articleshow/136259788.cms">economictimes.indiatimes.com</a>
+</em></p>
+</div>
+<div id="starlink-used-by-iran-in-conflict-with-u.s"
+class="section level2">
+<h2>Starlink Used by Iran in Conflict with U.S</h2>
+<p>Tehran allegedly employed SpaceX’s Starlink satellite internet for
+military communications against U.S. forces, prompting Elon Musk’s anger
+over unauthorized use. The report also noted U.S. military use of a
+cheaper “Starshield” plan for drones. While Starlink lacks a license in
+Iran, terminals have entered the country, raising dilemmas about
+shutting down the service versus protecting civilian connectivity. Past
+controversies include Starlink’s role in Ukraine, highlighting
+challenges in controlling dual-use satellite networks</p>
+<p><em><a
+href="https://www.livemint.com/companies/news/usiran-war-tehran-reportedly-used-starlink-internet-service-to-attack-us-forces-musk-fumed-over-unauthorised-use-11795927102744.html">livemint.com</a>
+</em></p>
+</div>
+<div id="tata-sons-pushes-ahead-with-ipo-amid-internal-dispute"
+class="section level2">
+<h2>Tata Sons Pushes Ahead with IPO Amid Internal Dispute</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.YESBANK.html">YESBANK</a></p>
+<p>Tata Sons’ board, led by Executive Chairman N. Chandrasekaran, is set
+to vote on a public listing at its November 30, 2026 meeting despite
+opposition from Noel Tata and the Sir Dorabji Tata Trust. The move,
+supported by the RBI, government and a board majority, would reverse
+Ratan Tata’s 2017 decision to keep the holding company private and aims
+to dilute the Shapoorji Pallonji Group’s stake. Legal challenges from
+the trusts have been rejected, and the board also plans to reappoint
+Chandrasekaran, consider restructuring proposals, and convene an EGM for
+shareholder approval</p>
+<p><em><a
+href="https://www.livemint.com/companies/news/tata-sons-listing-back-on-the-table-board-set-to-push-ipo-proposal-despite-noel-tata-opposition-11795924540903.html">livemint.com</a>
+</em></p>
+</div>
+<div
+id="russian-vc-vitaly-bezrodnykh-holds-secret-billion-dollar-stake-in-tether"
+class="section level2">
+<h2>Russian VC Vitaly Bezrodnykh Holds Secret Billion-Dollar Stake in
+Tether</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BMWVENTLTD.html">BMWVENTLTD</a>
+<code>PARNAXLAB</code></p>
+<p>Vitaly Bezrodnykh, a 56‑year‑old former Kaspersky Lab executive and
+founder of Fulgur Ventures, has reportedly owned over $1 billion of
+Tether (USDT) since 2017, making him a major hidden shareholder in the
+world’s largest stablecoin. Born in Novosibirsk, he holds an MBA from
+UC Berkeley and previously oversaw Kaspersky’s international expansion.
+Corporate filings link him to a Swiss‑registered building housing
+Plan B’s headquarters and a Bahamian entity, Sunburn Properties. Tether,
+based in El Salvador, reports $4.5 bn profit in nine months to September
+and $174 bn in tokens in circulation, with other known shareholders
+including Giancarlo Devasini, Paolo Ardoino, and Christopher Harborne.
+The disclosure highlights the opaque ownership of major stablecoin
+issuers</p>
+<p><em><a
+href="https://www.livemint.com/companies/people/who-is-vitaly-bezrodnykh-russian-billionaire-with-secret-multibillion-dollar-stake-in-tether-report-11795925884343.html">livemint.com</a>
+</em></p>
+</div>
+<div
+id="india-revamps-deepwater-oil-licensing-to-attract-foreign-investors-drops-revenueshare-bids"
+class="section level2">
+<h2>India Revamps Deepwater Oil Licensing to Attract Foreign Investors,
+Drops Revenue‑Share Bids</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ONGC.html">ONGC</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.OIL.html">OIL</a></p>
+<p>India has overhauled the fiscal and technical bidding framework for
+18 deepwater and ultra‑deepwater blocks, eliminating revenue‑share
+bidding for Category‑I basins and shifting evaluation to seismic work,
+drilling experience, and exploration programmes. The government will
+only take a revenue share if operators earn a windfall (&gt; $2.5 bn
+annually) in the first five years, with a minimum 5% share thereafter.
+Financial eligibility rules are relaxed for consortia with ONGC/OIL as
+operators, net‑worth guarantees are simplified, and bid‑security
+requirements are eased. The deadline for bids is extended to Dec 17,
+aiming to draw more foreign oil majors into India’s offshore exploration
+under the Samudra Manthan initiative</p>
+<p><em><a
+href="https://economictimes.indiatimes.com/industry/energy/oil-gas/india-makes-deepwater-oil-exploration-more-attractive-to-foreign-players-scraps-revenue-share-bidding/articleshow/136259322.cms">economictimes.indiatimes.com</a>
+</em></p>
+</div>
+<div id="samsung-to-unveil-humanoid-robot-prototype-at-ces-in-january"
+class="section level2">
+<h2>Samsung to Unveil Humanoid Robot Prototype at CES in January</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BDL.html">BDL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.RAINBOW.html">RAINBOW</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BEL.html">BEL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HYUNDAI.html">HYUNDAI</a></p>
+<p>Samsung’s new Robotics eXperience (RX) unit showcased a full‑body
+humanoid robot to its board, highlighting advanced hand‑manipulation
+capabilities for factory tasks. The company plans a public debut at the
+January Consumer Electronics Show, aims to build a production line in
+Gumi, and is targeting both manufacturing automation and future
+consumer/elder‑care robots, while expanding its robotics footprint
+through investments and its stake in Rainbow Robotics</p>
+<p><em><a
+href="https://economictimes.indiatimes.com/industry/cons-products/electronics/samsung-joins-tesla-chinas-unitree-in-humanoid-robot-race-plans-january-debut-of-prototype-what-we-know/articleshow/136259000.cms">economictimes.indiatimes.com</a>
+</em></p>
+</div>
+<div id="mercor" class="section level2">
+<h2>Mercor</h2>
+<p>Youngest AI Billionaire Highlight – At 22, Surya Midha tops the list
+of the ten youngest self‑made AI billionaires, holding a $2.2 billion
+stake in Mercor. He co‑founded the AI
+recruiting‑turned‑expert‑marketplace in 2023, and alongside fellow
+23‑year‑olds Brendan Foody and Adarsh Hiremath, each now controls a
+$2.2 billion share. The MobiusPay report, based on Forbes 2026 data,
+ranks other young founders from Cursor, Lovable, Scale AI and
+ElevenLabs, noting that most fortunes are paper wealth tied to
+private‑company equity and may shift once shares become liquid</p>
+<p><em><a
+href="https://www.livemint.com/companies/people/22yearold-surya-midha-tops-list-of-10-youngest-self-made-ai-billionaires-mercor-cursor-founders-dominate-report-11795919643926.html">livemint.com</a>
+</em></p>
+</div>
+<div id="aliko-dangotes-mega-refinery-targets-africas-largest-ipo"
+class="section level2">
+<h2>Aliko Dangote’s Mega Refinery Targets Africa’s Largest IPO</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.GANDHAR.html">GANDHAR</a></p>
+<p>Nigerian billionaire Aliko Dangote, founder of the Dangote Group, is
+launching a minority‑stake IPO for his $20 billion Dangote Petroleum
+Refinery and Petrochemicals in Lagos on Dec 1. Priced at 525 naira
+($0.39) per share, the offering—valued at about $47‑$48 billion—has been
+heavily oversubscribed by investors from all 54 African nations and 120
+countries, prompting plans to increase the size by up to 30 % to roughly
+$2.1 billion. The IPO aims to give ordinary Nigerians a chance to own
+shares, with a minimum subscription of 10 shares. Post‑offering Dangote
+will retain ~83.5 % ownership, while state oil firm NNPC’s stake falls
+to ~6.5 %. The refinery, capable of processing 650,000‑700,000 barrels
+per day, is poised to become Africa’s biggest publicly listed firm,
+eclipsing current market leaders. Dangote, 69, graduated from Al‑Azhar
+University, holds honorary doctorates, and is Africa’s richest person
+with a net worth of $53.8 billion (35th globally). He also chairs
+Dangote Cement, serves on multiple international boards, and is active
+in global health, education, and business initiatives</p>
+<p><em><a
+href="https://www.livemint.com/companies/people/who-is-aliko-dangote-africa-s-richest-man-taking-mega-refinery-public-in-blockbuster-ipo-net-worth-career-education-11795919650185.html">livemint.com</a>
+</em></p>
+</div>
+<div id="united-fidelity-bank-closure-and-fdic-takeover"
+class="section level2">
+<h2>United Fidelity Bank Closure and FDIC Takeover</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.IDFCFIRSTB.html">IDFCFIRSTB</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BVCL.html">BVCL</a>
+<code>MCDOWELL-N</code></p>
+<p>On November 27 2026, federal regulators closed Indiana‑based United
+Fidelity Bank, appointing the FDIC as receiver. First Citizens Bank
+&amp; Trust was selected in a competitive bid to assume all deposits and
+assets, with branches reopening under its name. Depositors retain full
+FDIC insurance and can continue using existing branches and ATMs while
+systems transition. The failure, the largest in two years, is projected
+to cost the Deposit Insurance Fund about $1.83 billion; United Fidelity
+held roughly $5.9 billion in assets and $5.4 billion in deposits. This
+marks the seventh U.S. bank failure of 2026, reflecting ongoing sector
+stress similar to earlier collapses like Silicon Valley Bank and First
+Republic</p>
+<p><em><a
+href="https://www.livemint.com/companies/news/us-regulators-shut-indiana-based-united-fidelity-bank-marking-biggest-failure-in-2-years-heres-all-you-need-to-know-11795918957098.html">livemint.com</a>
+</em></p>
+</div>
+<div
+id="trump-backed-world-liberty-token-drops-50-amid-binance-auto-closure-and-legal-scrutiny"
+class="section level2">
+<h2>Trump-backed World Liberty token drops 50% amid Binance auto-closure
+and legal scrutiny</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.LIBERTSHOE.html">LIBERTSHOE</a></p>
+<p>The WLFI token fell from $0.039 to $0.018, a 50% overnight loss and
+over 90% decline since September 2025, after Binance reportedly
+auto‑settled outstanding perpetual futures contracts. World Liberty
+blamed Binance, while the exchange said it is reviewing market activity.
+The plunge follows lawsuits alleging Trump and his family profited
+illegally from crypto deals and a dispute with former advisor Justin
+Sun. The episode underscores extreme crypto volatility and concerns over
+investor protection and regulatory oversight</p>
+<p><em><a
+href="https://www.livemint.com/companies/trumpbacked-world-liberty-crypto-token-falls-around-50-overnight-what-we-know-so-far-11795914486833.html">livemint.com</a>
+</em></p>
+</div>
+<div
+id="brazil-federal-police-arrest-former-banco-master-partner-over-credcesta-fraud"
+class="section level2">
+<h2>Brazil Federal Police Arrest Former Banco Master Partner Over
+Credcesta Fraud</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BANCOINDIA.html">BANCOINDIA</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MASTERTR.html">MASTERTR</a></p>
+<p>Brazil’s Federal Police have arrested Augusto Lima, a former partner
+at Banco Master SA, for allegedly breaching court restrictions by
+secretly controlling the profitable payroll‑loan firm Credcesta. The
+preventive arrest, ordered by the Supreme Court, is part of the
+“Compliance Zero” probe into suspected criminal organization,
+money‑laundering and fraud tied to Banco Master. Lima, who renamed the
+liquidated Banco Voiter as Banco Pleno, is accused of leveraging
+political connections with Workers Party figures, including Senator
+Jaques Wagner, to expand Credcesta’s business, prompting a broader
+investigation into the bank’s ties to Brazil’s political
+establishment</p>
+<p><em><a
+href="https://www.livemint.com/companies/brazils-police-arrest-banker-with-ties-to-banco-master-case-11795911127211.html">livemint.com</a>
+</em></p>
+</div>
+
+&nbsp;
+&nbsp;
+<hr />
+<p style="text-align: center;">Copyright &copy; 2023 SAS Data Analytics Pvt. Ltd. All rights reserved.</p>
+<p style="text-align: center;"><a href="https://github.com/stockviz/reports/issues">&#x1F41E;</a></p>
+
+
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,3284 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+
+
+<title>Daily Media Digest</title>
+
+<script src="rmdlib/header-attrs-2.30/header-attrs.js"></script>
+<script src="rmdlib/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="rmdlib/bootstrap-3.3.5/css/flatly.min.css" rel="stylesheet" />
+<script src="rmdlib/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="rmdlib/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="rmdlib/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="rmdlib/navigation-1.1/tabsets.js"></script>
+<link href="rmdlib/font-awesome-6.4.0/css/all.min.css" rel="stylesheet" />
+<link href="rmdlib/font-awesome-6.4.0/css/v4-shims.min.css" rel="stylesheet" />
+<meta name="description" content="StockViz Dashboard Predicton Markets - Kalshi and Polymarket" />
+<meta property="og:image" content="https://avatars3.githubusercontent.com/u/21966469?s=400&v=4" />
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+
+
+
+
+
+
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+
+
+<div class="navbar navbar-inverse  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">StockViz</a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-globe"></span>
+     
+    Macro
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="https://stockviz.github.io/reports01/macro/rp-bnd.html">Fixed Income</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/macro/rp-cur.html">Currencies</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/macro/rp-cmdy.html">Commodities</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-arrows-v"></span>
+     
+    52w H&amp;L
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/52wk-IN.html">India</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/52wk-US.html">US</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-rocket"></span>
+     
+    ATH
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/ath-IN.html">India</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/ath-US.html">US</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-magnet"></span>
+     
+    Drawdowns
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/drawdowns-IN.html">India</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/drawdowns-US.html">US</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-train"></span>
+     
+    Streaks
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/streaks-IN.html">India</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/streaks-US.html">US</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-hand-pointer-o"></span>
+     
+    Indian Indices
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="https://stockviz.github.io/reports01/index/rp-risk.html">Performance Metrics</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/index/rp-IN.html">Index Changes</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/index/rp-MKT-CAP.html">Classification Changes</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/index/rp-industry.html">Industry Metrics</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/index/rp-syn.html">Synthetic Indices</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/index/rp-vol-NIFTY.html">NIFTY Volatility</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/index/rp-valuations.html">Valuations</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/results-IN.html">Result Dates</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports02/eq-in/rp-margin.html">Margin Report</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-shopping-bag"></span>
+     
+    Funds
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="https://stockviz.github.io/reports03/mf/rp-IN.html">Indian Mutual Funds</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports03/pms/rp-IN.html">Indian PMS</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports02/etf-us/rp-risk.html">US ETFs</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports02/etf-us/rp-sector.html">US Sector ETFs</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports02/etf-us/rp-country.html">Country $ ETFs</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-percent"></span>
+     
+    Fama-French
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="https://stockviz.github.io/reports02/etf-us/rp-fama-french-industry.html">Industry</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports02/etf-us/rp-fama-french-factors.html">Factors</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports02/etf-us/rp-fama-french-regression.html">Regressions</a>
+    </li>
+  </ul>
+</li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        <li>
+  <a href="https://stockviz.biz">
+    <span class="fa fa-home"></span>
+     
+  </a>
+</li>
+<li>
+  <a href="https://stockviz.substack.com">
+    <span class="fa fa-envelope-o"></span>
+     
+  </a>
+</li>
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+
+
+<h1 class="title toc-ignore">Daily Media Digest</h1>
+<h3 class="subtitle">2026-12-07</h3>
+
+</div>
+
+<div id="TOC">
+<ul>
+<li><a
+href="#captain-smith-macha-honored-as-ndtv-indian-of-the-year-2026"
+id="toc-captain-smith-macha-honored-as-ndtv-indian-of-the-year-2026">Captain
+Smith Macha Honored as NDTV Indian of the Year 2026</a></li>
+<li><a
+href="#skyroot-ceo-celebrates-indias-private-space-milestone-and-government-backing"
+id="toc-skyroot-ceo-celebrates-indias-private-space-milestone-and-government-backing">Skyroot
+CEO Celebrates India’s Private Space Milestone and Government
+Backing</a></li>
+<li><a href="#irans-call-for-negotiated-settlement-amid-rising-tensions"
+id="toc-irans-call-for-negotiated-settlement-amid-rising-tensions">Iran’s
+Call for Negotiated Settlement Amid Rising Tensions</a></li>
+<li><a href="#celebratory-speech-at-ndtv-young-indian-of-the-year-award"
+id="toc-celebratory-speech-at-ndtv-young-indian-of-the-year-award">Celebratory
+Speech at NDTV Young Indian of the Year Award</a></li>
+<li><a href="#lavrovs-leave-us-alone-message-and-its-context"
+id="toc-lavrovs-leave-us-alone-message-and-its-context">Lavrov’s “Leave
+Us Alone” Message and Its Context</a></li>
+<li><a
+href="#lahori-zeera-accelerates-growth-with-new-plants-healthfocused-lineup-youthdriven-strategy"
+id="toc-lahori-zeera-accelerates-growth-with-new-plants-healthfocused-lineup-youthdriven-strategy">Lahori
+Zeera Accelerates Growth with New Plants, Health‑Focused Line‑up &amp;
+Youth‑Driven Strategy</a></li>
+<li><a
+href="#day-1-highlights-of-the-invest-telangana-global-summit-2026"
+id="toc-day-1-highlights-of-the-invest-telangana-global-summit-2026">Day 1
+Highlights of the Invest Telangana Global Summit 2026</a></li>
+<li><a
+href="#gen-zs-newfound-control-over-time-and-flexible-work-are-turning-travel-into-a-lifestyle-spurring-demand-for-realtime-experiencerich-journeyswhether-splurging-on-boutique-stays-or-offbeat-adventures.-zostel-is-catering-to-both-budget-backpackers-and-premium-seekers-expanding-its-footprint-via-communityvetted-recommendations-european-partnerships-and-its-zotrips-grouptravel-brand-which-has-helped-lift-bookings-by-50-this-year.-the-company-remains-on-track-for-a-planned-ipo-in-three-to-four-years"
+id="toc-gen-zs-newfound-control-over-time-and-flexible-work-are-turning-travel-into-a-lifestyle-spurring-demand-for-realtime-experiencerich-journeyswhether-splurging-on-boutique-stays-or-offbeat-adventures.-zostel-is-catering-to-both-budget-backpackers-and-premium-seekers-expanding-its-footprint-via-communityvetted-recommendations-european-partnerships-and-its-zotrips-grouptravel-brand-which-has-helped-lift-bookings-by-50-this-year.-the-company-remains-on-track-for-a-planned-ipo-in-three-to-four-years">Gen
+Z’s newfound control over time and flexible work are turning travel into
+a lifestyle, spurring demand for real‑time, experience‑rich
+journeys—whether splurging on boutique stays or off‑beat adventures.
+Zostel is catering to both budget backpackers and premium seekers,
+expanding its footprint via community‑vetted recommendations, European
+partnerships, and its ZOTrips group‑travel brand, which has helped lift
+bookings by 50% this year. The company remains on track for a planned
+IPO in three to four years</a></li>
+<li><a
+href="#mike-waltz-defends-trumps-tech-russia-and-ukraine-policies"
+id="toc-mike-waltz-defends-trumps-tech-russia-and-ukraine-policies">Mike
+Waltz Defends Trump’s Tech, Russia, and Ukraine Policies</a></li>
+<li><a
+href="#india-business-hour-highlights-new-market-hours-wealth-creators-list-spicejet-crisis-diplomatic-push"
+id="toc-india-business-hour-highlights-new-market-hours-wealth-creators-list-spicejet-crisis-diplomatic-push">India
+Business Hour Highlights – New Market Hours, Wealth Creators List,
+SpiceJet Crisis &amp; Diplomatic Push</a></li>
+<li><a
+href="#challenges-in-indias-pm-vidyalakshmi-education-loan-scheme"
+id="toc-challenges-in-indias-pm-vidyalakshmi-education-loan-scheme">Challenges
+in India’s PM Vidyalakshmi Education Loan Scheme</a></li>
+<li><a
+href="#golden-globes-nominations-the-odyssey-leads-with-nine-nods-beef-dominates-tv"
+id="toc-golden-globes-nominations-the-odyssey-leads-with-nine-nods-beef-dominates-tv">2027
+Golden Globes Nominations: “The Odyssey” Leads with Nine Nods, “Beef”
+Dominates TV</a></li>
+<li><a href="#youtube-tightens-ai-music-monetization-rules"
+id="toc-youtube-tightens-ai-music-monetization-rules">YouTube Tightens
+AI Music Monetization Rules</a></li>
+<li><a href="#quantum-threat-or-panic-sell"
+id="toc-quantum-threat-or-panic-sell">Quantum Threat or Panic
+Sell</a></li>
+<li><a
+href="#india-canada-trade-deal-to-be-finalized-during-pm-modis-multicountry-tour"
+id="toc-india-canada-trade-deal-to-be-finalized-during-pm-modis-multicountry-tour">India-Canada
+Trade Deal to Be Finalized During PM Modi’s Multi‑Country Tour</a></li>
+<li><a
+href="#vaibhav-sooryavanshi-applauds-abhishek-sharmas-ndtv-indian-of-the-year-award"
+id="toc-vaibhav-sooryavanshi-applauds-abhishek-sharmas-ndtv-indian-of-the-year-award">Vaibhav
+Sooryavanshi Applauds Abhishek Sharma’s NDTV Indian of the Year
+Award</a></li>
+<li><a
+href="#ksh-internationals-exportdriven-growth-prospects-and-valuation-concerns"
+id="toc-ksh-internationals-exportdriven-growth-prospects-and-valuation-concerns">KSH
+International’s Export‑Driven Growth Prospects and Valuation
+Concerns</a></li>
+<li><a
+href="#indias-domestic-aviation-faces-dual-headwinds-demand-and-capacity"
+id="toc-indias-domestic-aviation-faces-dual-headwinds-demand-and-capacity">India’s
+Domestic Aviation Faces Dual Headwinds – Demand and Capacity</a></li>
+<li><a
+href="#micron-ceo-sanjay-mehrotra-honored-for-gujarat-semiconductor-success"
+id="toc-micron-ceo-sanjay-mehrotra-honored-for-gujarat-semiconductor-success">Micron
+CEO Sanjay Mehrotra Honored for Gujarat Semiconductor Success</a></li>
+<li><a
+href="#wall-street-extends-hours-amid-crypto-surge-global-economic-updates"
+id="toc-wall-street-extends-hours-amid-crypto-surge-global-economic-updates">Wall
+Street Extends Hours Amid Crypto Surge, Global Economic Updates</a></li>
+<li><a href="#abhishek-sharma-on-humility-mentorship-and-dreams"
+id="toc-abhishek-sharma-on-humility-mentorship-and-dreams">Abhishek
+Sharma on Humility, Mentorship, and Dreams</a></li>
+<li><a
+href="#sharvaris-witty-take-on-politics-and-her-gen-z-star-triumph"
+id="toc-sharvaris-witty-take-on-politics-and-her-gen-z-star-triumph">Sharvari’s
+Witty Take on Politics and Her Gen Z Star Triumph</a></li>
+<li><a href="#tesla-spacex-merger-talks-collapse-over-valuation"
+id="toc-tesla-spacex-merger-talks-collapse-over-valuation">Tesla, SpaceX
+Merger Talks Collapse Over Valuation</a></li>
+<li><a
+href="#ashishkumar-chauhans-triumph-from-10-lakh-to-13.8-crore-investors-and-nses-global-rise"
+id="toc-ashishkumar-chauhans-triumph-from-10-lakh-to-13.8-crore-investors-and-nses-global-rise">Ashishkumar Chauhan’s
+Triumph: From 10 Lakh to 13.8 Crore Investors and NSE’s Global
+Rise</a></li>
+<li><a
+href="#jsw-motors-ceo-sajjan-jindal-on-china-dependence-localization-and-ev-strategy"
+id="toc-jsw-motors-ceo-sajjan-jindal-on-china-dependence-localization-and-ev-strategy">JSW
+Motors CEO Sajjan Jindal on China Dependence, Localization, and EV
+Strategy</a></li>
+<li><a
+href="#china-airshow-2026-showcases-fighter-jets-and-aerospace-advances-in-zhuhai"
+id="toc-china-airshow-2026-showcases-fighter-jets-and-aerospace-advances-in-zhuhai">China
+Airshow 2026 Showcases Fighter Jets and Aerospace Advances in
+Zhuhai</a></li>
+<li><a href="#market-countdown-analysis-show-on-cnbc-tv18"
+id="toc-market-countdown-analysis-show-on-cnbc-tv18">Market Countdown
+&amp; Analysis Show on CNBC TV18</a></li>
+<li><a
+href="#pidilites-growth-strategy-amid-inflation-and-market-opportunities"
+id="toc-pidilites-growth-strategy-amid-inflation-and-market-opportunities">Pidilite’s
+Growth Strategy Amid Inflation and Market Opportunities</a></li>
+<li><a
+href="#spicejet-auditor-resigns-amid-cash-crunch-and-operational-halt"
+id="toc-spicejet-auditor-resigns-amid-cash-crunch-and-operational-halt">SpiceJet
+Auditor Resigns Amid Cash Crunch and Operational Halt</a></li>
+<li><a href="#cnbc-tv18-turns-27-and-launches-wealth-creators-list"
+id="toc-cnbc-tv18-turns-27-and-launches-wealth-creators-list">CNBC TV18 Turns 27 and Launches Wealth Creators List</a></li>
+<li><a
+href="#cnbc-tv18s-27th-anniversary-launches-inaugural-wealth-creators-list-highlights-and-insights"
+id="toc-cnbc-tv18s-27th-anniversary-launches-inaugural-wealth-creators-list-highlights-and-insights">CNBC
+TV18’s 27th Anniversary Launches Inaugural “Wealth Creators” List –
+Highlights and Insights</a></li>
+<li><a
+href="#aidriven-reskilling-hiring-murthys-call-to-indian-it-firms"
+id="toc-aidriven-reskilling-hiring-murthys-call-to-indian-it-firms">AI‑Driven
+Reskilling &amp; Hiring: Murthy’s Call to Indian IT Firms</a></li>
+<li><a
+href="#youtube-blocks-subscription-revenue-for-fully-aigenerated-music"
+id="toc-youtube-blocks-subscription-revenue-for-fully-aigenerated-music">YouTube
+Blocks Subscription Revenue for Fully AI‑Generated Music</a></li>
+<li><a
+href="#zydus-wellness-management-discusses-modest-price-hikes-strong-demand-and-regulatory-confidence"
+id="toc-zydus-wellness-management-discusses-modest-price-hikes-strong-demand-and-regulatory-confidence">Zydus
+Wellness Management Discusses Modest Price Hikes, Strong Demand and
+Regulatory Confidence</a></li>
+<li><a href="#ai-quantum-threats-push-bitcoin-to-3year-low"
+id="toc-ai-quantum-threats-push-bitcoin-to-3year-low">AI &amp; Quantum
+Threats Push Bitcoin to 3‑Year Low</a></li>
+<li><a
+href="#indias-first-electric-hydrofoil-water-taxi-devyaan-begins-trials-at-gateway-of-india"
+id="toc-indias-first-electric-hydrofoil-water-taxi-devyaan-begins-trials-at-gateway-of-india">India’s
+First Electric Hydrofoil Water Taxi DEVYAAN Begins Trials at Gateway of
+India</a></li>
+<li><a
+href="#market-signals-for-2027-global-trends-indian-rally-sector-leaders"
+id="toc-market-signals-for-2027-global-trends-indian-rally-sector-leaders">Market
+Signals for 2027: Global Trends, Indian Rally &amp; Sector
+Leaders</a></li>
+<li><a
+href="#zelenskys-defiant-armed-forces-day-address-cnbc-tv-18-promo"
+id="toc-zelenskys-defiant-armed-forces-day-address-cnbc-tv-18-promo">Zelensky’s
+Defiant Armed Forces Day Address &amp; CNBC TV 18 Promo</a></li>
+<li><a
+href="#zagals-recent-contract-wins-spark-9-stock-surge-amid-recovery-efforts"
+id="toc-zagals-recent-contract-wins-spark-9-stock-surge-amid-recovery-efforts">Zagal’s
+Recent Contract Wins Spark 9% Stock Surge Amid Recovery Efforts</a></li>
+<li><a href="#jsw-groups-roadmap-for-its-new-auto-venture"
+id="toc-jsw-groups-roadmap-for-its-new-auto-venture">JSW Group’s Roadmap
+for Its New Auto Venture</a></li>
+<li><a
+href="#au-small-finance-bank-plans-large-qip-to-raise-up-to-6000-cr"
+id="toc-au-small-finance-bank-plans-large-qip-to-raise-up-to-6000-cr">AU
+Small Finance Bank Plans Large QIP to Raise Up to ₹6,000 Cr</a></li>
+<li><a
+href="#nifty-its-vshaped-recovery-amid-earnings-and-currency-dynamics"
+id="toc-nifty-its-vshaped-recovery-amid-earnings-and-currency-dynamics">Nifty
+IT’s V‑Shaped Recovery Amid Earnings and Currency Dynamics</a></li>
+<li><a
+href="#indias-semiconductor-battery-chemicals-drive-12-new-plants-120150-bn-vision"
+id="toc-indias-semiconductor-battery-chemicals-drive-12-new-plants-120150-bn-vision">India’s
+Semiconductor &amp; Battery Chemicals Drive: 12 New Plants, $120‑150 bn
+Vision</a></li>
+<li><a
+href="#sula-vineyards-expands-into-rtd-market-with-game-on-carbonated-wine"
+id="toc-sula-vineyards-expands-into-rtd-market-with-game-on-carbonated-wine">Sula
+Vineyards Expands into RTD Market with “Game On” Carbonated
+Wine</a></li>
+<li><a
+href="#ravi-dharamshis-market-outlook-bullish-on-strategic-sectors-cautious-on-it"
+id="toc-ravi-dharamshis-market-outlook-bullish-on-strategic-sectors-cautious-on-it">Ravi
+Dharamshi’s Market Outlook: Bullish on Strategic Sectors, Cautious on
+IT</a></li>
+<li><a href="#market-ends-on-strong-surge"
+id="toc-market-ends-on-strong-surge">Market Ends On Strong
+Surge</a></li>
+<li><a
+href="#lockharts-new-superbug-antibiotic-zenic-set-for-indian-launch-and-global-ambitions"
+id="toc-lockharts-new-superbug-antibiotic-zenic-set-for-indian-launch-and-global-ambitions">Lockhart’s
+New Super‑bug Antibiotic Zenic Set for Indian Launch and Global
+Ambitions</a></li>
+<li><a
+href="#julius-baers-rupen-rajguru-on-itsector-valuation-and-tactical-trade-outlook"
+id="toc-julius-baers-rupen-rajguru-on-itsector-valuation-and-tactical-trade-outlook">Julius Baer’s
+Rupen Rajguru on IT‑Sector Valuation and Tactical Trade Outlook</a></li>
+<li><a href="#el-nino-forecast-and-agricultural-impact-2027"
+id="toc-el-nino-forecast-and-agricultural-impact-2027">El Nino Forecast
+and Agricultural Impact 2027</a></li>
+<li><a
+href="#vijay-chopra-cautions-against-nbfcs-amid-inflation-and-rate-hikes"
+id="toc-vijay-chopra-cautions-against-nbfcs-amid-inflation-and-rate-hikes">Vijay
+Chopra Cautions Against NBFCs Amid Inflation and Rate Hikes</a></li>
+<li><a href="#indias-kaal-drone-secures-first-gulf-export-to-oman"
+id="toc-indias-kaal-drone-secures-first-gulf-export-to-oman">India’s
+Kaal Drone Secures First Gulf Export to Oman</a></li>
+<li><a
+href="#jsw-groups-dualbrand-ev-strategy-mg-and-jsw-motors-aim-for-20-market-share"
+id="toc-jsw-groups-dualbrand-ev-strategy-mg-and-jsw-motors-aim-for-20-market-share">JSW Group’s
+Dual‑Brand EV Strategy: MG and JSW Motors Aim for 20% Market
+Share</a></li>
+<li><a
+href="#bajaj-finance-boosts-fy27-outlook-and-sets-ambitious-fy31-aum-target"
+id="toc-bajaj-finance-boosts-fy27-outlook-and-sets-ambitious-fy31-aum-target">Bajaj
+Finance Boosts FY27 Outlook and Sets Ambitious FY31 AUM Target</a></li>
+<li><a
+href="#spicejet-auditor-resigns-amid-flagged-discrepancies-and-funding-uncertainty"
+id="toc-spicejet-auditor-resigns-amid-flagged-discrepancies-and-funding-uncertainty">SpiceJet
+Auditor Resigns Amid Flagged Discrepancies and Funding
+Uncertainty</a></li>
+<li><a href="#midcap-market-recap-it-pharma-lead-while-financials-lag"
+id="toc-midcap-market-recap-it-pharma-lead-while-financials-lag">Mid‑Cap
+Market Recap: IT, Pharma Lead While Financials Lag</a></li>
+<li><a
+href="#investment-insights-on-tata-steel-torrent-power-solar-industries-and-hyundai-motor-india"
+id="toc-investment-insights-on-tata-steel-torrent-power-solar-industries-and-hyundai-motor-india">Investment
+Insights on Tata Steel, Torrent Power, Solar Industries, and Hyundai
+Motor India</a></li>
+<li><a
+href="#cnbc-tv18-27year-anniversary-market-snapshot-budget-priorities-regulatory-updates-telangana-summit"
+id="toc-cnbc-tv18-27year-anniversary-market-snapshot-budget-priorities-regulatory-updates-telangana-summit">CNBC
+TV18 27‑Year Anniversary: Market Snapshot, Budget Priorities, Regulatory
+Updates &amp; Telangana Summit</a></li>
+<li><a href="#it-services-as-a-contrarian-bet-for-2027"
+id="toc-it-services-as-a-contrarian-bet-for-2027">IT Services as a
+Contrarian Bet for 2027</a></li>
+<li><a
+href="#mcxs-growth-driven-by-new-products-regulatory-support-and-rising-commodity-demand"
+id="toc-mcxs-growth-driven-by-new-products-regulatory-support-and-rising-commodity-demand">MCX’s
+Growth Driven by New Products, Regulatory Support, and Rising Commodity
+Demand</a></li>
+<li><a
+href="#acutas-chemicals-cdmodriven-growth-and-diversification-strategy"
+id="toc-acutas-chemicals-cdmodriven-growth-and-diversification-strategy">Acutas
+Chemicals’ CDMO‑Driven Growth and Diversification Strategy</a></li>
+<li><a
+href="#awfis-space-solutions-roadmap-to-higher-margins-and-growth"
+id="toc-awfis-space-solutions-roadmap-to-higher-margins-and-growth">Awfis
+Space Solutions: Roadmap to Higher Margins and Growth</a></li>
+<li><a
+href="#cnbc-tv18s-27th-anniversary-launch-of-the-wealth-creators-list"
+id="toc-cnbc-tv18s-27th-anniversary-launch-of-the-wealth-creators-list">CNBC
+TV18’s 27th Anniversary: Launch of the Wealth Creators List</a></li>
+<li><a
+href="#sensex-gains-180-points-nifty-at-25760-it-pharma-fuel-rally"
+id="toc-sensex-gains-180-points-nifty-at-25760-it-pharma-fuel-rally">Sensex
+Gains 180 Points, Nifty At 25,760; IT, Pharma Fuel Rally</a></li>
+<li><a
+href="#cnbc-tv18s-27th-birthday-special-market-overview-indigo-paints-buyback-rbi-survey-expert-insights"
+id="toc-cnbc-tv18s-27th-birthday-special-market-overview-indigo-paints-buyback-rbi-survey-expert-insights">CNBC
+TV18’s 27th Birthday Special: Market Overview, Indigo Paints Buyback,
+RBI Survey &amp; Expert Insights</a></li>
+<li><a href="#global-investing-strategies-for-indian-investors"
+id="toc-global-investing-strategies-for-indian-investors">Global
+Investing Strategies for Indian Investors</a></li>
+<li><a
+href="#shaping-indias-future-through-education-allens-powering-indias-potential-initiative"
+id="toc-shaping-indias-future-through-education-allens-powering-indias-potential-initiative">Shaping
+India’s Future Through Education: Allen’s Powering India’s Potential
+Initiative</a></li>
+<li><a href="#pm-modis-temple-visit-and-cnbc-market-opening"
+id="toc-pm-modis-temple-visit-and-cnbc-market-opening">PM Modi’s Temple
+Visit and CNBC Market Opening</a></li>
+<li><a
+href="#banking-outlook-2027-credit-growth-to-moderate-no-systemic-stress-expected"
+id="toc-banking-outlook-2027-credit-growth-to-moderate-no-systemic-stress-expected">Banking
+Outlook 2027: Credit Growth to Moderate, No Systemic Stress
+Expected</a></li>
+<li><a
+href="#indias-market-on-the-radar-of-global-capital-ai-trade-and-sectoral-bets"
+id="toc-indias-market-on-the-radar-of-global-capital-ai-trade-and-sectoral-bets">India’s
+market on the radar of global capital, AI trade, and sectoral
+bets</a></li>
+<li><a
+href="#indigo-paints-announces-rs-200-cr-share-buyback-amid-strong-q3-outlook"
+id="toc-indigo-paints-announces-rs-200-cr-share-buyback-amid-strong-q3-outlook">Indigo
+Paints Announces Rs 200 Cr Share Buyback Amid Strong Q3 Outlook</a></li>
+<li><a
+href="#bond-market-digest-rbi-rate-hike-us-jobs-surprise-and-upcoming-sdl-auction"
+id="toc-bond-market-digest-rbi-rate-hike-us-jobs-surprise-and-upcoming-sdl-auction">Bond
+Market Digest: RBI Rate Hike, US Jobs Surprise, and Upcoming SDL
+Auction</a></li>
+<li><a
+href="#market-outlook-2027-nifty-target-sip-milestone-global-diversification"
+id="toc-market-outlook-2027-nifty-target-sip-milestone-global-diversification">Market
+Outlook 2027: Nifty Target, SIP Milestone &amp; Global
+Diversification</a></li>
+<li><a
+href="#parag-thakkars-bank-recommendations-buy-on-dips-with-a-positive-outlook"
+id="toc-parag-thakkars-bank-recommendations-buy-on-dips-with-a-positive-outlook">Parag
+Thakkar’s Bank Recommendations: Buy on Dips with a Positive
+Outlook</a></li>
+<li><a
+href="#travelstack-tech-ipo-growth-prospects-profitability-outlook-and-cash-flow-dynamics"
+id="toc-travelstack-tech-ipo-growth-prospects-profitability-outlook-and-cash-flow-dynamics">TravelStack
+Tech IPO: Growth Prospects, Profitability Outlook, and Cash Flow
+Dynamics</a></li>
+<li><a
+href="#strategic-focus-brand-discipline-and-margins-rajiv-bajaj-on-bajaj-autos-evolution-and-future"
+id="toc-strategic-focus-brand-discipline-and-margins-rajiv-bajaj-on-bajaj-autos-evolution-and-future">Strategic
+Focus, Brand Discipline, and Margins: Rajiv Bajaj on Bajaj Auto’s
+Evolution and Future</a></li>
+<li><a href="#ajanta-pharmas-growth-strategy-and-u.s.-outlook"
+id="toc-ajanta-pharmas-growth-strategy-and-u.s.-outlook">Ajanta Pharma’s
+Growth Strategy and U.S. Outlook</a></li>
+<li><a
+href="#precious-metals-rally-amid-weak-us-jobs-data-and-fed-outlook"
+id="toc-precious-metals-rally-amid-weak-us-jobs-data-and-fed-outlook">Precious
+Metals Rally Amid Weak US Jobs Data and Fed Outlook</a></li>
+<li><a href="#rbi-repo-rate-hike-boosts-bnbs-nim-and-credit-outlook"
+id="toc-rbi-repo-rate-hike-boosts-bnbs-nim-and-credit-outlook">RBI Repo
+Rate Hike Boosts BNB’s NIM and Credit Outlook</a></li>
+<li><a href="#cnbc-tv18-27th-anniversary-celebration"
+id="toc-cnbc-tv18-27th-anniversary-celebration">CNBC TV18 27th
+Anniversary Celebration</a></li>
+<li><a
+href="#cnbc-tv18-marks-27year-milestone-with-inaugural-wealth-creators-list"
+id="toc-cnbc-tv18-marks-27year-milestone-with-inaugural-wealth-creators-list">CNBC
+TV18 Marks 27‑Year Milestone with Inaugural “Wealth Creators”
+List</a></li>
+<li><a href="#celebrating-27-years-of-cnbc-tv18"
+id="toc-celebrating-27-years-of-cnbc-tv18">Celebrating 27 Years of
+CNBC-TV18</a></li>
+<li><a
+href="#s.-narayans-market-outlook-contrarian-plays-rate-hike-impact-and-a-positive-stance-on-insurance"
+id="toc-s.-narayans-market-outlook-contrarian-plays-rate-hike-impact-and-a-positive-stance-on-insurance">S.
+Narayan’s Market Outlook: Contrarian Plays, Rate Hike Impact and a
+Positive Stance on Insurance</a></li>
+<li><a
+href="#ncdex-leverages-ibm-linuxone-to-build-a-resilient-aiready-market-infrastructure"
+id="toc-ncdex-leverages-ibm-linuxone-to-build-a-resilient-aiready-market-infrastructure">NCDEX
+Leverages IBM LinuxONE to Build a Resilient, AI‑Ready Market
+Infrastructure</a></li>
+<li><a
+href="#shadowfaxs-191-surge-vs.-delhiverys-14-drivers-of-outperformance"
+id="toc-shadowfaxs-191-surge-vs.-delhiverys-14-drivers-of-outperformance">Shadowfax’s
+191% Surge vs. Delhivery’s 14%: Drivers of Outperformance</a></li>
+<li><a
+href="#adani-ports-expands-with-17th-domestic-port-announces-2000-crore-investment-plan"
+id="toc-adani-ports-expands-with-17th-domestic-port-announces-2000-crore-investment-plan">Adani
+Ports Expands With 17th Domestic Port, Announces ₹2,000 Crore Investment
+Plan</a></li>
+<li><a
+href="#market-opening-overview-it-pharma-lead-gains-select-movers-highlighted"
+id="toc-market-opening-overview-it-pharma-lead-gains-select-movers-highlighted">Market
+Opening Overview: IT, Pharma Lead Gains, Select Movers
+Highlighted</a></li>
+<li><a
+href="#cio-jonathan-barratt-on-crude-outlook-fed-policy-silver-value-and-equity-risks"
+id="toc-cio-jonathan-barratt-on-crude-outlook-fed-policy-silver-value-and-equity-risks">CIO
+Jonathan Barratt on Crude Outlook, Fed Policy, Silver Value and Equity
+Risks</a></li>
+<li><a href="#celebrating-27-years-of-cnbc-tv18-1"
+id="toc-celebrating-27-years-of-cnbc-tv18-1">Celebrating 27 Years of
+CNBC TV18</a></li>
+<li><a
+href="#market-outlook-rate-hikes-sector-picks-and-tactical-trades"
+id="toc-market-outlook-rate-hikes-sector-picks-and-tactical-trades">Market
+Outlook: Rate Hikes, Sector Picks, and Tactical Trades</a></li>
+<li><a
+href="#friday-market-movers-bank-of-india-rises-quick-heal-soars-city-union-bank-slides"
+id="toc-friday-market-movers-bank-of-india-rises-quick-heal-soars-city-union-bank-slides">Friday
+Market Movers: Bank of India Rises, Quick Heal Soars, City Union Bank
+Slides</a></li>
+<li><a
+href="#fed-hawkish-outlook-tech-turmoil-signal-opportunities-in-emerging-markets"
+id="toc-fed-hawkish-outlook-tech-turmoil-signal-opportunities-in-emerging-markets">Fed
+Hawkish Outlook &amp; Tech Turmoil Signal Opportunities in Emerging
+Markets</a></li>
+<li><a
+href="#key-stocks-of-the-day-positive-caps-approvals-and-market-moves"
+id="toc-key-stocks-of-the-day-positive-caps-approvals-and-market-moves">Key
+Stocks of the Day – Positive Caps, Approvals, and Market Moves</a></li>
+<li><a
+href="#us-futures-slip-as-openai-miss-and-weak-jobs-data-drag-markets-indian-indices-await-key-levels-amid-rbi-rate-hike-and-new-trading-rules"
+id="toc-us-futures-slip-as-openai-miss-and-weak-jobs-data-drag-markets-indian-indices-await-key-levels-amid-rbi-rate-hike-and-new-trading-rules">US
+Futures Slip as OpenAI Miss and Weak Jobs Data Drag Markets; Indian
+Indices Await Key Levels Amid RBI Rate Hike and New Trading
+Rules</a></li>
+<li><a
+href="#asian-markets-mixed-amid-ai-concerns-wall-street-futures-volatile-cnbc-tv18-celebrates-27-years"
+id="toc-asian-markets-mixed-amid-ai-concerns-wall-street-futures-volatile-cnbc-tv18-celebrates-27-years">Asian
+Markets Mixed Amid AI Concerns, Wall Street Futures Volatile; CNBC TV18
+Celebrates 27 Years</a></li>
+<li><a href="#strong-start-for-oil-and-gold-amid-middle-east-tensions"
+id="toc-strong-start-for-oil-and-gold-amid-middle-east-tensions">Strong
+Start for Oil and Gold Amid Middle East Tensions</a></li>
+<li><a
+href="#flat-start-expected-for-indian-markets-amid-global-volatility"
+id="toc-flat-start-expected-for-indian-markets-amid-global-volatility">Flat
+Start Expected for Indian Markets Amid Global Volatility</a></li>
+</ul>
+</div>
+
+<div id="captain-smith-macha-honored-as-ndtv-indian-of-the-year-2026"
+class="section level2">
+<h2>Captain Smith Macha Honored as NDTV Indian of the Year 2026</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.NDTV.html">NDTV</a></p>
+<p>Captain Smith Macha was celebrated at the NDTV Indian of the Year
+2026 ceremony for his heroic actions during a mid‑flight emergency on
+flight 1073, where he safely landed the aircraft and saved 174
+passengers. The ceremony featured speeches praising his courage,
+composure, and impact, with family members receiving the award on his
+behalf and acknowledgments of his ongoing recovery and the nation’s
+gratitude</p>
+<p><em>NDTV: <a href="https://youtu.be/wk2r2RY4AkI"
+class="uri">https://youtu.be/wk2r2RY4AkI</a> 01:50 (474s) </em></p>
+</div>
+<div
+id="skyroot-ceo-celebrates-indias-private-space-milestone-and-government-backing"
+class="section level2">
+<h2>Skyroot CEO Celebrates India’s Private Space Milestone and
+Government Backing</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.AWFIS.html">AWFIS</a></p>
+<p>The CEO lauds Skyroot’s record‑breaking first‑flight success,
+highlighting the youthful team’s achievement in making India the third
+nation with a privately‑operated orbital launch. He credits Prime
+Minister Modi’s reforms for opening the space sector to private
+enterprises, enabling rapid development of rockets, satellites, and
+future reusable launch systems. Looking ahead, the company aims for
+monthly, then weekly, launches, while emphasizing continued
+collaboration with ISRO and the importance of deep‑tech innovation in
+India’s defense and space industries</p>
+<p><em>NDTV: <a href="https://youtu.be/qkTyuVGtP4c"
+class="uri">https://youtu.be/qkTyuVGtP4c</a> 01:29 (493s) </em></p>
+</div>
+<div id="irans-call-for-negotiated-settlement-amid-rising-tensions"
+class="section level2">
+<h2>Iran’s Call for Negotiated Settlement Amid Rising Tensions</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MOTILALOFS.html">MOTILALOFS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TVVISION.html">TVVISION</a></p>
+<p>The speaker emphasizes that military action and sanctions have failed
+to resolve the Iran‑U.S. conflict, citing recent incidents and the
+collapse of previous agreements (JCPOA and a Trump‑era MOU). He argues
+that only a genuine diplomatic negotiation can prevent escalation,
+noting ongoing talks with regional partners and a proposed plan that
+balances both sides’ demands. While dismissing changes in Israeli
+leadership as irrelevant, he asserts Iran is prepared for both war and
+peace, urging the U.S. to demonstrate seriousness in negotiations</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/DrLJPkBjLL4"
+class="uri">https://youtu.be/DrLJPkBjLL4</a> 01:00 (391s) </em></p>
+</div>
+<div id="celebratory-speech-at-ndtv-young-indian-of-the-year-award"
+class="section level2">
+<h2>Celebratory Speech at NDTV Young Indian of the Year Award</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.NDTV.html">NDTV</a></p>
+<p>The audience repeatedly applauds Vaibhav Surya Wanchi (also referred
+to as Vaibhav Suribhanshi) as he receives the Young Indian of the Year
+honor at the NDTV Indian of the Year Awards. He expresses heartfelt
+gratitude, repeatedly says he’s happy to be there, and receives numerous
+congratulations from the host, organizers, and the crowd, who ask for a
+gift to be brought on stage and wish him continued success</p>
+<p><em>NDTV: <a href="https://youtu.be/Hi9nIzfdhaE"
+class="uri">https://youtu.be/Hi9nIzfdhaE</a> 00:46 (866s) </em></p>
+</div>
+<div id="lavrovs-leave-us-alone-message-and-its-context"
+class="section level2">
+<h2>Lavrov’s “Leave Us Alone” Message and Its Context</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MOTILALOFS.html">MOTILALOFS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TVVISION.html">TVVISION</a></p>
+<p>Russian Foreign Minister Sergei Lavrov’s brief three‑word statement
+“Leave us alone” is highlighted amid a humorous discussion about his
+diplomatic legacy, comparing him to former Soviet foreign minister
+Andrei Gromyko and noting the tension between prolonged negotiations
+versus swift action. The conversation also includes light‑hearted
+remarks about Lavrov’s reputation and ends with a promotional plug for
+CNBC TV 18’s market analysis programming</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/CqtrYMb3vaU"
+class="uri">https://youtu.be/CqtrYMb3vaU</a> 00:00 (166s) </em></p>
+</div>
+<div
+id="lahori-zeera-accelerates-growth-with-new-plants-healthfocused-lineup-youthdriven-strategy"
+class="section level2">
+<h2>Lahori Zeera Accelerates Growth with New Plants, Health‑Focused
+Line‑up &amp; Youth‑Driven Strategy</h2>
+<p>Co‑founder Aishwarya Airy discusses Lahori Zeera’s shift toward an
+asset‑light, co‑bottling model that will add eight manufacturing plants
+by summer, enabling faster scale. The brand is launching a stevia‑based
+zero‑sugar drink for calorie‑conscious Gen Z consumers and has
+introduced Lahori Amaris, a non‑fizzy mango‑masala beverage positioned
+as a potential second hero product. Emphasizing a young workforce
+(average age &lt; 36) and a blend of experience with Gen Z insights, the
+company aims to expand its portfolio while staying attuned to health
+trends and youthful preferences</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/3yb-ypuslpk"
+class="uri">https://youtu.be/3yb-ypuslpk</a> 23:55 (279s) </em></p>
+</div>
+<div id="day-1-highlights-of-the-invest-telangana-global-summit-2026"
+class="section level2">
+<h2>Day 1 Highlights of the Invest Telangana Global Summit 2026</h2>
+<p><code>ADANIENPP1</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.GMRAIRPORT.html">GMRAIRPORT</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BCG.html">BCG</a></p>
+<p>The inaugural day of the Invest Telangana Global Summit 2026 opened
+with Chief Minister K. Calcutta Reddy’s convoy entering Bharat Future
+City, where he launched the summit venue and announced 51 new
+infrastructure projects ranging from GCCs to the “orange economy.”
+Defense Minister Rajnath Singh, the chief guest, outlined India’s
+defense‑manufacturing ambition: a $32.35 billion annual production
+target and $5.38 billion in exports by 2029, backed by liberalised FDI
+(up to 74 % automatic, 100 % government route) and streamlined
+procurement rules. Telangana highlighted its role as India’s “missile
+hub,” with over 1,500 MSMEs in the supply chain, and pledged to make the
+state a global defence manufacturing hub.</p>
+<p>Key corporate commitments included Jith Adani’s pledge of
+₹1 lakh crore over five years for renewable‑powered data centres (1.5 GW
+capacity), and GMR’s remarks on the strategic importance of Hyderabad’s
+airport infrastructure. Speakers emphasized collaborative “co‑create,
+co‑develop, co‑produce” models, the state’s strong human‑resource base
+(IIT, ISB, etc.), and the vision of Bharat Future City as a net‑zero,
+world‑class smart city. The day concluded with a call for feedback from
+international delegates and an announcement of the next summit
+on 7 June 2027</p>
+<p><em>NDTV: <a href="https://youtu.be/Mo9bxEVPvKk"
+class="uri">https://youtu.be/Mo9bxEVPvKk</a> 23:48 (1227s) </em></p>
+</div>
+<div
+id="gen-zs-newfound-control-over-time-and-flexible-work-are-turning-travel-into-a-lifestyle-spurring-demand-for-realtime-experiencerich-journeyswhether-splurging-on-boutique-stays-or-offbeat-adventures.-zostel-is-catering-to-both-budget-backpackers-and-premium-seekers-expanding-its-footprint-via-communityvetted-recommendations-european-partnerships-and-its-zotrips-grouptravel-brand-which-has-helped-lift-bookings-by-50-this-year.-the-company-remains-on-track-for-a-planned-ipo-in-three-to-four-years"
+class="section level2">
+<h2>Gen Z’s newfound control over time and flexible work are turning
+travel into a lifestyle, spurring demand for real‑time, experience‑rich
+journeys—whether splurging on boutique stays or off‑beat adventures.
+Zostel is catering to both budget backpackers and premium seekers,
+expanding its footprint via community‑vetted recommendations, European
+partnerships, and its ZOTrips group‑travel brand, which has helped lift
+bookings by 50% this year. The company remains on track for a planned
+IPO in three to four years</h2>
+<p>Gen Z’s flexible lifestyles fuel experience‑driven travel; Zostel
+balances budget and luxury, expands into Europe, and targets an IPO
+within 3‑4 years</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/rTJ9FgtMmFg"
+class="uri">https://youtu.be/rTJ9FgtMmFg</a> 23:18 (308s) </em></p>
+</div>
+<div id="mike-waltz-defends-trumps-tech-russia-and-ukraine-policies"
+class="section level2">
+<h2>Mike Waltz Defends Trump’s Tech, Russia, and Ukraine Policies</h2>
+<p>In a December 6 Fox News Sunday interview, newly appointed White
+House press secretary Mike Waltz praised Donald Trump’s “historic and
+transformative” presidency, labeling tech giants like Nvidia, SpaceX,
+and Meta as “strategic assets” crucial to a U.S. race for
+super‑intelligence. He asserted Trump will balance competition with
+China while taking a mediator role to end the Russia‑Ukraine war,
+emphasizing a new weapons‑provision strategy (PERL) that shifts sales to
+European allies. Waltz, a former Florida congressman, Green Beret, and
+current UN ambassador, will assume the press secretary post on Jan. 1,
+becoming the third in Trump’s second term</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/vmruNOvNcOs"
+class="uri">https://youtu.be/vmruNOvNcOs</a> 23:00 (235s) </em></p>
+</div>
+<div
+id="india-business-hour-highlights-new-market-hours-wealth-creators-list-spicejet-crisis-diplomatic-push"
+class="section level2">
+<h2>India Business Hour Highlights – New Market Hours, Wealth Creators
+List, SpiceJet Crisis &amp; Diplomatic Push</h2>
+<p><code>SPICEJET</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BAJAJAUTO.html">BAJAJ-AUTO</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MCX.html">MCX</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MAHABANK.html">MAHABANK</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SOLARINDS.html">SOLARINDS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.AJANTPHARM.html">AJANTPHARM</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TVVISION.html">TVVISION</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ANANDRATHI.html">ANANDRATHI</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.NAMINDIA.html">NAM-INDIA</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HINDCOPPER.html">HINDCOPPER</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.KARURVYSYA.html">KARURVYSYA</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ALKEM.html">ALKEM</a>
+<code>AVAILFC</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.APARINDS.html">APARINDS</a>
+<code>TATACAP</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ACUTAAS.html">ACUTAAS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BSE.html">BSE</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.POWERINDIA.html">POWERINDIA</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.POLYCAB.html">POLYCAB</a></p>
+<p>US exchanges will now trade 23 hours a day, five days a week,
+prompting global capital‑flow shifts. Indian markets closed higher on a
+late rally, with Nifty IT and Nifty Bank leading gains; new rules cut
+the closing auction to 10 minutes and extend F&amp;O trading to 3:45 pm.
+CNBC TV18 celebrated its 27th anniversary, unveiling an inaugural
+“Wealth Creators” list of 19 firms (11 non‑financial, 8 financial) that
+met strict growth, profitability and return‑on‑capital criteria. Finance
+Minister Nirmala Sitharaman reaffirmed a 4.3 % fiscal‑deficit target
+without spending cuts. SpiceJet’s shares hit the lower circuit after a
+cash crunch; its external auditor resigned, raising serious
+going‑concern doubts. Bajaj Auto claimed the top spot in EV volumes,
+with EVs contributing ~30 % of revenue. Prime Minister Modi’s upcoming
+four‑nation tour (Czech Republic, Canada, US, EU) aims to seal a
+Canada‑India trade deal, conclude India‑EU FTA negotiations, and engage
+in G20 talks. The UK and India are negotiating tariff treatment for bulk
+Scotch whisky amid a legal challenge by Pernod Ricard. Telangana’s
+global summit targets ₹10 lakh crore of investment to position the state
+as a manufacturing and technology hub for India’s 2047 economic
+goals</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/Er4vXR29QRc"
+class="uri">https://youtu.be/Er4vXR29QRc</a> 22:27 (1646s) </em></p>
+</div>
+<div id="challenges-in-indias-pm-vidyalakshmi-education-loan-scheme"
+class="section level2">
+<h2>Challenges in India’s PM Vidyalakshmi Education Loan Scheme</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.AXISBANK.html">AXISBANK</a></p>
+<p>A parliamentary committee report shows that 21 out of 52 banks under
+the PM Vidyalakshmi scheme have made no disbursements despite thousands
+of applications, highlighting systemic flaws. Private‑sector banks
+report zero loans, partly because applicants favour public‑sector banks
+that appear more attractive and reliable. Lack of awareness, cumbersome
+application procedures, and limited collateral‑free guarantees make
+banks risk‑averse, leading to high rejection rates and delayed
+disbursements. Borrowers like MBA student Ashbini Kapal face lengthy
+processing, collateral demands, and rising interest rates tied to the
+RBI repo, forcing them to seek alternative funding. Experts argue that
+the scheme’s design—collateral‑free, guarantee‑free loans without
+sufficient government backing—discourages banks, while the absence of
+standardized rejection criteria and insufficient outreach further
+hampers access. The decline in active education‑loan accounts alongside
+a doubling of outstanding credit points to fewer borrowers taking larger
+loans, underscoring the need for policy overhaul: stronger government
+guarantees, streamlined processes, better awareness, and risk‑sharing
+mechanisms to align financing with students’ future earning potential
+rather than family balance sheets</p>
+<p><em>NDTV: <a href="https://youtu.be/FRXRoYwL16E"
+class="uri">https://youtu.be/FRXRoYwL16E</a> 22:10 (1271s) </em></p>
+</div>
+<div
+id="golden-globes-nominations-the-odyssey-leads-with-nine-nods-beef-dominates-tv"
+class="section level2">
+<h2>2027 Golden Globes Nominations: “The Odyssey” Leads with Nine Nods,
+“Beef” Dominates TV</h2>
+<p><code>PANORAMA</code> <code>SUNSHINE</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SANDESH.html">SANDESH</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.IMAGICAA.html">IMAGICAA</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BARBEQUE.html">BARBEQUE</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.PFOCUS.html">PFOCUS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.CHEVIOT.html">CHEVIOT</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MAXESTATES.html">MAXESTATES</a></p>
+<p>The nominations announce “The Odyssey” as the biggest contender with
+nine total nods across motion picture and television categories,
+including supporting actor (John Leguizamo), supporting actress
+(Anne Hathaway, Samantha Morton), and director (Christopher Nolan).
+Netflix’s “Beef” emerges as the top‑rated TV series, earning five
+nominations in drama, supporting, and limited‑series fields
+(Charles Melton, Kaylee Spaney, Carrie Mulligan, Oscar Isaac). Other
+highlights include Sterling K. Brown (Paradise) for Best Male Actor –
+Drama, and a crowded Best Original Score slate featuring
+Ludwig Gorenson, Daniel Pemberton, and Hans Zimmer. Limited‑series
+nominees feature “Bait” (Prime Video), “DTF St Louis” (HBO Max),
+“East of Eden” (Netflix) and “Love Story” (FX/Hulu). Animated feature
+contenders range from “Toy Story 5” (Pixar) to “Coyote versus Acme”.
+International film nominations include “All of a Sudden” (France) and
+“Possible Love” (South Korea). The list also showcases a full slate of
+supporting, comedic, and screenplay nominations spanning both film and
+TV</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/rl3PcT2GDm8"
+class="uri">https://youtu.be/rl3PcT2GDm8</a> 21:57 (530s) </em></p>
+</div>
+<div id="youtube-tightens-ai-music-monetization-rules"
+class="section level2">
+<h2>YouTube Tightens AI Music Monetization Rules</h2>
+<p>YouTube announced that fully AI‑generated songs will no longer earn
+royalties from YouTube Premium or Music subscriptions, though they can
+still generate ad revenue. CEO Neil Mohan emphasized that subscription
+money should go to human creators, and a new tool will help artists
+detect AI‑generated copies of their voices. This follows a year‑long
+crackdown that began with the removal of major AI “slop” channels and
+the July policy banning repetitive, template‑based, shock, and
+AI‑persona advice videos. While AI content is still allowed if it
+reflects the creator’s own vision, enforcement has inadvertently
+affected faceless creators who don’t use AI. Starting Feb 1, new
+creators must reach 8,000 watch hours and 20 million views (up from
+4,000 hours and 10 million views), though existing partners are exempt.
+Views are now counted from the first frame, but earnings remain
+unchanged. YouTube promises higher payouts in 2027, but the new
+thresholds make the path to monetization longer for newcomers</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/q6tv-5SGKGA"
+class="uri">https://youtu.be/q6tv-5SGKGA</a> 21:52 (102s) </em></p>
+</div>
+<div id="quantum-threat-or-panic-sell" class="section level2">
+<h2>Quantum Threat or Panic Sell</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BLUESTARCO.html">BLUESTARCO</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SIGMA.html">SIGMA</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.STANLEY.html">STANLEY</a></p>
+<p>In a CNBC TV18 Prime “Big C” episode, host Anisha Gupta and guests
+Vinit Budki, Siddharth Soghani Jan, and others dissect the recent 28%
+Bitcoin plunge triggered by warnings from US agencies and Elon Musk
+about quantum computers potentially breaking Bitcoin’s cryptography.
+While acknowledging that no Bitcoin has been stolen and the blockchain
+remains secure today, the panel debates the timeline and feasibility of
+quantum attacks, the industry’s roadmap to quantum‑proof upgrades
+(targeted for early 2024‑2025), and the broader impact on crypto versus
+traditional finance. They also touch on market outlooks, suggesting
+Bitcoin could rebound later in 2026‑2027, while recommending diversified
+exposure across Bitcoin, Ethereum, Solana, and gold‑linked assets, and
+highlighting opportunities in quantum‑safe infrastructure, stablecoins,
+tokenized real‑world assets, and identity solutions. The discussion
+concludes with a cautious optimism that crypto will adapt faster than
+legacy finance to quantum security challenges</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/2tJmsKNMYYY"
+class="uri">https://youtu.be/2tJmsKNMYYY</a> 21:46 (1401s) </em></p>
+</div>
+<div
+id="india-canada-trade-deal-to-be-finalized-during-pm-modis-multicountry-tour"
+class="section level2">
+<h2>India-Canada Trade Deal to Be Finalized During PM Modi’s
+Multi‑Country Tour</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.IDBI.html">IDBI</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.CHOLAHLDNG.html">CHOLAHLDNG</a></p>
+<p>Prime Minister Narendra Modi’s four‑nation visit (Dec 10‑18) begins
+in Prague, then moves to Canada where he will attend a diaspora event in
+Toronto and meet PM Justin Trudeau in Ottawa. The trip aims to cement a
+reset in India‑Canada relations, with negotiations for a Comprehensive
+Economic Partnership Agreement expected to conclude on Dec 12, followed
+by legal finalisation and signing later. After Canada, Modi will attend
+the G20 summit in Miami, hold bilateral talks including with US
+President Donald Trump, and then travel to Brussels to sign the India‑EU
+Free Trade Agreement on Dec 16 before returning to India on Dec 18</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/NDxskieprTo"
+class="uri">https://youtu.be/NDxskieprTo</a> 21:42 (181s) </em></p>
+</div>
+<div
+id="vaibhav-sooryavanshi-applauds-abhishek-sharmas-ndtv-indian-of-the-year-award"
+class="section level2">
+<h2>Vaibhav Sooryavanshi Applauds Abhishek Sharma’s NDTV Indian of the
+Year Award</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.NDTV.html">NDTV</a></p>
+<p>In a celebratory NDTV Indian of the Year ceremony, Vaibham
+Sooryavanshi delivers a heartfelt speech lauding cricketer Abhishek
+Sharma for winning Cricketer of the Year. He emphasizes Sharma’s
+dedication, team spirit, and his role in showcasing India’s youthful
+vigor and ambition on the global stage. Sooryavanshi reflects on the
+evolution of cricket, the importance of continuous learning, and how
+young talent epitomizes “New India”—confident, innovative, and respected
+worldwide. The event concludes with a round of applause, a token of
+appreciation for Sharma, and a reminder that success in sports,
+entertainment, or politics is intertwined with personal growth and
+national pride</p>
+<p><em>NDTV: <a href="https://youtu.be/KPqoXhDoffA"
+class="uri">https://youtu.be/KPqoXhDoffA</a> 21:39 (478s) </em></p>
+</div>
+<div
+id="ksh-internationals-exportdriven-growth-prospects-and-valuation-concerns"
+class="section level2">
+<h2>KSH International’s Export‑Driven Growth Prospects and Valuation
+Concerns</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.KSHINTL.html">KSHINTL</a></p>
+<p>The episode of NDTV Prophet focused on KSH International, a recently
+listed magnet winding wire manufacturer, highlighting its recent
+₹1,850 crore export order from Virginia Transformers Group and a planned
+capacity expansion to 72,000 MT by FY‑29. The company’s revenue has
+grown 50% CAGR over five years, with exports now contributing ~30% and a
+target of 40% in the medium term. Management discussed margins improving
+through specialization and operational efficiencies, a robust order book
+dominated by the T&amp;D segment, and mitigation of execution risks via
+a diversified customer base. While financials show strong top‑line
+growth, healthy balance sheet, and solid ROE/ROC, concerns remain about
+rising input costs, valuation multiples (60‑64× FY‑24 earnings) and
+cash‑flow lumpiness. Overall, the analysis rates the company 5.5/8,
+deeming it a strong long‑term play but noting mid‑term moderation and
+high valuation risks</p>
+<p><em>NDTV: <a href="https://youtu.be/Qf7zYxxAlsU"
+class="uri">https://youtu.be/Qf7zYxxAlsU</a> 21:37 (1042s) </em></p>
+</div>
+<div
+id="indias-domestic-aviation-faces-dual-headwinds-demand-and-capacity"
+class="section level2">
+<h2>India’s Domestic Aviation Faces Dual Headwinds – Demand and
+Capacity</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ICRA.html">ICRA</a></p>
+<p>India’s domestic air passenger traffic has stalled and turned
+negative after modest growth early in 2026, with declines in March,
+April, and a sharp 5.2% drop in October. A brief May rebound (9.5%) was
+seasonal and unsustainable. Rising jet‑fuel costs from the West Asia
+conflict, a weaker rupee inflating dollar‑linked expenses, and increased
+air‑space restrictions have pushed airlines to raise fares and cut
+capacity. Consequently, ICRA cut its FY27 domestic traffic forecast from
+3.6% growth to a 1.3% decline. While long‑term growth prospects remain,
+near‑term demand weakness and capacity constraints are weighing on the
+sector</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/uAFhvacNq0s"
+class="uri">https://youtu.be/uAFhvacNq0s</a> 21:36 (112s) </em></p>
+</div>
+<div
+id="micron-ceo-sanjay-mehrotra-honored-for-gujarat-semiconductor-success"
+class="section level2">
+<h2>Micron CEO Sanjay Mehrotra Honored for Gujarat Semiconductor
+Success</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.NDTV.html">NDTV</a></p>
+<p>At a NDTV‑hosted ceremony in Delhi, Sanjay Mehrotra, CEO of Micron,
+received the “Global Indian of the Year” award, praised for leading
+Micron’s pioneering semiconductor plant in Sanand, Gujarat. The speech
+highlighted Micron’s rapid build‑out—achieving in six months what
+elsewhere takes years—its first memory‑chip shipments from India, and
+the strategic partnership between India and the United States, including
+support from Prime Minister Modi, Gujarat’s leadership, and U.S.
+officials. Mehrotra thanked his family, the Micron team in India and
+abroad, and emphasized the importance of Indian‑made memory for AI and
+the broader goal of establishing a robust Indian semiconductor
+ecosystem</p>
+<p><em>NDTV: <a href="https://youtu.be/AlVNyi017X0"
+class="uri">https://youtu.be/AlVNyi017X0</a> 21:31 (825s) </em></p>
+</div>
+<div
+id="wall-street-extends-hours-amid-crypto-surge-global-economic-updates"
+class="section level2">
+<h2>Wall Street Extends Hours Amid Crypto Surge, Global Economic
+Updates</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BAJAJAUTO.html">BAJAJ-AUTO</a>
+<code>SPICEJET</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TVVISION.html">TVVISION</a></p>
+<p>U.S. stock exchanges now operate 23 hours a day, five days a week,
+driven by 24/7 crypto trading and tokenized securities. A late rally
+lifts Indian markets, with the Sensex and Nifty closing at daily highs
+and a shortened closing auction sees the Nifty jump ~100 points in ten
+minutes. CNBC TV 18 celebrates its 27th anniversary, unveiling a list of
+19 top wealth‑creating companies. Finance Minister Nirmala Sitharaman
+aims to hit a 4.3% fiscal deficit without spending cuts, while Prime
+Minister Modi’s upcoming Europe‑North America tour targets a
+India‑Canada trade pact. SpiceJet hits the lower circuit after a
+week‑long shutdown and auditor resignation, losing over ₹1,800 crore.
+Bajaj Auto leads EV sales, with EVs now one‑third of revenue. The UK and
+India negotiate Scotch whisky tariff issues. Elon Musk’s SpaceX and
+Tesla abandon a mega‑merger over valuation disputes. In Israel,
+Gary Isen‑Trop forms an emergency government that must secure a
+confidence vote within a week</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/NjloTPRr7lI"
+class="uri">https://youtu.be/NjloTPRr7lI</a> 21:23 (149s) </em></p>
+</div>
+<div id="abhishek-sharma-on-humility-mentorship-and-dreams"
+class="section level2">
+<h2>Abhishek Sharma on Humility, Mentorship, and Dreams</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.NDTV.html">NDTV</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.IPL.html">IPL</a></p>
+<p>In a candid conversation, cricketer Abhishek Sharma reflects on
+staying humble despite his rising fame, attributing his success to
+cricket, his strict upbringing, and guidance from mentor Yuvraj Singh
+(“Yubi Baji”). He emphasizes continual learning, both as a player and a
+person, and envisions winning for India and excelling in the IPL. While
+acknowledging potential paths in Bollywood, entrepreneurship, or
+politics, he remains focused on cricket and personal growth, thanking
+supporters and celebrating his recent “Cricketer of the Year” honor</p>
+<p><em>NDTV: <a href="https://youtu.be/igSfL2oaKJY"
+class="uri">https://youtu.be/igSfL2oaKJY</a> 21:18 (148s) </em></p>
+</div>
+<div id="sharvaris-witty-take-on-politics-and-her-gen-z-star-triumph"
+class="section level2">
+<h2>Sharvari’s Witty Take on Politics and Her Gen Z Star Triumph</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.NDTV.html">NDTV</a></p>
+<p>Sharvari thanked NDTV for the Gen Z Star of the Year award,
+reflecting on a challenging year with three diverse film roles and the
+support of her directors, mentors, and family. She celebrated the honor
+with gratitude, praised Minister Goel’s love for cinema, and humorously
+entertained the idea of entering politics, urging young
+people—especially women—to consider public service for India’s
+future</p>
+<p><em>NDTV: <a href="https://youtu.be/D8sMce5r4Hg"
+class="uri">https://youtu.be/D8sMce5r4Hg</a> 21:07 (349s) </em></p>
+</div>
+<div id="tesla-spacex-merger-talks-collapse-over-valuation"
+class="section level2">
+<h2>Tesla, SpaceX Merger Talks Collapse Over Valuation</h2>
+<p>Tesla and SpaceX have ended merger discussions after failing to agree
+on valuation and other key terms. The proposed combination, which would
+have merged Tesla’s EV, energy, robotics, and manufacturing businesses
+with SpaceX’s rocket, Starlink, and AI operations, was explored by
+special committees but stalled. Following the collapse, Tesla shares
+dropped over 9% in pre‑market trading, while SpaceX shares rose about
+2%. Both firms will continue operating independently</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/uNBuPRxACwo"
+class="uri">https://youtu.be/uNBuPRxACwo</a> 21:03 (183s) </em></p>
+</div>
+<div
+id="ashishkumar-chauhans-triumph-from-10-lakh-to-13.8-crore-investors-and-nses-global-rise"
+class="section level2">
+<h2>Ashishkumar Chauhan’s Triumph: From 10 Lakh to 13.8 Crore Investors
+and NSE’s Global Rise</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.NDTV.html">NDTV</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.NFL.html">NFL</a>
+<code>MERCANTILE</code></p>
+<p>The speech honors NSE CEO Ashishkumar Chauhan for steering the
+exchange through a challenging year, culminating in its long‑awaited IPO
+and recognition as Business Leader of the Year. He reflects on the
+often‑unseen role of market‑infrastructure leaders, noting that while
+they aren’t celebrated as businessmen, engineers, or social workers,
+they keep the financial system running. Over three decades, NSE’s
+investor base grew from 10 lakh to 13.8 crore, and total market
+capitalization rose from about ₹3.8 lakh crore in 1994 to over
+₹5.12 lakh crore (≈ $5.5 trillion). Chauhan emphasizes the platform’s
+impact on small investors and entrepreneurs, the technical excellence of
+ultra‑fast trade processing, and the collective achievement of India’s
+financial ecosystem. He accepts the honor on behalf of his team,
+highlighting the critical, low‑profile work that underpins the market’s
+success</p>
+<p><em>NDTV: <a href="https://youtu.be/EdVNrPrV54I"
+class="uri">https://youtu.be/EdVNrPrV54I</a> 20:19 (467s) </em></p>
+</div>
+<div
+id="jsw-motors-ceo-sajjan-jindal-on-china-dependence-localization-and-ev-strategy"
+class="section level2">
+<h2>JSW Motors CEO Sajjan Jindal on China Dependence, Localization, and
+EV Strategy</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.JSWCEMENT.html">JSWCEMENT</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MARUTI.html">MARUTI</a>
+<code>TATACAP</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HYUNDAI.html">HYUNDAI</a></p>
+<p>Sajjan Jindal acknowledges current reliance on Chinese components for
+new‑energy vehicles but asserts that JSW Motors will achieve at least
+70 % localisation by FY 27, reaching break‑even on a PBT basis that year
+and profitability by FY 28. He stresses the strategic shift from ICE to
+EVs to reduce India’s crude‑oil imports, plans a 20 % market‑share
+target, and notes that capital allocation for the auto venture is modest
+relative to the group’s multi‑billion‑dollar steel, energy, cement and
+paint investments. Jindal explains that, unlike legacy manufacturers,
+JSW’s purpose‑built EV plants require less subsidy support, though
+government incentives would be welcome. The company aims to raise
+industry quality and service standards while remaining financially
+disciplined</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/aC-ct000X74"
+class="uri">https://youtu.be/aC-ct000X74</a> 20:16 (585s) </em></p>
+</div>
+<div
+id="china-airshow-2026-showcases-fighter-jets-and-aerospace-advances-in-zhuhai"
+class="section level2">
+<h2>China Airshow 2026 Showcases Fighter Jets and Aerospace Advances in
+Zhuhai</h2>
+<p><code>TV18BRDCST</code></p>
+<p>CNBC TV18’s coverage highlights the opening of the 2026 China Airshow
+in Zhuhai, featuring impressive fighter jet displays and cutting‑edge
+aerospace innovations, while encouraging viewers to follow their social
+media for updates</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/7g_UycfUrRw"
+class="uri">https://youtu.be/7g_UycfUrRw</a> 19:43 (184s) </em></p>
+</div>
+<div id="market-countdown-analysis-show-on-cnbc-tv18"
+class="section level2">
+<h2>Market Countdown &amp; Analysis Show on CNBC TV18</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MOTILALOFS.html">MOTILALOFS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TVVISION.html">TVVISION</a></p>
+<p>The message promotes a must‑watch speech by Prashant Kishor on
+Bihar’s delimitation, followed by a daily market countdown featuring
+thorough research and analysis designed to help viewers capitalize on
+the trading day, broadcast live from CNBC TV‑18 and produced by Motilal
+Oswald Studio</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/gbdO3NDL16Q"
+class="uri">https://youtu.be/gbdO3NDL16Q</a> 19:26 (223s) </em></p>
+</div>
+<div
+id="pidilites-growth-strategy-amid-inflation-and-market-opportunities"
+class="section level2">
+<h2>Pidilite’s Growth Strategy Amid Inflation and Market
+Opportunities</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.AFSL.html">AFSL</a></p>
+<p>Managing inflation through cost‑based pricing, Pidilite aims to keep
+EBITDA margins within a 20‑24% corridor, targeting the higher end in H2.
+The firm emphasizes balanced growth in both B2C (≈80%) and B2B segments,
+leveraging rising manufacturing, footwear, and electronics demand via
+partnerships (e.g., Korean firm Wasang). Analyst Sadat Kimka notes
+broader consumption trends: FMCG showing resilience with price‑rise
+absorption and lower raw‑material costs, while consumer‑discretionary
+remains weaker, suggesting selective investment opportunities</p>
+<p><em>NDTV: <a href="https://youtu.be/3JaZGKhWKBs"
+class="uri">https://youtu.be/3JaZGKhWKBs</a> 18:56 (305s) </em></p>
+</div>
+<div id="spicejet-auditor-resigns-amid-cash-crunch-and-operational-halt"
+class="section level2">
+<h2>SpiceJet Auditor Resigns Amid Cash Crunch and Operational Halt</h2>
+<p><code>SPICEJET</code></p>
+<p>SpiceJet has halted scheduled flights for six days (Dec 5‑10) due to
+a severe cash crunch, operating only six aircraft and deferring payments
+to staff and vendors. The airline posted a standalone net loss of
+₹1,843 crore for FY 26, with accumulated losses over ₹9,600 crore and a
+negative net worth of ₹675 crore. Its external auditor, Kalyani Walayan
+Mystery, issued a disclaimer of opinion on FY 26 statements and then
+resigned, citing inability to obtain sufficient evidence on funding
+commitments and cash‑flow assumptions despite board approval to raise up
+to ₹5,500 crore. Employees report six months of unpaid salaries. The
+airline promises to resume scheduled services on Dec 11, pending secured
+financing and aircraft availability</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/tIQflkASfvs"
+class="uri">https://youtu.be/tIQflkASfvs</a> 18:51 (140s) </em></p>
+</div>
+<div id="cnbc-tv18-turns-27-and-launches-wealth-creators-list"
+class="section level2">
+<h2>CNBC TV18 Turns 27 and Launches Wealth Creators List</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.AXISBANK.html">AXISBANK</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ALKEM.html">ALKEM</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BAJAJAUTO.html">BAJAJ-AUTO</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ACUTAAS.html">ACUTAAS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MCX.html">MCX</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.NAMINDIA.html">NAM-INDIA</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MAHABANK.html">MAHABANK</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SOLARINDS.html">SOLARINDS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.AJANTPHARM.html">AJANTPHARM</a>
+<code>TV18BRDCST</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HINDCOPPER.html">HINDCOPPER</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.POWERINDIA.html">POWERINDIA</a>
+<code>AVAILFC</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.POLYCAB.html">POLYCAB</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.APARINDS.html">APARINDS</a></p>
+<p>The network celebrates its 27th anniversary by unveiling the
+inaugural CNBC TV18 Wealth Creators list, naming 19 Indian firms (11
+non‑financial, 8 financial) that have delivered double‑digit earnings,
+revenue and stock‑price growth under strict profitability and
+return‑on‑capital criteria. The broadcast also notes a late‑day rally
+that lifted the Nifty, a shortened closing‑auction session and an extra
+15 minutes for F&amp;O trading. Global headlines include rising oil
+prices after the U.S. claims to have disabled a tanker in the Strait of
+Hormuz and the loss of an F‑16 in a friendly‑fire incident. Finance
+Minister Nirmala Sitharaman says India will meet its 4.3 %
+fiscal‑deficit goal without cutting spending and backs the Prime
+Minister’s call for higher wages. Other news covers Bajaj Auto’s EV
+leadership, a boardroom dispute in the Tata group, the formation of a
+new emergency Israeli government, YouTube’s ban on royalties for fully
+AI‑generated music, and SpiceJet’s severe cash crunch, auditor
+resignation and grounding of flights. Commodity prices, especially gold,
+are pressured by a strong dollar ahead of the Fed meeting</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/l2U3W2Z_Ork"
+class="uri">https://youtu.be/l2U3W2Z_Ork</a> 18:41 (946s) </em></p>
+</div>
+<div
+id="cnbc-tv18s-27th-anniversary-launches-inaugural-wealth-creators-list-highlights-and-insights"
+class="section level2">
+<h2>CNBC TV18’s 27th Anniversary Launches Inaugural “Wealth Creators”
+List – Highlights and Insights</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.AXISBANK.html">AXISBANK</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ALKEM.html">ALKEM</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BAJAJAUTO.html">BAJAJ-AUTO</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.POLYMED.html">POLYMED</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.GABRIEL.html">GABRIEL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ACUTAAS.html">ACUTAAS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.AARON.html">AARON</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MCX.html">MCX</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SOLARINDS.html">SOLARINDS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.AJANTPHARM.html">AJANTPHARM</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.NAMINDIA.html">NAM-INDIA</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MAHABANK.html">MAHABANK</a>
+<code>TV18BRDCST</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HINDCOPPER.html">HINDCOPPER</a>
+<code>SHBAJRG</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.POWERINDIA.html">POWERINDIA</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ANANDRATHI.html">ANANDRATHI</a></p>
+<p>CNBC TV18 celebrated its 27th year by unveiling the inaugural “Wealth
+Creators” list, identifying 19 Indian companies (11 non‑financial, 8
+financial) that met strict data‑driven criteria for earnings growth,
+capital efficiency, and shareholder returns. The non‑financial cohort
+spans automotive (Bajaj Auto, Gabriel India), power‑infrastructure
+(Hitachi Energy, Poly Cab, Appar Industries), industrials (Solar
+Industries, Wellspring Cop, Hindustan Copper) and specialty firms
+(Ajanta Pharma, Acutos Chemicals, Newland Laboratories). The financial
+cohort includes two stock exchanges, an AMC, a wealth manager, and three
+lenders (Shri Ram Finance, Bank of Maharashtra, Karoor Vaiseya Bank).
+The broadcast featured in‑depth interviews with Rajiv Bajaj (Bajaj
+Auto), Naresh Patel (Acutos Chemicals), and Yogesh Agarwal (Ajanta
+Pharma), who discussed strategic focus, margin discipline, EV expansion,
+CDMO growth, battery chemicals, US market strategy, and upcoming product
+pipelines. The program emphasized that wealth creation stems from
+disciplined focus, efficient capital deployment, and sustained
+performance, not merely stock price gains</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/iYseYmm5eiE"
+class="uri">https://youtu.be/iYseYmm5eiE</a> 18:35 (1497s) </em></p>
+</div>
+<div id="aidriven-reskilling-hiring-murthys-call-to-indian-it-firms"
+class="section level2">
+<h2>AI‑Driven Reskilling &amp; Hiring: Murthy’s Call to Indian IT
+Firms</h2>
+<p><code>CAREERP</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.INFY.html">INFY</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TCS.html">TCS</a></p>
+<p>Infosys co‑founder Narayana Murthy urged IT companies to redeploy
+rather than lay off staff displaced by AI, emphasizing upskilling, joint
+government‑industry funding, and continued fresh‑graduate hiring to
+sustain future leadership. In a panel with Gaurav Sharma (Atoms AI) and
+Nitin Vats (Point AI), the CEOs discussed emerging roles beyond L1
+automation, the commercial viability of redeployment, the massive scale
+of mid‑career reskilling, cost‑sharing among firms, employees, and
+government, and the need for AI‑native talent despite reduced bulk
+hiring. They also highlighted the shift toward managing AI agents and
+the importance of smaller firms leading AI‑focused hiring</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/g7FSPz3zc6U"
+class="uri">https://youtu.be/g7FSPz3zc6U</a> 18:21 (846s) </em></p>
+</div>
+<div
+id="youtube-blocks-subscription-revenue-for-fully-aigenerated-music"
+class="section level2">
+<h2>YouTube Blocks Subscription Revenue for Fully AI‑Generated
+Music</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.CARBORUNIV.html">CARBORUNIV</a>
+<code>TIPSINDLTD</code></p>
+<p>YouTube announced it will deny subscription‑based payouts to songs
+that are entirely AI‑generated, directing that money only to
+human‑created tracks while still allowing ad revenue for AI songs. The
+move, praised by industry leaders like Universal Music Group’s chief
+digital officer, aims to curb the flood of low‑effort, repetitive AI
+tracks that confuse listeners and dilute catalog quality. YouTube also
+introduced a detection tool for AI‑generated vocals that mimic real
+artists, giving rights holders control over removal. The industry sees
+this as a positive step; however, concerns remain about how AI‑assisted
+creations—where artists use AI tools but retain creative input—will be
+treated and whether smaller creators might be impacted. Overall, the
+policy is viewed as protecting musicians’ earnings while still allowing
+beneficial AI assistance in music production</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/a7HJBKNqpNA"
+class="uri">https://youtu.be/a7HJBKNqpNA</a> 18:15 (526s) </em></p>
+</div>
+<div
+id="zydus-wellness-management-discusses-modest-price-hikes-strong-demand-and-regulatory-confidence"
+class="section level2">
+<h2>Zydus Wellness Management Discusses Modest Price Hikes, Strong
+Demand and Regulatory Confidence</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ZYDUSWELL.html">ZYDUSWELL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BAJFINANCE.html">BAJFINANCE</a></p>
+<p>The CEO of Zydus Wellness, Haroon Arora, explained that the company
+implemented a modest 2‑3% price increase across products to offset
+rising raw‑material costs driven by Middle East tensions, while
+maintaining healthy gross margins. He noted robust consumption growth
+supported by strong private final consumption and GDP performance,
+despite broader inflation pressures. Regarding regulatory concerns over
+Complan, Arora affirmed the company’s science‑based approach, confidence
+in its clinical data, and readiness to comply with FSSAI requirements.
+He also hinted at upcoming product launches in skincare and protein
+segments slated for the next quarter. The analyst commentary concluded
+that the stock lacks short‑term upside, with support around ₹4.40‑₹4.45,
+and recommended caution for new investors</p>
+<p><em>NDTV: <a href="https://youtu.be/jof2FHxOYtA"
+class="uri">https://youtu.be/jof2FHxOYtA</a> 18:13 (334s) </em></p>
+</div>
+<div id="ai-quantum-threats-push-bitcoin-to-3year-low"
+class="section level2">
+<h2>AI &amp; Quantum Threats Push Bitcoin to 3‑Year Low</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.OFSS.html">OFSS</a></p>
+<p>Bitcoin’s recent slide to a three‑year low sparked worries that
+advances in AI and quantum computing could eventually undermine the
+cryptographic foundations of cryptocurrencies. While no practical
+attacks have yet broken Bitcoin’s SHA‑256/ECDSA security, warnings from
+US regulators and tech firms highlight the need to strengthen
+encryption. AI models might help discover weaknesses, and future quantum
+computers could threaten current key‑generation schemes. The industry is
+responding by accelerating safeguards, promoting post‑quantum
+cryptography, and urging faster adoption of stronger encryption
+standards to protect digital assets</p>
+<p><em>NDTV: <a href="https://youtu.be/9dPGO6lPS6k"
+class="uri">https://youtu.be/9dPGO6lPS6k</a> 17:40 (256s) </em></p>
+</div>
+<div
+id="indias-first-electric-hydrofoil-water-taxi-devyaan-begins-trials-at-gateway-of-india"
+class="section level2">
+<h2>India’s First Electric Hydrofoil Water Taxi DEVYAAN Begins Trials at
+Gateway of India</h2>
+<p>DEVYAAN, the nation’s inaugural electric hydrofoil water taxi, has
+started trial operations near the iconic Gateway of India, showcasing a
+new, eco‑friendly urban water transport option. The segment aired on
+CNBC TV18 with upbeat electronic music, and viewers are invited to
+follow the channel’s social media for further updates</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/hEMSP3ObVEQ"
+class="uri">https://youtu.be/hEMSP3ObVEQ</a> 17:07 (200s) </em></p>
+</div>
+<div
+id="market-signals-for-2027-global-trends-indian-rally-sector-leaders"
+class="section level2">
+<h2>Market Signals for 2027: Global Trends, Indian Rally &amp; Sector
+Leaders</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HDFCBANK.html">HDFCBANK</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TCS.html">TCS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.INFY.html">INFY</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.RELIANCE.html">RELIANCE</a></p>
+<p>Global equities remain in a longer‑term uptrend despite a recent
+correction, with the All‑Country World Index holding above its major
+132‑133 % bottom. India, after a year of underperformance, has surged in
+the short‑term (1‑6 months) and now leads the upside as global investors
+shift funds into Indian assets. The Nifty is breaking out of its 22‑26 k
+channel, with a near‑term target around 30,800, though a consolidation
+phase is expected. Commodity prices have corrected sharply from
+pandemic‑era highs, easing inflation pressures; Brent is likely to
+settle near $70 /barrel, while gold is in a downtrend with intermittent
+short‑term rallies. US ten‑year Treasury yields are stabilising as
+energy prices cool. Within India, sector analysis of 44 industry indexes
+shows a narrow rally led by pharma, banks (especially PSU banks),
+capital‑markets/broking, real estate, hospitals, travel, and large‑cap
+IT, while broader market breadth remains limited. The outlook suggests a
+20 % upside for the Nifty if global markets stay stable, with the
+highlighted sectors offering the strongest upside potential</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/rj5P9jn4yeQ"
+class="uri">https://youtu.be/rj5P9jn4yeQ</a> 17:02 (1193s) </em></p>
+</div>
+<div id="zelenskys-defiant-armed-forces-day-address-cnbc-tv-18-promo"
+class="section level2">
+<h2>Zelensky’s Defiant Armed Forces Day Address &amp; CNBC TV 18
+Promo</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MOTILALOFS.html">MOTILALOFS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TVVISION.html">TVVISION</a></p>
+<p>Ukrainian President Volodymyr Zelensky delivers a forceful Armed
+Forces Day speech, directly challenging Russian President Vladimir Putin
+and rallying national resolve. The broadcast intersperses multiple
+foreign‑language segments and concludes with a CNBC TV 18 promotional
+segment encouraging investors to follow their market analysis and
+insights</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/RGEQc-9L-rY"
+class="uri">https://youtu.be/RGEQc-9L-rY</a> 16:46 (1195s) </em></p>
+</div>
+<div
+id="zagals-recent-contract-wins-spark-9-stock-surge-amid-recovery-efforts"
+class="section level2">
+<h2>Zagal’s Recent Contract Wins Spark 9% Stock Surge Amid Recovery
+Efforts</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ICICIBANK.html">ICICIBANK</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.INFY.html">INFY</a></p>
+<p>After a 48% YTD decline, Zagal (ZAG) has rallied 9% on strong order
+wins from Infosys, ICICI Bank, and Yokohama, with trading volume 7.8×
+the 20‑day average. Q2 showed revenue growth and positive operating cash
+flow, while management now focuses on cash generation over top‑line
+expansion. Key growth avenues include the UPI MDR for monetizing the
+loss‑making Zagal Money platform and the pending DICE acquisition,
+expected to boost AI‑driven services. The company targets 7‑8% FY27
+growth, acknowledges near‑term cash burn, and will detail its outlook at
+the Investor Day on Dec 10. Investors should watch the integration of
+DICE, cash‑flow trends, and upcoming guidance</p>
+<p><em>NDTV: <a href="https://youtu.be/JXlUeAhuRJE"
+class="uri">https://youtu.be/JXlUeAhuRJE</a> 16:46 (162s) </em></p>
+</div>
+<div id="jsw-groups-roadmap-for-its-new-auto-venture"
+class="section level2">
+<h2>JSW Group’s Roadmap for Its New Auto Venture</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BCG.html">BCG</a></p>
+<p>The leadership highlighted that while JSW’s core steel, energy, and
+cement businesses remain profitable and self‑funded, the automobile
+division is a fresh, “baby” venture they are aggressively nurturing.
+They acknowledge the fierce competition, commend existing players for
+building a robust vendor ecosystem, and pledge to raise industry
+standards with superior products. The executives advocate for higher
+minimum wages to boost consumer spending and overall living standards.
+Currently, their vehicles rely on Chinese technology, but they have
+established R&amp;D facilities in Chhatrapati Shambhaji Nagar and plan a
+new center in Pune, targeting a team of 2,000 engineers. Their ambition
+is to achieve 100% Made‑in‑India platforms within three years, moving
+from 70% to full localization</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/LcWsb_RhnZ0"
+class="uri">https://youtu.be/LcWsb_RhnZ0</a> 16:41 (327s) </em></p>
+</div>
+<div id="au-small-finance-bank-plans-large-qip-to-raise-up-to-6000-cr"
+class="section level2">
+<h2>AU Small Finance Bank Plans Large QIP to Raise Up to ₹6,000 Cr</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.AUBANK.html">AUBANK</a></p>
+<p>The bank is set to launch a qualified institutional placement (QIP)
+with a base size of roughly ₹5,000 cr, and an optional additional
+₹1,000 cr, potentially raising a total of up to ₹6,000 cr. The funds
+will be used to support its growth initiatives as it transitions toward
+becoming a universal bank</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/A0bxCiaTPLs"
+class="uri">https://youtu.be/A0bxCiaTPLs</a> 16:27 (44s) </em></p>
+</div>
+<div id="nifty-its-vshaped-recovery-amid-earnings-and-currency-dynamics"
+class="section level2">
+<h2>Nifty IT’s V‑Shaped Recovery Amid Earnings and Currency
+Dynamics</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TCS.html">TCS</a></p>
+<p>The Nifty IT index has rebounded 33% from its July low, though it
+remains 10% below its YTD level and 15% shy of its February peak. After
+a steep 35% decline in H1 2026, the sector stabilized between July and
+early October and rallied post‑Q2 earnings, which beat expectations.
+Large‑cap earnings estimates (FI‑27) are unchanged, while FI‑28
+forecasts show slight dips for some firms but an overall revenue growth
+rise from 3% to 5.6%. AI‑derived revenue is set to double from ~10% to
+20% by FI‑28/FI‑29, turning net positive. The main risk now is rupee
+appreciation; a 1% stronger rupee could cut margins by 20 bps, reversing
+the buffer previously provided by rupee depreciation. Monitoring margin
+resilience will be key</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/fGJE49iBCOo"
+class="uri">https://youtu.be/fGJE49iBCOo</a> 16:25 (160s) </em></p>
+</div>
+<div
+id="indias-semiconductor-battery-chemicals-drive-12-new-plants-120150-bn-vision"
+class="section level2">
+<h2>India’s Semiconductor &amp; Battery Chemicals Drive: 12 New Plants,
+$120‑150 bn Vision</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.LORDSCHLO.html">LORDSCHLO</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.NFL.html">NFL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ACUTAAS.html">ACUTAAS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TATVA.html">TATVA</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.INOXINDIA.html">INOXINDIA</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.AJANTPHARM.html">AJANTPHARM</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.AETHER.html">AETHER</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.LINDEINDIA.html">LINDEINDIA</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ANURAS.html">ANURAS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.CHEMCON.html">CHEMCON</a></p>
+<p>Brokerage reports from 361 Degrees and HSBC highlight India’s rapid
+expansion in battery‑chemical and semiconductor‑chemical sectors.
+Domestic battery demand is projected to surge 33‑fold, from 33 GWh in
+FY 25 to ~1,094 GWh, prompting revenue growth for firms such as
+Akuta Chemicals, Madri Speciality Chemicals, Mudrat Chloro Chemicals and
+Sudhi Pharma. In parallel, the semiconductor chemicals market is
+expected to grow ~10% globally, with India targeting a $120‑150 bn value
+chain by 2030 via 12 new plants. First‑mover companies—including
+Akuta Chemicals, Tathwa Chintan, Anupam Rasaan, National Peroxide,
+Aether Industries, Linde India and Inox Air Products—are positioned to
+capture export‑driven demand, with revenue streams anticipated within
+6‑18 months. Akuta Chemicals, flagged by both brokerages, forecasts CDMO
+revenue rising from ₹1,000 cr to ₹2,000 cr by FY 30, driven by 8‑10 new
+products and expanded battery‑chemical capacity, aiming for revenue
+multiples of ~3× capex. Since its 2021 listing, the stock has delivered
+an 8‑fold split‑adjusted return, with 3‑year revenue, EBITDA and net
+profit CAGR of ~30%, 57% and 62% respectively</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/aRYEduDud20"
+class="uri">https://youtu.be/aRYEduDud20</a> 16:21 (231s) </em></p>
+</div>
+<div
+id="sula-vineyards-expands-into-rtd-market-with-game-on-carbonated-wine"
+class="section level2">
+<h2>Sula Vineyards Expands into RTD Market with “Game On” Carbonated
+Wine</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SULA.html">SULA</a></p>
+<p>Sula Vineyards has launched “Game On,” a ready‑to‑drink carbonated
+wine available in red and gold at ₹160 per bottle, aiming at younger
+consumers and new drinking occasions. The product taps India’s
+fast‑growing RTD market (≈₹1,860 cr, double‑digit growth) and begins
+rollout in Maharashtra, with plans for Karnataka and other states.
+Investors will watch whether this new segment can add significant
+volume, revenue and profitability beyond the company’s traditional wine
+business</p>
+<p><em>NDTV: <a href="https://youtu.be/Z4obZBv1-ng"
+class="uri">https://youtu.be/Z4obZBv1-ng</a> 16:14 (103s) </em></p>
+</div>
+<div
+id="ravi-dharamshis-market-outlook-bullish-on-strategic-sectors-cautious-on-it"
+class="section level2">
+<h2>Ravi Dharamshi’s Market Outlook: Bullish on Strategic Sectors,
+Cautious on IT</h2>
+<p><code>GEPIL</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.DAMCAPITAL.html">DAMCAPITAL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.PREMIERENE.html">PREMIERENE</a></p>
+<p><strong>Summary:</strong><br />
+Ravi Dharamshi, CIO of ValleyQuest Investment Advisors, discusses the
+recent market rally, highlighting that global uncertainties are
+refocusing capital on India, which boasts strong government and
+corporate balance sheets and has attracted $17 billion in inflows. He
+emphasizes a shift from efficiency‑driven production to securing
+strategic industries—defense, aerospace, semiconductors, energy, pharma,
+and biotech—viewed as the primary wealth generators. While bullish on
+these “strategic” sectors, he remains bearish on the IT sector, seeing
+only a temporary mean‑reversion and noting the industry’s lag in moving
+from low‑cost labor models to higher‑value, solution‑oriented offerings.
+Regarding AI and capital‑goods, Dharamshi argues that concerns over
+financing, political backlash, and recent volatility are short‑term; the
+underlying sovereign drive for AI leadership sustains demand, and a
+corrected valuation may set the stage for a rebound. He concludes that,
+despite current sentiment, the strategic themes and capital‑goods space
+remain attractive for long‑term investors.</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/p4HNf_13kSg"
+class="uri">https://youtu.be/p4HNf_13kSg</a> 16:11 (550s) </em></p>
+</div>
+<div id="market-ends-on-strong-surge" class="section level2">
+<h2>Market Ends On Strong Surge</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BANKINDIA.html">BANKINDIA</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.INFY.html">INFY</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.KOTAKBANK.html">KOTAKBANK</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TCS.html">TCS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.DRREDDY.html">DRREDDY</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.OLAELEC.html">OLAELEC</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.AURIGROW.html">AURIGROW</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.PARAGMILK.html">PARAGMILK</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.AIAENG.html">AIAENG</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ZAGGLE.html">ZAGGLE</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BCONCEPTS.html">BCONCEPTS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.DELTACORP.html">DELTACORP</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.INTELLECT.html">INTELLECT</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.RELIANCE.html">RELIANCE</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.COFORGE.html">COFORGE</a></p>
+<p>The Nifty closed near 25,850, up over 400 points (≈0.5%) as bulls
+rallied in the final hour, supported by heavyweights like Infosys and
+TCS and farmer‑driven stocks such as Dr. Reddy’s. The new ten‑minute
+closing auction added importance to the last prints. Mid‑Cap indices
+rose ~30 bp, led by IT and mid‑cap names (Avaskan Engineering, Intellect
+Design Arena, Coforge, Zaggle Prepay). Real Estate lagged, with the
+Nifty Realty index down &gt;2 %. Gains were seen in Delta Corp,
+Restaurants Brand Asia, Parag Milk, Sajility, and Bank of India, while
+losses affected Ola Electric, Billion Brains, Grow, Kotak Mahindra Bank,
+and Reliance Industries. The session ended on a positive note, with
+further market coverage promised on CNBC TV‑18</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/oLsJ7CZWcqo"
+class="uri">https://youtu.be/oLsJ7CZWcqo</a> 16:10 (110s) </em></p>
+</div>
+<div
+id="lockharts-new-superbug-antibiotic-zenic-set-for-indian-launch-and-global-ambitions"
+class="section level2">
+<h2>Lockhart’s New Super‑bug Antibiotic Zenic Set for Indian Launch and
+Global Ambitions</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.WOCKPHARMA.html">WOCKPHARMA</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BCG.html">BCG</a></p>
+<p>Lockhart’s founder Dr. Habil Karakivala announced that the
+FDA‑approved antibiotic Zenic will be launched in India within days,
+initially supplying up to 800 top hospitals for ICU cases where existing
+drugs fail. The company expects rapid uptake given high resistance to
+current treatments like Meropenem. Zenic is slated for a US launch in
+March‑April and European approval is anticipated by early 2025.
+Out‑licensing is off the table as Lockhart plans to market the drug
+itself, targeting $1.5‑$2 billion in peak global sales within five to
+seven years</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/Tsea-0cA5-Q"
+class="uri">https://youtu.be/Tsea-0cA5-Q</a> 16:07 (439s) </em></p>
+</div>
+<div
+id="julius-baers-rupen-rajguru-on-itsector-valuation-and-tactical-trade-outlook"
+class="section level2">
+<h2>Julius Baer’s Rupen Rajguru on IT‑Sector Valuation and Tactical
+Trade Outlook</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TCS.html">TCS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.INFY.html">INFY</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ICICIBANK.html">ICICIBANK</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.PERSISTENT.html">PERSISTENT</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SUNPHARMA.html">SUNPHARMA</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.KOTAKBANK.html">KOTAKBANK</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HCLTECH.html">HCLTECH</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.RELIANCE.html">RELIANCE</a></p>
+<p>Rupen Rajguru (Julius Baer India) says the Indian IT sector remains
+highly volatile and should be assessed from a valuation perspective
+rather than sentiment. After a sharp 30% rise since its July low, IT
+stocks are still trading at 12‑14 times FY‑28 earnings with modest 23%
+growth expectations, making the sector a tactical, potentially
+over‑bought trade that may face a short‑term correction. He stresses
+that free‑cash‑flow yields and dividend payouts keep IT attractive, but
+the AI‑driven upside remains uncertain until margins clarify. Beyond IT,
+Rajguru identifies insurance (benefiting from higher rates and
+regulatory tailwinds) and affordable‑housing finance (with forward
+P/B 1.5‑1.8 and ROE 18‑20%) as contrarian, mean‑reversion opportunities.
+He notes that earnings momentum is accelerating across large‑caps and
+SMIDs, supporting a positive market outlook, though macro‑level
+risks—especially inflation staying above RBI’s 6% target—could affect
+broader sentiment</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/b-a1CIyDEtM"
+class="uri">https://youtu.be/b-a1CIyDEtM</a> 16:03 (607s) </em></p>
+</div>
+<div id="el-nino-forecast-and-agricultural-impact-2027"
+class="section level2">
+<h2>El Nino Forecast and Agricultural Impact 2027</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.NDTV.html">NDTV</a></p>
+<p>G.P. Sharma of Skymet warns that the ongoing El Nino, now approaching
+its peak (expected Dec‑Jan), will push 2027 temperatures to near‑record
+highs. The ocean’s stored heat is raising sea‑surface temperatures,
+leading to warmer northern plains winters and disrupting the northeast
+monsoon, causing drought in parts of Karnataka, Telangana, and affecting
+rainfall in Andhra Pradesh and Tamil Nadu. Already, November was the
+second hottest on record, with a ~1 °C rise influencing crop cycles.
+Sharma notes that the lingering heat will likely spill over into the
+next agricultural season, extending the adverse effects on farming and
+fertilizer demand</p>
+<p><em>NDTV: <a href="https://youtu.be/F-SeA7SI6zg"
+class="uri">https://youtu.be/F-SeA7SI6zg</a> 16:00 (279s) </em></p>
+</div>
+<div
+id="vijay-chopra-cautions-against-nbfcs-amid-inflation-and-rate-hikes"
+class="section level2">
+<h2>Vijay Chopra Cautions Against NBFCs Amid Inflation and Rate
+Hikes</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BAJFINANCE.html">BAJFINANCE</a></p>
+<p>Vijay Chopra argues that rising inflation is dampening consumer
+spending and delaying purchases. While praising Bajaj Finance as a solid
+firm, he warns that a 50‑basis‑point rise in interest rates will further
+increase NBFC lending costs, making the sector less attractive. He
+advises investors to favor banks over NBFCs for now and to wait for
+upcoming U.S. Fed policy decisions before making any moves</p>
+<p><em>NDTV: <a href="https://youtu.be/50VehAYYfsA"
+class="uri">https://youtu.be/50VehAYYfsA</a> 15:45 (101s) </em></p>
+</div>
+<div id="indias-kaal-drone-secures-first-gulf-export-to-oman"
+class="section level2">
+<h2>India’s Kaal Drone Secures First Gulf Export to Oman</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.PARAS.html">PARAS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.IGPL.html">IGPL</a></p>
+<p>India’s home‑grown Kaal loitering strike drone, built by IG Defence,
+has landed its first export order from Oman, marking India’s entry into
+the Gulf arms market. The AI‑enabled, GPS‑denied, 1,000 km‑range drone
+is a low‑cost, expendable weapon comparable to Iran’s Shahed but with
+enhanced autonomy and all‑Indian components. Its sale reflects growing
+confidence in Indian defense technology, signals potential interest from
+other GCC states, and underscores a broader shift toward cheap, unmanned
+strike systems in modern warfare</p>
+<p><em>NDTV: <a href="https://youtu.be/5MCfevvvjJw"
+class="uri">https://youtu.be/5MCfevvvjJw</a> 15:41 (343s) </em></p>
+</div>
+<div
+id="jsw-groups-dualbrand-ev-strategy-mg-and-jsw-motors-aim-for-20-market-share"
+class="section level2">
+<h2>JSW Group’s Dual‑Brand EV Strategy: MG and JSW Motors Aim for 20%
+Market Share</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HYUNDAI.html">HYUNDAI</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.JSWCEMENT.html">JSWCEMENT</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BCG.html">BCG</a></p>
+<p>JSW’s leadership explained that operating both MG and the new
+JSW Motors brand will provide complementary products, supply‑chain and
+go‑to‑market synergies, and broader consumer choice. By localising at
+least 70% of components, they plan to reach break‑even by FY27 and
+profitability by FY28, targeting 15‑20% of India’s auto market and
+expanding NEV penetration from 10% to 30%+. They argue subsidies are not
+essential for their purpose‑built EV factories, and the two brands will
+push each other rather than cannibalise, driving India toward
+self‑reliant electric mobility</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/iwDoTcgmiVA"
+class="uri">https://youtu.be/iwDoTcgmiVA</a> 15:36 (756s) </em></p>
+</div>
+<div
+id="bajaj-finance-boosts-fy27-outlook-and-sets-ambitious-fy31-aum-target"
+class="section level2">
+<h2>Bajaj Finance Boosts FY27 Outlook and Sets Ambitious FY31 AUM
+Target</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BAJFINANCE.html">BAJFINANCE</a></p>
+<p>Management upgraded FY27 guidance, raising AUM growth expectations to
+26‑28% (from 20‑24%) and anticipating PAT growth above 30%. Despite a
+50 bp RBI rate hike—affecting its 38% floating‑rate loan book—NIM
+compression is now forecast at 15‑20 bps (up from 12‑15 bps) while
+credit costs improve to 1.45‑1.5%. The firm completed an ₹11,700 cr QIP
+and issued ₹5,800 cr promoter warrants, targeting a post‑raise ROE of
+19‑20%. Long‑term goals include ₹16 lakh cr AUM and ₹83,000 cr PBT by
+FY31. Investor sentiment remains positive, though the key question is
+whether earnings growth can offset margin pressures</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/rO1qc6bCtEk"
+class="uri">https://youtu.be/rO1qc6bCtEk</a> 15:11 (139s) </em></p>
+</div>
+<div
+id="spicejet-auditor-resigns-amid-flagged-discrepancies-and-funding-uncertainty"
+class="section level2">
+<h2>SpiceJet Auditor Resigns Amid Flagged Discrepancies and Funding
+Uncertainty</h2>
+<p><code>SPICEJET</code></p>
+<p>The airline’s auditor quit after highlighting numerous audit
+discrepancies, missing material information, and a lack of evidence on
+how SpiceJet plans to raise needed funds. A resignation letter dated
+30 September 2026 was sent to the chairman, marking the second auditor
+departure in two years. While the board has announced the previous
+fiscal year’s results, the current year’s results are delayed pending a
+new auditor’s appointment</p>
+<p><em>NDTV: <a href="https://youtu.be/K8COnctYapw"
+class="uri">https://youtu.be/K8COnctYapw</a> 14:31 (103s) </em></p>
+</div>
+<div id="midcap-market-recap-it-pharma-lead-while-financials-lag"
+class="section level2">
+<h2>Mid‑Cap Market Recap: IT, Pharma Lead While Financials Lag</h2>
+<p><code>TATACAP</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.IDFCFIRSTB.html">IDFCFIRSTB</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ARIS.html">ARIS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BAJFINANCE.html">BAJFINANCE</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SULA.html">SULA</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.KSHINTL.html">KSHINTL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.OLAELEC.html">OLAELEC</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.KITEX.html">KITEX</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.GSFC.html">GSFC</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HALEOSLABS.html">HALEOSLABS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ASTRAMICRO.html">ASTRAMICRO</a>
+<code>SUVEN-RE</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.DATAPATTNS.html">DATAPATTNS</a></p>
+<p>The mid‑cap segment traded modestly higher, with the Nifty up about
+50 points driven by strong gains in IT and pharma stocks. Consumer
+durable and EMS names such as Tata Alexi, Dixintech and Gujarat
+Fluorocam posted notable rallies, while defense stocks corrected.
+Financials faced profit‑taking, and realty lagged. Key highlights
+included Bajaj Finance’s upbeat FY27 guidance boost and Wockhardt’s
+launch of the novel antibiotic Zenic, targeting ICU‑level infections
+with projected global peak sales of $1.5‑2 billion over 5‑7 years.
+Overall, mid‑cap and small‑cap indices stayed in the green despite
+sector‑specific volatility</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/n2g0zWCTiCw"
+class="uri">https://youtu.be/n2g0zWCTiCw</a> 14:30 (885s) </em></p>
+</div>
+<div
+id="investment-insights-on-tata-steel-torrent-power-solar-industries-and-hyundai-motor-india"
+class="section level2">
+<h2>Investment Insights on Tata Steel, Torrent Power, Solar Industries,
+and Hyundai Motor India</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TORNTPOWER.html">TORNTPOWER</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HYUNDAI.html">HYUNDAI</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TATASTEEL.html">TATASTEEL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SOLARINDS.html">SOLARINDS</a></p>
+<p>The experts advise caution: avoid short‑term entries in Tata Steel
+and Torrent Power until metal and power sectors show clear recovery
+signs, but consider gradual accumulation of quality stocks like Torrent
+for long‑term investors. For Solar Industries, the stock appears
+overvalued—consider taking profits rather than buying. Regarding Hyundai
+Motor India, hold only if you have a 2‑3‑year horizon given modest
+recent performance; otherwise, it may be prudent to realize gains</p>
+<p><em>NDTV: <a href="https://youtu.be/Zhbb2-rpobY"
+class="uri">https://youtu.be/Zhbb2-rpobY</a> 14:25 (174s) </em></p>
+</div>
+<div
+id="cnbc-tv18-27year-anniversary-market-snapshot-budget-priorities-regulatory-updates-telangana-summit"
+class="section level2">
+<h2>CNBC TV18 27‑Year Anniversary: Market Snapshot, Budget Priorities,
+Regulatory Updates &amp; Telangana Summit</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TCS.html">TCS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BAJAJAUTO.html">BAJAJ-AUTO</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ACUTAAS.html">ACUTAAS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HCLTECH.html">HCLTECH</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MCX.html">MCX</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.AJANTPHARM.html">AJANTPHARM</a>
+<code>SHBAJRG</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.POWERINDIA.html">POWERINDIA</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TECHM.html">TECHM</a></p>
+<p>The broadcast celebrated CNBC TV18’s 27th birthday while reporting a
+modest market gain (Sensex +120 points, Nifty hovering around 25,740).
+IT and pharma led sectoral rallies, whereas banking, realty and finance
+lagged. Finance Minister Nirmala Sita Raman pledged to sustain growth,
+meet a 4.3% fiscal‑deficit target and push disinvestment. SEBI’s new
+closing‑auction framework—shortened cash window, revised VWAP reference
+pricing, and staggered order‑entry phases—took effect. IRDAI is set to
+form a panel to explore broader investment avenues (commodity
+derivatives, gold ETFs) for insurers to improve policy‑holder returns.
+The Invest Telangana Global Summit 2026 launched multiple policies
+aiming to position the state as a trillion‑dollar economy by 2034 and a
+three‑trillion‑dollar hub by 2047. The segment also highlighted “wealth
+creators” such as Bajaj Auto, Hitachi Energy and Ajanta Pharma for
+strong earnings, capital efficiency and shareholder returns</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/nNObbK0nAiw"
+class="uri">https://youtu.be/nNObbK0nAiw</a> 14:17 (1008s) </em></p>
+</div>
+<div id="it-services-as-a-contrarian-bet-for-2027"
+class="section level2">
+<h2>IT Services as a Contrarian Bet for 2027</h2>
+<p><code>TV18BRDCST</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BAJFINANCE.html">BAJFINANCE</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.AVONMORE.html">AVONMORE</a></p>
+<p>In the interview, Hireen Bed, CIO of Alchemy Capital Management,
+discusses the Indian market outlook after a strong November and steady
+December. She notes four headwinds—weakening rupee, foreign‑investment
+outflows, the reversal of the AI trade, and high energy prices—while
+highlighting recent improvements such as rupee stabilization and inflows
+returning. A potential 50‑basis‑point Fed hike could push crude oil
+lower, which she believes would boost India’s rally. Looking to 2027,
+she cites geopolitical stability, a smooth U.S. credit cycle, and relief
+on long‑term capital gains tax as key risks. Financials, especially
+NBFCs like Bajaj Finance, are seen as a growth driver, and capex,
+particularly in power, remains bullish despite valuation concerns. When
+asked for a one‑word sector pick, she names IT services as the top
+contrarian opportunity</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/QZk7fKlzPXg"
+class="uri">https://youtu.be/QZk7fKlzPXg</a> 14:08 (557s) </em></p>
+</div>
+<div
+id="mcxs-growth-driven-by-new-products-regulatory-support-and-rising-commodity-demand"
+class="section level2">
+<h2>MCX’s Growth Driven by New Products, Regulatory Support, and Rising
+Commodity Demand</h2>
+<p><code>TV18BRDCST</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MCX.html">MCX</a></p>
+<p>MCX’s CEO highlights the exchange’s rapid revenue and profit growth,
+reaching a market cap of roughly $10 billion. Key drivers include the
+launch of fit‑for‑purpose products such as 100‑gram silver and 10‑gram
+gold futures, electricity contracts, and improved delivery norms,
+alongside regulatory changes that integrate MCX prices into
+institutional markets like bullion ETFs. Despite potential declines in
+volatility, ongoing infrastructure, AI, EV, and data‑center investments
+will sustain strong demand for commodities such as copper and aluminum,
+keeping risk‑management services vital. MCX is expanding its investor
+base by targeting corporate treasurers, SMEs, and institutional players,
+bolstered by awareness programs and initiatives like SEBI’s Project
+JAGRUK, aiming to broaden participation while maintaining robust hedging
+frameworks</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/bJSDDzUFHAI"
+class="uri">https://youtu.be/bJSDDzUFHAI</a> 13:58 (552s) </em></p>
+</div>
+<div
+id="acutas-chemicals-cdmodriven-growth-and-diversification-strategy"
+class="section level2">
+<h2>Acutas Chemicals’ CDMO‑Driven Growth and Diversification
+Strategy</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ACUTAAS.html">ACUTAAS</a>
+<code>NGLFINE</code></p>
+<p>Acutas Chemicals has delivered ~8x returns since its 2021 listing,
+driven by 29.5% revenue CAGR and strong profit growth. Its CDMO business
+adds 8‑10 new products each year, aiming to lift CDMO revenue from
+₹1,000 cr in FY27 to ₹2,000 cr by FY30, with each molecule contributing
+₹50‑100 cr. Projects entered at early stages (Phase 1‑2) take 7‑8 years
+to commercialize, while later‑stage projects are faster. Currently, the
+darolutamide platform accounts for about 50‑60% of CDMO revenue, but the
+pipeline of 50‑60 other molecules will reduce this concentration. The
+company serves a global client base, expanding from Europe to the US,
+South Korea, and Japan. In semiconductors, Acutas leverages its Baba
+Fine Chem unit to supply high‑purity chemicals, targeting 40‑50% EBITDA
+margins and expanding geographically. Battery chemicals entered in
+Q2 FY27, with a 4,000‑ton capacity slated to run at full utilization by
+FY28, expected to generate revenue ~3× the capex, focusing on VC and FPC
+products. Overall, Acutas is positioning itself as a market‑leading CDMO
+with diversified product baskets and expanding specialty chemical
+segments</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/P7C2unz5qSs"
+class="uri">https://youtu.be/P7C2unz5qSs</a> 13:56 (549s) </em></p>
+</div>
+<div id="awfis-space-solutions-roadmap-to-higher-margins-and-growth"
+class="section level2">
+<h2>Awfis Space Solutions: Roadmap to Higher Margins and Growth</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SMARTWORKS.html">SMARTWORKS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.AWFIS.html">AWFIS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.WEWORK.html">WEWORK</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BCG.html">BCG</a></p>
+<p>The interview outlines Awfis’s business model—leasing and fitting out
+office spaces, with a 57% profit‑share and 43% straight‑lease mix—and
+its revenue composition (≈83% coworking desks, 17% Transform services,
+16% ancillary). Management highlights a focus on premium (Gold/Elite)
+centers, improving occupancy (now ~76%, aiming for 3‑4 ppt rise),
+extending lock‑in periods, and expanding through state MOUs and new
+cities (19th city in Andhra Pradesh). They target cash‑EBITDA of ~12% by
+FY27‑28, plan higher seat additions (≈22‑23k seats FY27) with continued
+capex around ₹200 cr, and aim for a 60/40 managed‑aggregation
+vs. straight‑lease mix. Risks such as lease liabilities are mitigated by
+diversified large‑client base, long lock‑ins, and low borrower leverage.
+Analysts see upside potential with the stock trading at a discount to
+peers</p>
+<p><em>ET-NOW: <a href="https://youtu.be/8sEu-JeR3lw"
+class="uri">https://youtu.be/8sEu-JeR3lw</a> 13:46 (1478s) </em></p>
+</div>
+<div id="cnbc-tv18s-27th-anniversary-launch-of-the-wealth-creators-list"
+class="section level2">
+<h2>CNBC TV18’s 27th Anniversary: Launch of the Wealth Creators
+List</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ALKEM.html">ALKEM</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BAJAJAUTO.html">BAJAJ-AUTO</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.GABRIEL.html">GABRIEL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ACUTAAS.html">ACUTAAS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MCX.html">MCX</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.AARON.html">AARON</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.NAMINDIA.html">NAM-INDIA</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SOLARINDS.html">SOLARINDS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.AJANTPHARM.html">AJANTPHARM</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MAHABANK.html">MAHABANK</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.KARURVYSYA.html">KARURVYSYA</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HINDCOPPER.html">HINDCOPPER</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.POWERINDIA.html">POWERINDIA</a>
+<code>AVAILFC</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.POLYCAB.html">POLYCAB</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ANANDRATHI.html">ANANDRATHI</a></p>
+<p>CNBC TV18 celebrated its 27th year by unveiling a data‑driven “Wealth
+Creators” list of 19 Indian companies—11 non‑financials and 8
+financials—that met strict criteria on market cap, profit growth, stock
+returns, ROCE/ROE (or ROA for financials) and revenue growth. Notable
+non‑financials include Bajaj Auto, Hitachi Energy, Polycab, Solar
+Industries, Ajanta Pharma and Newland Laboratories, many showing
+double‑digit earnings compounding and ROCE above 20%. The financial
+cohort features two exchanges, an AMC, a wealth manager and three
+lenders, all delivering strong profit growth and high returns on
+capital. The list highlights diverse pathways to shareholder value,
+serves as recognition—not a buy recommendation—and underscores the
+varied yet successful models of wealth creation in corporate India</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/IOb719gmNKU"
+class="uri">https://youtu.be/IOb719gmNKU</a> 13:28 (318s) </em></p>
+</div>
+<div id="sensex-gains-180-points-nifty-at-25760-it-pharma-fuel-rally"
+class="section level2">
+<h2>Sensex Gains 180 Points, Nifty At 25,760; IT, Pharma Fuel Rally</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.YATHARTH.html">YATHARTH</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.INFY.html">INFY</a>
+<code>TATACAP</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TCS.html">TCS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.AVONMORE.html">AVONMORE</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ACUTAAS.html">ACUTAAS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MCX.html">MCX</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.KPITTECH.html">KPITTECH</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BAJFINANCE.html">BAJFINANCE</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.AHCL.html">AHCL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TECHM.html">TECHM</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HCLTECH.html">HCLTECH</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.INTELLECT.html">INTELLECT</a></p>
+<p>CNBC TV18 marks its 27th anniversary by highlighting wealth-creating
+stocks, featuring exclusive interviews with Akshar Chemicals CMD Naresh
+Patel and MCX CEO Praveen Rai. The market saw a flat start with IT,
+healthcare, and metals leading gains, while finance and realty lagged.
+Finance Minister Nirmala Sitharaman emphasized continued economic
+growth, bank health, and potential budget relief on Long-Term Capital
+Gains (LTCG). Market analysts noted stabilization in the rupee and FII
+inflows, citing crude oil prices and Fed policy as key triggers for 2027
+performance. In corporate news, Akshar Chemicals discussed its CDMO
+growth strategy targeting ₹2,000 crore by FY30, while MCX celebrated
+crossing a $10 billion market cap driven by new product launches and
+regulatory support</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/Q9i5Y-XDTQo"
+class="uri">https://youtu.be/Q9i5Y-XDTQo</a> 13:27 (2160s) </em></p>
+</div>
+<div
+id="cnbc-tv18s-27th-birthday-special-market-overview-indigo-paints-buyback-rbi-survey-expert-insights"
+class="section level2">
+<h2>CNBC TV18’s 27th Birthday Special: Market Overview, Indigo Paints
+Buyback, RBI Survey &amp; Expert Insights</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.INFY.html">INFY</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.PFC.html">PFC</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.DRREDDY.html">DRREDDY</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.INDIGOPNTS.html">INDIGOPNTS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TECHM.html">TECHM</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.RELIANCE.html">RELIANCE</a></p>
+<p>The broadcast celebrated CNBC TV18’s 27th anniversary with upbeat
+festivities while covering the Indian markets, which were up around
+70‑80 points (Nifty at ~25,781) driven by a strong IT pack (+3.2%)
+despite a weak Bank Nifty. Key movers included Reliance’s intraday
+rebound and a focus on Indigo Paints’ ₹200 cr share buyback, with
+Chairman Himant Jalan highlighting ample cash reserves, optimism for Q3
+results, and potential future uses of remaining funds (dividends,
+M&amp;A, further buybacks). Bond market updates noted stable G-Sec
+yields (~7.30%), RBI’s recent rate hike, removal of FPI caps, and
+upcoming SDL auction. Finance Minister Nirmala Sitharaman discussed the
+budget’s growth focus, fiscal deficit target, and disinvestment plans.
+Expert Ravi Dharamshi emphasized India’s industrial renaissance,
+sovereign AI and defense themes, and cautioned on IT’s reversion to the
+mean. RBI’s household survey showed persistent inflation concerns,
+especially in urban areas, though spending remains resilient and rural
+sentiment is improving. Overall, the show blended celebration with
+market analysis, corporate interviews, policy updates, and
+forward‑looking investment commentary</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/8Ir21eIhBM8"
+class="uri">https://youtu.be/8Ir21eIhBM8</a> 12:49 (1833s) </em></p>
+</div>
+<div id="global-investing-strategies-for-indian-investors"
+class="section level2">
+<h2>Global Investing Strategies for Indian Investors</h2>
+<p>Indian investors are increasingly eyeing U.S. markets, especially for
+exposure to AI and large-cap tech firms unavailable domestically.
+Experts recommend a cautious approach: start with 5‑10% of the portfolio
+in global assets, scaling up to 20% only for aggressive, bullish
+investors, and prefer ETFs over individual stocks. Diversify further
+with international bonds and REITs, which are gaining traction among
+high‑net‑worth individuals. Domestic mutual‑fund flows remain resilient,
+with SIP contributions growing steadily; the compounding rate has risen
+to about 2% CAGR, projected to reach ₹1 lakh crore by the mid‑2030s if
+investors increase their SIP amounts. Overall, the market shows improved
+risk appetite and better handling of volatility compared to past
+knee‑jerk reactions</p>
+<p><em>NDTV: <a href="https://youtu.be/kP_PzCcGO6A"
+class="uri">https://youtu.be/kP_PzCcGO6A</a> 12:46 (245s) </em></p>
+</div>
+<div
+id="shaping-indias-future-through-education-allens-powering-indias-potential-initiative"
+class="section level2">
+<h2>Shaping India’s Future Through Education: Allen’s Powering India’s
+Potential Initiative</h2>
+<p>In this conversation, Ritu Bhandari and Allen CEO Nitin Kukreja
+discuss how quality education is essential for converting India’s
+demographic dividend into economic growth. They highlight challenges
+such as high dropout rates, gender gaps, and uneven access to quality
+learning, especially in rural areas. Allen’s “Powering India’s
+Potential” program aims to bridge these gaps through scholarships
+(Shiksha Sambal, Shorya, Gudhadi Ke Lal), free NEET coaching,
+talent‑identification exams, and a blend of experienced faculty, proven
+pedagogy, and AI‑driven personalized learning tools. The initiative has
+produced strong results—thousands of IIT and NEET admissions and
+international Olympiad medals—while also emphasizing mental health,
+holistic development, and career counseling. A forthcoming conclave on
+December 9 in New Delhi will bring together educators, technologists,
+and employers to devise actionable solutions for teacher training,
+technology integration, and skill alignment, underscoring the need for
+public‑private partnerships to achieve a developed India by 2047</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/QCP_ePLubu8"
+class="uri">https://youtu.be/QCP_ePLubu8</a> 12:24 (1321s) </em></p>
+</div>
+<div id="pm-modis-temple-visit-and-cnbc-market-opening"
+class="section level2">
+<h2>PM Modi’s Temple Visit and CNBC Market Opening</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MOTILALOFS.html">MOTILALOFS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TVVISION.html">TVVISION</a></p>
+<p>The video features brief footage of Prime Minister Narendra Modi’s
+spiritual visit to the Thiruparankundram Murugan Temple, followed by a
+description of CNBC TV 18’s daily morning countdown, highlighting
+meticulous market research and analysis aimed at helping traders, and
+urging viewers to follow CNBC TV 18 on its digital platforms</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/0Idv-8Zabik"
+class="uri">https://youtu.be/0Idv-8Zabik</a> 12:21 (128s) </em></p>
+</div>
+<div
+id="banking-outlook-2027-credit-growth-to-moderate-no-systemic-stress-expected"
+class="section level2">
+<h2>Banking Outlook 2027: Credit Growth to Moderate, No Systemic Stress
+Expected</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SBIN.html">SBIN</a></p>
+<p>In a televised interview marking CNBC’s 27‑year anniversary, SBI
+Chairman C.S. Setty highlighted the resilience of India’s economy and
+banking sector, projecting continued strong performance through 2027‑28
+despite higher rates and El Niño‑related weather risks. He expects
+credit growth of 14‑15 % (moderating from the recent 19‑20 %) to remain
+sustainable, given nominal GDP growth of 12‑13 % and diversified funding
+sources. New policy measures—general‑purpose corporate bonds with a 3 %
+CRR benefit, relaxed ECB guidelines, and easier NRI/FPI access—should
+deepen the bond market, though investor appetite, especially from
+insurance firms and mutual funds, must grow. Systemic asset‑quality
+concerns are limited; rural loan stress may rise modestly, but
+crop‑insurance coverage and prudent classification should contain
+defaults. Overall, robust fiscal management, public capital spending,
+and diversified funding are set to support the sector’s growth without
+triggering systemic risk</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/y4OePAOETDs"
+class="uri">https://youtu.be/y4OePAOETDs</a> 12:18 (836s) </em></p>
+</div>
+<div
+id="indias-market-on-the-radar-of-global-capital-ai-trade-and-sectoral-bets"
+class="section level2">
+<h2>India’s market on the radar of global capital, AI trade, and
+sectoral bets</h2>
+<p><code>GEPIL</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.DAMCAPITAL.html">DAMCAPITAL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.PREMIERENE.html">PREMIERENE</a></p>
+<p>Ravi Dharmshri, CIO of ValleyQuest Investment Advisors, notes that
+after a long stagnant period the market surged, attracting about
+$17 billion of FII inflows in a month as investors recognize India’s
+strong sovereign and corporate balance sheets. He sees the AI‑driven
+global industrial renaissance shifting focus to strategic
+sectors—defense, aerospace, space, nuclear, energy security,
+semiconductors, pharma/biotech, power &amp; grid, capital goods, and
+electronics manufacturing—as the next wealth‑generating themes. On IT,
+he is pessimistic, viewing the current dip as a mean‑reversion with the
+sector still far from transitioning to higher‑value, solution‑oriented
+models. Regarding AI capex, he argues the slowdown is more
+sentiment‑driven than fundamental, with financing still available albeit
+costlier, and the broader cycle remains intact. Capital‑goods outflows
+reflect short‑term sentiment, but domestic order books could support
+firms like GE, Wernowas, and Hitachi Energy if the AI‑driven demand
+resurgence persists</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/9L1U9bX0Itc"
+class="uri">https://youtu.be/9L1U9bX0Itc</a> 12:13 (545s) </em></p>
+</div>
+<div
+id="indigo-paints-announces-rs-200-cr-share-buyback-amid-strong-q3-outlook"
+class="section level2">
+<h2>Indigo Paints Announces Rs 200 Cr Share Buyback Amid Strong Q3
+Outlook</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.INDIGOPNTS.html">INDIGOPNTS</a></p>
+<p>Indigo Paints disclosed a Rs 330 cr cash reserve, earmarking
+Rs 200 cr for its first share buyback to reward shareholders and signal
+undervaluation, while retaining a buffer for future opportunities. The
+company expects robust Q3 performance, citing blockbuster sales in
+October‑November and projecting high‑teens to ~20% top‑line growth with
+stable margins, and remains open to dividends, further buybacks, or
+acquisitions depending on board decisions</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/xSxyNAJ7fvk"
+class="uri">https://youtu.be/xSxyNAJ7fvk</a> 12:07 (384s) </em></p>
+</div>
+<div
+id="bond-market-digest-rbi-rate-hike-us-jobs-surprise-and-upcoming-sdl-auction"
+class="section level2">
+<h2>Bond Market Digest: RBI Rate Hike, US Jobs Surprise, and Upcoming
+SDL Auction</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.PFC.html">PFC</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.UTIAMC.html">UTIAMC</a></p>
+<p>RBI’s 50‑bps repo rate increase and removal of the 15% FPI/NRI cap on
+corporate bonds are dominating market talks, alongside a
+weaker‑than‑expected US jobs report (‑66,000 vs. +90,000 forecast). The
+central bank also released a draft framework for banks to raise
+long‑term rupee funds via general‑purpose bonds. Private issuance is
+active, with Power Finance Corp seeking about ₹6,000 cr across 5‑year
+and 15‑year bonds. Attention turns to tomorrow’s SDL auction of
+₹31,960 cr from 13 states, including Tamil Nadu, UP and Bihar. The
+10‑year GSAC yield steadies around 7.30</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/qb_d4AEsp0w"
+class="uri">https://youtu.be/qb_d4AEsp0w</a> 11:57 (113s) </em></p>
+</div>
+<div
+id="market-outlook-2027-nifty-target-sip-milestone-global-diversification"
+class="section level2">
+<h2>Market Outlook 2027: Nifty Target, SIP Milestone &amp; Global
+Diversification</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.YESBANK.html">YESBANK</a></p>
+<p>The interview with author Dhiraz centers on his new book “Dal, Chawal
+and Dividends,” which simplifies equity investing for beginners. He
+flags three common mistakes: chasing penny‑stocks, conflating insurance
+with investment, and using derivatives for income. Looking ahead, he
+projects Nifty to reach 28,500 by FY27, driven by 17% EPS growth and a
+10‑12% total‑return outlook. He expects SIP assets to hit the
+₹1 lakh crore mark by 2030‑31, urging investors to increase SIP sizes.
+For asset allocation, he advises a core equity exposure with 5‑10% (up
+to 20% for aggressive investors) in global ETFs, cautious commodity
+exposure, and modest allocations to REITs and other alternative assets.
+He notes improved risk appetite post‑capitulation and a resilient
+domestic mutual‑fund flow pattern</p>
+<p><em>NDTV: <a href="https://youtu.be/qPbcfvaIHpI"
+class="uri">https://youtu.be/qPbcfvaIHpI</a> 11:56 (663s) </em></p>
+</div>
+<div
+id="parag-thakkars-bank-recommendations-buy-on-dips-with-a-positive-outlook"
+class="section level2">
+<h2>Parag Thakkar’s Bank Recommendations: Buy on Dips with a Positive
+Outlook</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.OBEROIRLTY.html">OBEROIRLTY</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HDFCBANK.html">HDFCBANK</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.AXISBANK.html">AXISBANK</a></p>
+<p>Parag Thakkar highlights large private sector banks—especially ICSA
+Bank and HDFC Bank—as top picks, citing strong foreign inflows, robust
+fixed‑rate funding, and favorable valuations. He suggests a fair value
+target around ₹1,800–1,900 for ICSA and ₹1,650–1,750 for HDFC, noting
+that while momentum may be waning, the longer‑term trajectory remains
+positive. For investors with a 3‑6‑month horizon, he recommends nibbling
+into these stocks on modest pullbacks rather than making large, all‑in
+bets, and remains optimistic about the broader banking and real‑estate
+sectors unless a major global shock occurs</p>
+<p><em>NDTV: <a href="https://youtu.be/VR7v0vkD0Io"
+class="uri">https://youtu.be/VR7v0vkD0Io</a> 11:50 (180s) </em></p>
+</div>
+<div
+id="travelstack-tech-ipo-growth-prospects-profitability-outlook-and-cash-flow-dynamics"
+class="section level2">
+<h2>TravelStack Tech IPO: Growth Prospects, Profitability Outlook, and
+Cash Flow Dynamics</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ALLDIGI.html">ALLDIGI</a></p>
+<p>TravelStack Tech, India’s largest hotel-focused corporate travel
+management platform, discussed its FY26 performance, highlighting 30%
+YoY revenue growth, EBITDA of ₹17.5 cr (₹27.5 cr before ESOP
+adjustments) with an operating leverage that converts 65% of incremental
+take‑rate into EBITDA. The company targets continued revenue expansion
+in a ₹1.4 lakh cr market projected to double in five years, aiming for
+higher EBITDA margins. It serves 528 enterprises, including 125 listed
+firms and 75+ multinationals, focusing on digitizing the largely offline
+hotel spend. Operating cash flow before working capital was positive at
+₹28 cr, but net cash flow remains negative due to a 30‑day
+working‑capital cycle; the firm expects cash‑flow positivity as
+profitability improves. The IPO offers ₹200 cr fresh issue plus ₹4.62 cr
+secondary sale, closing on Dec 8</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/fc_usGrVHeg"
+class="uri">https://youtu.be/fc_usGrVHeg</a> 11:30 (443s) </em></p>
+</div>
+<div
+id="strategic-focus-brand-discipline-and-margins-rajiv-bajaj-on-bajaj-autos-evolution-and-future"
+class="section level2">
+<h2>Strategic Focus, Brand Discipline, and Margins: Rajiv Bajaj on Bajaj
+Auto’s Evolution and Future</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BAJAJAUTO.html">BAJAJ-AUTO</a></p>
+<p><strong>Summary:</strong> In a candid interview, Rajiv Bajaj outlines
+the core principles that have driven Bajaj Auto’s transformation from a
+domestic scooter maker into a global two‑wheel and three‑wheel
+powerhouse. He stresses the “less is more” mantra—narrowing product
+focus when markets shift—and the importance of being willing to be wrong
+rather than late, which fuels continuous experimentation and early entry
+into emerging segments. Bajaj attributes the company’s sustained
+20 % EBITDA margin to disciplined growth within its unique brand
+position, avoiding commoditisation by staying true to its core “USB” and
+expanding the business rather than diluting the brand. The conversation
+also touches on past reinventions (the 1990s shift from scooters to
+motorcycles, the launch of Pulsar, and recent forays into KTM, Triumph,
+and EVs) and highlights the challenges of maintaining margin when
+entering unfamiliar territories. Looking ahead, Bajaj notes that
+electric two‑wheel (Chetak) and three‑wheel (WeGo) models already
+contribute roughly one‑third of domestic revenue and are profitable,
+though still below target. He remains confident that ongoing product
+refreshes and new brand launches will sustain market‑share growth, while
+emphasizing that margin erosion typically occurs when a company
+over‑extends beyond its core differentiation.</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/BMw8uSgmjOs"
+class="uri">https://youtu.be/BMw8uSgmjOs</a> 11:30 (838s) </em></p>
+</div>
+<div id="ajanta-pharmas-growth-strategy-and-u.s.-outlook"
+class="section level2">
+<h2>Ajanta Pharma’s Growth Strategy and U.S. Outlook</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BIOCON.html">BIOCON</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.AJANTPHARM.html">AJANTPHARM</a></p>
+<p>Ajanta Pharma has delivered a 37,000% return over 26 years, driven by
+a 13% CAGR in revenue and strong profit margins. The company’s U.S.
+business, now 20‑25% of total sales, has doubled from $90 million in
+FY 22 to an expected $200 million by FY 27, thanks to niche, complex
+products with limited competition and high FDA quality standards. MD
+Yogesh Agarwal emphasizes continued focus on filing 8‑12 new products
+annually, maintaining a 99% fill rate, and expanding into Canada and
+other North American markets. R&amp;D spending remains around 0.5% of
+revenue, with half dedicated to complex, U.S.-regulated products and the
+other half to India and emerging markets. A licensing deal with Biocon
+to market semaglutide across ~26 emerging markets is slated for rollout
+over the next 24 months, positioning Ajanta in the growing
+weight‑loss/diabetes segment. The firm is also exploring generic and
+innovative opportunities for drugs like Munjaro as patents expire.
+Overall, Ajanta aims to sustain its differentiated product strategy,
+expand its global footprint, and drive further revenue growth</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/6BdEFMWll9E"
+class="uri">https://youtu.be/6BdEFMWll9E</a> 11:27 (457s) </em></p>
+</div>
+<div id="precious-metals-rally-amid-weak-us-jobs-data-and-fed-outlook"
+class="section level2">
+<h2>Precious Metals Rally Amid Weak US Jobs Data and Fed Outlook</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.STANLEY.html">STANLEY</a>
+<code>TV18BRDCST</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BANKBARODA.html">BANKBARODA</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TDPOWERSYS.html">TDPOWERSYS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MOTILALOFS.html">MOTILALOFS</a></p>
+<p>Manisha discusses how weaker-than-expected US non‑farm payrolls
+sparked buying in gold and silver, pushing them toward two‑week highs.
+With a 25‑bp rate hike already priced in, market focus shifts to the
+Fed’s guidance and tone. Crypto and AI stock sell‑offs have redirected
+funds into tangible assets, supported by rising long positions,
+central‑bank and ETF buying, and safe‑haven demand amid geopolitical
+tensions. Gold has recovered from its 2023 lows, trading around $3,770,
+and analysts forecast 2027 prices between $4,000‑$5,500, with several
+banks projecting a strong upside by the second half of 2027</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/SvB7z06s0OU"
+class="uri">https://youtu.be/SvB7z06s0OU</a> 11:26 (273s) </em></p>
+</div>
+<div id="rbi-repo-rate-hike-boosts-bnbs-nim-and-credit-outlook"
+class="section level2">
+<h2>RBI Repo Rate Hike Boosts BNB’s NIM and Credit Outlook</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.IDEA.html">IDEA</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.PNB.html">PNB</a></p>
+<p>Ashok Chandra, MD &amp; CO of BNB, discussed the RBI’s 50 bps repo
+rate increase, projecting a 3‑4 bps lift in Net Interest Margin for Q3
+and confirming guidance of ~2.8% NIM by year‑end. He noted BNB’s
+proactive deposit scheme (6.90% for 680‑day deposits) and openness to
+RBI’s new general‑purpose bond framework to address ALM mismatches.
+Regarding gold loans, the bank’s 36,000 cr portfolio shows only 0.1% NPA
+and 0.3% SMA2, with LTV capped at 75%, mitigating auction risks. Credit
+growth remains robust, targeting 13‑14% FY growth, driven by strong
+retail, agriculture, MSME, and corporate segments. The Vodafone‑Idea
+funding proposal is in an advanced stage, pending committee approval</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/4Nu0PLQp3s8"
+class="uri">https://youtu.be/4Nu0PLQp3s8</a> 11:13 (558s) </em></p>
+</div>
+<div id="cnbc-tv18-27th-anniversary-celebration" class="section level2">
+<h2>CNBC TV18 27th Anniversary Celebration</h2>
+<p><code>TV18BRDCST</code></p>
+<p>A brief video features upbeat music and repeated chants of “Happy
+birthday” celebrating CNBC TV18’s 27 years of business news leadership,
+including greetings in multiple languages, enthusiastic expressions of
+love and well‑wishes, and a lively, celebratory tone</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/fZCEANkUPFg"
+class="uri">https://youtu.be/fZCEANkUPFg</a> 11:04 (104s) </em></p>
+</div>
+<div
+id="cnbc-tv18-marks-27year-milestone-with-inaugural-wealth-creators-list"
+class="section level2">
+<h2>CNBC TV18 Marks 27‑Year Milestone with Inaugural “Wealth Creators”
+List</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.AXISBANK.html">AXISBANK</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ALKEM.html">ALKEM</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BAJAJAUTO.html">BAJAJ-AUTO</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.GABRIEL.html">GABRIEL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ACUTAAS.html">ACUTAAS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MCX.html">MCX</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.AARON.html">AARON</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.NAMINDIA.html">NAM-INDIA</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SOLARINDS.html">SOLARINDS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.AJANTPHARM.html">AJANTPHARM</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SHRIRAMFIN.html">SHRIRAMFIN</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MAHABANK.html">MAHABANK</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HINDCOPPER.html">HINDCOPPER</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.POWERINDIA.html">POWERINDIA</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.POLYCAB.html">POLYCAB</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ANANDRATHI.html">ANANDRATHI</a></p>
+<p>To celebrate its 27th birthday, CNBC TV18 unveiled a data‑driven
+“wealth creators” list highlighting 19 Indian companies—11
+non‑financials and 8 financials—that delivered strong earnings growth,
+high capital efficiency and superior shareholder returns over the past
+three years. The selection required a market cap of at least
+₹25 billion, ≥15% compounded profit growth, ≥25% annualized stock
+return, and minimum ROCE/ROE of 12% (or ROA 1.5% for financials), plus
+double‑digit revenue, profit and stock‑price momentum in the most recent
+half‑year. Notable non‑financials include Bajaj Auto, Hitachi Energy,
+Polycab, Solar Industries, Ajanta Pharma and Newland Laboratories;
+financials feature BSE, MCX, Shriram Finance, Bank of Maharashtra and
+Nippon Life India AMC. Many posted triple‑digit profit growth and ROCE
+above 20%, underscoring diverse pathways to wealth creation across
+traditional and emerging sectors. The list is a recognition, not a buy
+recommendation, emphasizing that past performance does not guarantee
+future returns</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/4UHF-gqx0Z8"
+class="uri">https://youtu.be/4UHF-gqx0Z8</a> 10:51 (384s) </em></p>
+</div>
+<div id="celebrating-27-years-of-cnbc-tv18" class="section level2">
+<h2>Celebrating 27 Years of CNBC-TV18</h2>
+<p><code>TV18BRDCST</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MITTAL.html">MITTAL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BAJAJAUTO.html">BAJAJ-AUTO</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.JINDALPHOT.html">JINDALPHOT</a></p>
+<p>Prominent Indian business leaders, including Mittal, Jindal, and
+Bajaj, extend heartfelt congratulations to CNBC-TV18 on its 27th
+anniversary, praising its three‑decade legacy of chronicling India’s
+economic transformation, shaping business discourse, and promoting
+financial literacy and inclusion. They wish the channel continued
+success and thank it for its daily news coverage and impact on the
+market</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/QeMv7CmQcY4"
+class="uri">https://youtu.be/QeMv7CmQcY4</a> 10:46 (101s) </em></p>
+</div>
+<div
+id="s.-narayans-market-outlook-contrarian-plays-rate-hike-impact-and-a-positive-stance-on-insurance"
+class="section level2">
+<h2>S. Narayan’s Market Outlook: Contrarian Plays, Rate Hike Impact and
+a Positive Stance on Insurance</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ICICIAMC.html">ICICIAMC</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TVVISION.html">TVVISION</a></p>
+<p>Executive Director &amp; CIO S. Narayan of ICICI Prudential reflects
+on Warren Buffett’s timeless lessons and assesses India’s current market
+dynamics. He notes the partial payoff of the anti‑AI trade, while the
+anti‑crude trade remains a major upside if oil prices fall further. The
+recent 50‑bp rate hike is seen as a needed move that benefits banks and
+highlights Indian bonds as a key contrarian opportunity, with modest
+allocation to gold also advised. Narayan expects a moderated US market,
+especially overvalued Nasdaq AI stocks, and cautions on Indian IT amid
+possible disruption. He remains bullish on insurance, citing strong
+regulatory support, and advises a careful, value‑focused approach to
+small‑ and mid‑cap stocks</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/0FGNnztud1A"
+class="uri">https://youtu.be/0FGNnztud1A</a> 10:11 (958s) </em></p>
+</div>
+<div
+id="ncdex-leverages-ibm-linuxone-to-build-a-resilient-aiready-market-infrastructure"
+class="section level2">
+<h2>NCDEX Leverages IBM LinuxONE to Build a Resilient, AI‑Ready Market
+Infrastructure</h2>
+<p><code>TV18BRDCST</code></p>
+<p>CNBC’s AI Vantage highlighted how NCDEX is modernizing its
+market‑infrastructure by consolidating workloads onto IBM’s LinuxONE
+platform. CTO Bal Krishna Shankwalkar explained the shift from a simple
+trading system to an ecosystem that supports weather‑derivative
+products, multi‑asset trading, and farmer‑focused investment vehicles,
+demanding scalability, security, and AI‑driven risk monitoring. IBM’s
+Ravi Jain described a holistic consolidation strategy that goes beyond
+cost reduction, emphasizing efficiency, sovereignty, and open‑source
+compatibility. LinuxONE was chosen for its regulatory‑grade encryption,
+vertical‑and‑horizontal scalability, AI accelerators, reduced
+data‑center footprint, and 99.5%+ uptime, enabling real‑time fraud
+detection and future AI workloads. Both executives stressed the need for
+an integrated, open‑yet‑supported platform that keeps data on‑prem for
+sovereignty while providing the foundation for a forthcoming
+intelligence layer in market infrastructure</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/CjUm-GCurzc"
+class="uri">https://youtu.be/CjUm-GCurzc</a> 10:11 (1025s) </em></p>
+</div>
+<div
+id="shadowfaxs-191-surge-vs.-delhiverys-14-drivers-of-outperformance"
+class="section level2">
+<h2>Shadowfax’s 191% Surge vs. Delhivery’s 14%: Drivers of
+Outperformance</h2>
+<p><code>SHADOWFAX</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.DELHIVERY.html">DELHIVERY</a></p>
+<p>Shadowfax’s stock has surged 191% since its January listing, far
+outpacing Delhivery’s ~40% rise. The outperformance stems from markedly
+faster growth: Q2 express volume jumped 71% (vs. Delhivery’s 32%) and
+revenue rose 55% (vs. 22%). A larger share of Shadowfax’s revenue comes
+from the higher‑margin express segment, and its valuation remains
+cheaper (≈49 × earnings vs. Delhivery’s ≈56 ×). Management maintains a
+27‑30% revenue outlook, with expectations of 20% quarterly growth in
+express, a recent VFAS acquisition to boost intra‑city deliveries, and a
+strong festival season ahead. Analysts have issued six buy
+recommendations, suggesting further upside of about 7.5</p>
+<p><em>NDTV: <a href="https://youtu.be/LrJVc9iJx58"
+class="uri">https://youtu.be/LrJVc9iJx58</a> 10:02 (162s) </em></p>
+</div>
+<div
+id="adani-ports-expands-with-17th-domestic-port-announces-2000-crore-investment-plan"
+class="section level2">
+<h2>Adani Ports Expands With 17th Domestic Port, Announces ₹2,000 Crore
+Investment Plan</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ADANIPORTS.html">ADANIPORTS</a></p>
+<p>Adani Ports has acquired the Karanja terminal for about ₹682 crore,
+adding its 17th domestic port and bolstering its presence in the Mumbai
+Harbour region. The multi‑purpose terminal, currently handling ~5 MMT of
+cargo (dry bulk, containers, offshore services), will be modernised and
+its capacity doubled to 10 MMT over the next decade with a ₹2,000 crore
+investment. FY24 turnover was ~₹60 crore, projected to rise to
+~₹170 crore by FY26, enhancing services for Mumbai‑based and Maharashtra
+cargo, including oil and gas exploration operators</p>
+<p><em>NDTV: <a href="https://youtu.be/KXlctrfVS_w"
+class="uri">https://youtu.be/KXlctrfVS_w</a> 09:41 (88s) </em></p>
+</div>
+<div
+id="market-opening-overview-it-pharma-lead-gains-select-movers-highlighted"
+class="section level2">
+<h2>Market Opening Overview: IT, Pharma Lead Gains, Select Movers
+Highlighted</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.INFY.html">INFY</a>
+<code>CADILAHC</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TCS.html">TCS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.DRREDDY.html">DRREDDY</a>
+<code>SPICEJET</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.IDEA.html">IDEA</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ARIS.html">ARIS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MANGALAM.html">MANGALAM</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BASF.html">BASF</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SULA.html">SULA</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.LANDSMILL.html">LANDSMILL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ATHERENERG.html">ATHERENERG</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ALLDIGI.html">ALLDIGI</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ANGELONE.html">ANGELONE</a>
+<code>MILKYMIST</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HCLTECH.html">HCLTECH</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.AGIIL.html">AGIIL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.OSWALPUMPS.html">OSWALPUMPS</a></p>
+<p>The Indian markets opened modestly, with Nifty flat and Sensex around
+83,950, driven primarily by IT stocks. Mid‑cap edged up 0.1%, while
+notable gainers included Oswal Pumps (+8%) and ESG ECHE Infra (+6%);
+losers featured Rainbeast Solutions (≈‑2%) and others like
+Stirlite Tech. Key stock updates: Dr. Reddy’s (+≈2%) after US FDA
+approvals, Zydus (profit‑taking), Vodafone Idea (extended spectrum),
+Angel One (high turnover), Ather Industries (JV with BASF), and
+Sula Vinayak (RD‑wine foray). HG Infra rose ~7% and Sula saw a 12.5%
+jump, while BrainBeast fell after reducing its IPO size, and SpiceJet
+continued its decline, hitting a 5% lower circuit. Overall, more
+advancers than decliners, with IT and pharma leading the market’s early
+momentum</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/L4VT7kAboEk"
+class="uri">https://youtu.be/L4VT7kAboEk</a> 09:37 (276s) </em></p>
+</div>
+<div
+id="cio-jonathan-barratt-on-crude-outlook-fed-policy-silver-value-and-equity-risks"
+class="section level2">
+<h2>CIO Jonathan Barratt on Crude Outlook, Fed Policy, Silver Value and
+Equity Risks</h2>
+<p>Jonathan Barratt sees crude oil likely to stay range‑bound for now,
+with supply concerns easing but demand—especially from China—weakening,
+which could push prices lower if further triggers appear. He expects the
+Fed to deliver another rate hike but anticipates more neutral or dovish
+language, leading to a likely range‑bound market ahead of the decision.
+A potential softening of the US dollar could boost commodities, and he
+views silver at current levels as a strong long‑term value buy. In
+equities, the AI rally centred on Nvidia is under pressure, and Asian
+markets remain weak; emerging markets may bear the brunt of any downside
+as major economies adjust post‑energy‑inflation. Overall, Barratt
+advises caution, noting consolidation across commodities and equities
+until clearer macro signals emerge</p>
+<p><em>NDTV: <a href="https://youtu.be/jIXQOpmRAi4"
+class="uri">https://youtu.be/jIXQOpmRAi4</a> 09:27 (446s) </em></p>
+</div>
+<div id="celebrating-27-years-of-cnbc-tv18-1" class="section level2">
+<h2>Celebrating 27 Years of CNBC TV18</h2>
+<p><code>TV18BRDCST</code></p>
+<p>The author marks the 27th anniversary of CNBC TV18, reflecting on
+personal memories, the channel’s impact on business journalism, and
+thanking viewers and colleagues for years of trust, innovation, and
+success in delivering market news</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/Blim8A95UT8"
+class="uri">https://youtu.be/Blim8A95UT8</a> 09:21 (135s) </em></p>
+</div>
+<div id="market-outlook-rate-hikes-sector-picks-and-tactical-trades"
+class="section level2">
+<h2>Market Outlook: Rate Hikes, Sector Picks, and Tactical Trades</h2>
+<p><code>TV18BRDCST</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.IRFC.html">IRFC</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.GANGESSECU.html">GANGESSECU</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ABMINTLLTD.html">ABMINTLLTD</a></p>
+<p>Dharmesh Kant of Chola Securities discussed the impact of recent
+75‑basis‑point rate hikes, noting that while growth momentum remains,
+inflation pressures and higher rates will likely trigger a market
+correction after the recent rally. He expects a short‑term slowdown,
+advises taking profits in banks, and sees limited upside for the broader
+internet space. Key sectors with upside potential are defense (with
+fresh order flow and momentum), healthcare (especially hospitals pending
+clearer drug pricing policies), and, on a tactical basis, railway
+infrastructure stocks such as IRCON/IRFC. The upcoming budget is
+expected to be consolidation‑focused, offering buying opportunities
+below the 25,000 level for select stocks</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/m7XXcx_JuBU"
+class="uri">https://youtu.be/m7XXcx_JuBU</a> 09:14 (582s) </em></p>
+</div>
+<div
+id="friday-market-movers-bank-of-india-rises-quick-heal-soars-city-union-bank-slides"
+class="section level2">
+<h2>Friday Market Movers: Bank of India Rises, Quick Heal Soars, City
+Union Bank Slides</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BANKINDIA.html">BANKINDIA</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.DCBBANK.html">DCBBANK</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.INFY.html">INFY</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.NAUKRI.html">NAUKRI</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.QUICKHEAL.html">QUICKHEAL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ICICIBANK.html">ICICIBANK</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HDFCBANK.html">HDFCBANK</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.RELIANCE.html">RELIANCE</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.CUB.html">CUB</a></p>
+<p>The pre‑open session showed a total turnover of about ₹2,350 crore,
+with six stocks crossing the ₹50 crore turnover mark and three
+exceeding ₹100 crore. Reliance, HDFC Bank, ICICI, Bharat IT and Infosys
+led the top‑five turnover list. PSU banks led gains, with Bank of India
+jumping ~5% on ~3 crore shares traded (≈3× its 20‑day average) and a
+delivery volume of ~90 lakh shares. Cyber‑security firm Quick Heal
+rallied ~15% on &gt;1 crore shares (far above its 20‑day average of
+2 lakh) and a delivery of ~9 lakh shares. Conversely, City Union Bank
+fell ~5% (total ~10% decline over two sessions) despite &gt;1.5 crore
+shares traded, a delivery of ~57 lakh shares (≈3× its 20‑day average).
+The session highlighted strong volume spikes and delivery ratios in both
+gainers and losers</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/32BeOIHb-A8"
+class="uri">https://youtu.be/32BeOIHb-A8</a> 09:10 (187s) </em></p>
+</div>
+<div
+id="fed-hawkish-outlook-tech-turmoil-signal-opportunities-in-emerging-markets"
+class="section level2">
+<h2>Fed Hawkish Outlook &amp; Tech Turmoil Signal Opportunities in
+Emerging Markets</h2>
+<p><code>TV18BRDCST</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MOTILALOFS.html">MOTILALOFS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.AVONMORE.html">AVONMORE</a></p>
+<p>Arvind Sanger of Geosphere Capital discusses the latest U.S. jobs
+data, a likely 25‑basis‑point Fed hike, and ongoing volatility around
+OpenAI and Nvidia, stressing that inflation remains sticky despite a low
+unemployment rate partly driven by labor‑force shrinkage. He views the
+Fed’s next move as modest but anticipates further tightening. In the
+tech sector, he notes mixed AI earnings, questioning OpenAI’s bellwether
+status and highlighting regulatory pressures on Nvidia. Turning to
+emerging markets, Sanger remains bullish on India, citing strong
+corporate earnings, resilient growth despite high oil prices, and a
+modest RBI rate hike, while cautioning that Korea and Taiwan’s
+AI‑centric outlook may face headwinds as the “Google days” fade. He
+advises investors to prioritize India’s bottom‑up growth story over
+AI‑focused bets in other Asian markets</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/LERdRyN5IoI"
+class="uri">https://youtu.be/LERdRyN5IoI</a> 09:04 (629s) </em></p>
+</div>
+<div id="key-stocks-of-the-day-positive-caps-approvals-and-market-moves"
+class="section level2">
+<h2>Key Stocks of the Day – Positive Caps, Approvals, and Market
+Moves</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.DRREDDY.html">DRREDDY</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.CLEAN.html">CLEAN</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.IDEA.html">IDEA</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BASF.html">BASF</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.AARON.html">AARON</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HALEOSLABS.html">HALEOSLABS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ANGELONE.html">ANGELONE</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.IOC.html">IOC</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.FIRSTCRY.html">FIRSTCRY</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.AGIIL.html">AGIIL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.OSWALPUMPS.html">OSWALPUMPS</a></p>
+<p>Indian Oil Corp announced ₹16,649 cr capex (₹10 000 cr for green
+ammonia, ₹6 500 cr for refining &amp; petrochemicals). Ether Industries
+entered a 50.1%/49.9% JV with BASF to produce HALS, with incorporation
+slated for Q1 2027 and commercial ops by 2028. Dr. Reddy’s got US FDA
+nod for two biosimilar products, boosting its outlook. Vodafone Idea
+secured a 3‑month extension of 22 MHz spectrum in four circles,
+prompting a green bias. Newland Labs received a ₹150 cr capital subsidy
+from Andhra Pradesh for a new plant. Angel One posted strong November
+business metrics despite declines in client acquisition and funding,
+seen as positive. Oswal Pumps landed a ₹234 cr order for 9 900 solar
+pumps, exceeding its prior order book. SGA Infra won a low‑bid
+power‑transmission project in Madhya Pradesh, adding to its
+diversification. Brainbees Solutions faces a likely red opening after
+its IPO size fell from 800 cr to 632 cr. Gold prices rose on weaker US
+payroll data, expectations of a Fed hike, crypto‑AI sell‑off, and strong
+central‑bank buying. The segment concludes with a teaser for an
+interview with Finance Minister Dajmila Sidharaman</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/QtNFX5tM22o"
+class="uri">https://youtu.be/QtNFX5tM22o</a> 08:49 (387s) </em></p>
+</div>
+<div
+id="us-futures-slip-as-openai-miss-and-weak-jobs-data-drag-markets-indian-indices-await-key-levels-amid-rbi-rate-hike-and-new-trading-rules"
+class="section level2">
+<h2>US Futures Slip as OpenAI Miss and Weak Jobs Data Drag Markets;
+Indian Indices Await Key Levels Amid RBI Rate Hike and New Trading
+Rules</h2>
+<p><code>TV18BRDCST</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MOTILALOFS.html">MOTILALOFS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.CANHLIFE.html">CANHLIFE</a></p>
+<p>US equity futures fell, with the S&amp;P down about 1.5% and the
+Nasdaq about 2.5%, after a Wall Street Journal report showing OpenAI
+sales 20% below target and a surprise November jobs loss of 6,000.
+Treasury yields hovered around 5% and the dollar index near 105. Nvidia
+warned of a filing delay, sending its stock down roughly 7.5%. Fed
+rate‑cut expectations cooled, pricing in a 25‑bp hike for December and
+80 bps by July 2027. In India, the Nifty opened flat, trading between a
+resistance of 25,820 and support at 25,457, with the bank index posting
+a 1.7% gain. Foreign Institutional Investors showed mixed cash‑market
+flows but net bought about ₹1,000 cr in index futures, mainly in bank
+futures. The RBI’s recent 50‑bp hike is being interpreted as a pause,
+though analysts differ on the outlook. New gas pricing rules and a shift
+back to volume‑weighted Nifty futures expiry are set to influence
+volatility. The broadcast also celebrated CNBC TV18’s 27th
+anniversary</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/HAdL6e6zIZM"
+class="uri">https://youtu.be/HAdL6e6zIZM</a> 08:37 (860s) </em></p>
+</div>
+<div
+id="asian-markets-mixed-amid-ai-concerns-wall-street-futures-volatile-cnbc-tv18-celebrates-27-years"
+class="section level2">
+<h2>Asian Markets Mixed Amid AI Concerns, Wall Street Futures Volatile;
+CNBC TV18 Celebrates 27 Years</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BANKBARODA.html">BANKBARODA</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TVVISION.html">TVVISION</a></p>
+<p>The broadcast opens with a jubilant celebration of CNBC TV18’s 27th
+anniversary, featuring heartfelt thanks to viewers and staff. It then
+shifts to market news: Asian equities are trading lower after a sharp
+reversal, with Taiwan down over 4%, while Hong Kong, South Korea, and
+Japan show mixed, volatile moves. Wall Street futures are also down,
+reflecting a pullback in AI‑related stocks and a weaker‑than‑expected
+November jobs report, with investors awaiting the Fed’s upcoming rate
+decision. Oil prices slip to around $91‑$92 per barrel amid improving
+supply outlooks, while gold climbs for a fourth day as investors
+reassess freight‑rate expectations. The finance minister, in an
+exclusive with Network 18, says private‑sector investment is picking up,
+growth momentum will continue into Q3‑Q4, and recent RBI hikes won’t
+derail the economy. SEBI’s new 10‑minute closing auction rules take
+effect today. FNO data points to a Nifty range of 25,500‑26,000, with
+bullish long positions from foreign institutional investors. Commodity
+updates note steady crude despite Middle‑East tensions and a supply
+surplus outlook for 2027, while gold and silver hit two‑week highs and
+copper falls. The segment closes with a tribute to the late investment
+banker Kakun Akate</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/nSZALz5Mi94"
+class="uri">https://youtu.be/nSZALz5Mi94</a> 08:19 (1100s) </em></p>
+</div>
+<div id="strong-start-for-oil-and-gold-amid-middle-east-tensions"
+class="section level2">
+<h2>Strong Start for Oil and Gold Amid Middle East Tensions</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MOTILALOFS.html">MOTILALOFS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TVVISION.html">TVVISION</a></p>
+<p>Crude oil prices rose to around $292 per barrel as attacks near UAE
+shipping hubs and Houthi clashes with Saudi Arabia kept markets alert,
+though forecasts of a 2027 supply surplus are tempering gains.
+Meanwhile, gold and silver hit two‑week highs, boosted by weak US jobs
+data, expectations of a 25‑bp rate hike, and a sell‑off in crypto and AI
+stocks, while copper fell about 1% in Asia due to a strong dollar</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/31E1SnQFlSY"
+class="uri">https://youtu.be/31E1SnQFlSY</a> 08:11 (138s) </em></p>
+</div>
+<div id="flat-start-expected-for-indian-markets-amid-global-volatility"
+class="section level2">
+<h2>Flat Start Expected for Indian Markets Amid Global Volatility</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MOTILALOFS.html">MOTILALOFS</a></p>
+<p>Asian markets opened mixed, with Taiwan plunging over 4% and South
+Korea’s Kospi showing sharp swings. US futures fell, reflecting recent
+sell‑offs in tech and weaker payroll data. The GIFT Nifty points to a
+modest 40‑point positive open for India. Domestic cues include a
+supportive 25,000‑25,300 range, FII buying in futures, and key
+resistance at 25,800‑26,000. Crude oil eased to around $91‑$92 per
+barrel. Investors should watch bank stocks, finance and gold‑related
+names as the market navigates the volatile backdrop</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/mYfxT58hHSg"
+class="uri">https://youtu.be/mYfxT58hHSg</a> 07:54 (393s) </em></p>
+</div>
+
+&nbsp;
+&nbsp;
+<hr />
+<p style="text-align: center;">Copyright &copy; 2023 SAS Data Analytics Pvt. Ltd. All rights reserved.</p>
+<p style="text-align: center;"><a href="https://github.com/stockviz/reports/issues">&#x1F41E;</a></p>
+
+
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

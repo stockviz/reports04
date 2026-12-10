@@ -1,0 +1,2980 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+
+
+<title>Daily Media Digest</title>
+
+<script src="rmdlib/header-attrs-2.30/header-attrs.js"></script>
+<script src="rmdlib/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="rmdlib/bootstrap-3.3.5/css/flatly.min.css" rel="stylesheet" />
+<script src="rmdlib/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="rmdlib/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="rmdlib/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="rmdlib/navigation-1.1/tabsets.js"></script>
+<link href="rmdlib/font-awesome-6.4.0/css/all.min.css" rel="stylesheet" />
+<link href="rmdlib/font-awesome-6.4.0/css/v4-shims.min.css" rel="stylesheet" />
+<meta name="description" content="StockViz Dashboard Predicton Markets - Kalshi and Polymarket" />
+<meta property="og:image" content="https://avatars3.githubusercontent.com/u/21966469?s=400&v=4" />
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+
+
+
+
+
+
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+
+
+<div class="navbar navbar-inverse  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">StockViz</a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-globe"></span>
+     
+    Macro
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="https://stockviz.github.io/reports01/macro/rp-bnd.html">Fixed Income</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/macro/rp-cur.html">Currencies</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/macro/rp-cmdy.html">Commodities</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-arrows-v"></span>
+     
+    52w H&amp;L
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/52wk-IN.html">India</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/52wk-US.html">US</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-rocket"></span>
+     
+    ATH
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/ath-IN.html">India</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/ath-US.html">US</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-magnet"></span>
+     
+    Drawdowns
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/drawdowns-IN.html">India</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/drawdowns-US.html">US</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-train"></span>
+     
+    Streaks
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/streaks-IN.html">India</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/streaks-US.html">US</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-hand-pointer-o"></span>
+     
+    Indian Indices
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="https://stockviz.github.io/reports01/index/rp-risk.html">Performance Metrics</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/index/rp-IN.html">Index Changes</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/index/rp-MKT-CAP.html">Classification Changes</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/index/rp-industry.html">Industry Metrics</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/index/rp-syn.html">Synthetic Indices</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/index/rp-vol-NIFTY.html">NIFTY Volatility</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/index/rp-valuations.html">Valuations</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports01/eq/results-IN.html">Result Dates</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports02/eq-in/rp-margin.html">Margin Report</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-shopping-bag"></span>
+     
+    Funds
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="https://stockviz.github.io/reports03/mf/rp-IN.html">Indian Mutual Funds</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports03/pms/rp-IN.html">Indian PMS</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports02/etf-us/rp-risk.html">US ETFs</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports02/etf-us/rp-sector.html">US Sector ETFs</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports02/etf-us/rp-country.html">Country $ ETFs</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-percent"></span>
+     
+    Fama-French
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="https://stockviz.github.io/reports02/etf-us/rp-fama-french-industry.html">Industry</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports02/etf-us/rp-fama-french-factors.html">Factors</a>
+    </li>
+    <li>
+      <a href="https://stockviz.github.io/reports02/etf-us/rp-fama-french-regression.html">Regressions</a>
+    </li>
+  </ul>
+</li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        <li>
+  <a href="https://stockviz.biz">
+    <span class="fa fa-home"></span>
+     
+  </a>
+</li>
+<li>
+  <a href="https://stockviz.substack.com">
+    <span class="fa fa-envelope-o"></span>
+     
+  </a>
+</li>
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+
+
+<h1 class="title toc-ignore">Daily Media Digest</h1>
+<h3 class="subtitle">2026-11-23</h3>
+
+</div>
+
+<div id="TOC">
+<ul>
+<li><a href="#trumpbacked-return-nvidias-board-reinstates-jensen-huang"
+id="toc-trumpbacked-return-nvidias-board-reinstates-jensen-huang">Trump‑Backed
+Return: Nvidia’s Board Reinstates Jensen Huang</a></li>
+<li><a
+href="#tata-projects-secures-1600-mw-coal-power-plant-bop-contract-in-central-india"
+id="toc-tata-projects-secures-1600-mw-coal-power-plant-bop-contract-in-central-india">Tata
+Projects Secures 1,600 MW Coal Power Plant BoP Contract in Central
+India</a></li>
+<li><a
+href="#bisleri-water-controversy-and-bottled-water-safety-in-india"
+id="toc-bisleri-water-controversy-and-bottled-water-safety-in-india">Bisleri
+Water Controversy and Bottled Water Safety in India</a></li>
+<li><a
+href="#supreme-court-recommends-arbitration-for-kalyani-family-wealth-dispute"
+id="toc-supreme-court-recommends-arbitration-for-kalyani-family-wealth-dispute">Supreme
+Court Recommends Arbitration for Kalyani Family Wealth Dispute</a></li>
+<li><a
+href="#jensen-huangs-return-fuels-nvidias-stock-surge-amid-ongoing-investigation"
+id="toc-jensen-huangs-return-fuels-nvidias-stock-surge-amid-ongoing-investigation">Jensen
+Huang’s Return Fuels Nvidia’s Stock Surge Amid Ongoing
+Investigation</a></li>
+<li><a href="#karnataka-backs-toyotas-expansion-and-hybrid-taxi-push"
+id="toc-karnataka-backs-toyotas-expansion-and-hybrid-taxi-push">Karnataka
+backs Toyota’s expansion and hybrid taxi push</a></li>
+<li><a
+href="#daughters-succession-and-equality-in-indian-family-businesses"
+id="toc-daughters-succession-and-equality-in-indian-family-businesses">Daughters,
+Succession, and Equality in Indian Family Businesses</a></li>
+<li><a
+href="#belrise-industries-diversifies-into-smartphones-and-aerospace-for-growth"
+id="toc-belrise-industries-diversifies-into-smartphones-and-aerospace-for-growth">Belrise
+Industries Diversifies into Smartphones and Aerospace for
+Growth</a></li>
+<li><a
+href="#tata-steelapl-apollo-deal-minority-shareholders-concerns-over-valuation-debt-and-risk-allocation"
+id="toc-tata-steelapl-apollo-deal-minority-shareholders-concerns-over-valuation-debt-and-risk-allocation">Tata
+Steel‑APL Apollo Deal: Minority Shareholders’ Concerns Over Valuation,
+Debt and Risk Allocation</a></li>
+<li><a
+href="#safari-industries-signs-20-year-carlton-license-to-boost-premium-luggage-presence"
+id="toc-safari-industries-signs-20-year-carlton-license-to-boost-premium-luggage-presence">Safari
+Industries Signs 20-Year Carlton License to Boost Premium Luggage
+Presence</a></li>
+<li><a
+href="#tech-outages-across-sectors-highlight-u.s.-infrastructure-vulnerabilities"
+id="toc-tech-outages-across-sectors-highlight-u.s.-infrastructure-vulnerabilities">Tech
+Outages Across Sectors Highlight U.S. Infrastructure
+Vulnerabilities</a></li>
+<li><a
+href="#olectra-greentech-unveils-rs-1000-crore-expansion-plan-targeting-fivefold-revenue-growth-and-electric-truck-launch"
+id="toc-olectra-greentech-unveils-rs-1000-crore-expansion-plan-targeting-fivefold-revenue-growth-and-electric-truck-launch">Olectra
+Greentech Unveils Rs 1,000 Crore Expansion Plan Targeting Fivefold
+Revenue Growth and Electric Truck Launch</a></li>
+<li><a
+href="#imfa-indian-metals-ferro-alloys-growth-expansion-and-outlook"
+id="toc-imfa-indian-metals-ferro-alloys-growth-expansion-and-outlook">IMFA
+(Indian Metals &amp; Ferro Alloys) – Growth, Expansion, and
+Outlook</a></li>
+<li><a
+href="#bisleri-international-asserts-that-its-packaged-drinking-water-is-safe-after-fssai-ordered-prosecution-over-non-compliant-samples-citing-independent-retests-that-contradicted-regulatory-findings.-the-dispute-centers-on-a-september-2025-batch-from-the-goa-facility-while-initial-and-referral-lab-tests-flagged-high-bromate-levels-and-pahs-bisleri-claims-an-independent-test-found-bromate-within-limits.-the-company-maintains-it-has-received-no-further-communication-from-fssai-since-submitting-its-results-emphasizing-its-stringent-90-test-quality-control-process-despite-the-regulators-decision-to-proceed-with-legal-action"
+id="toc-bisleri-international-asserts-that-its-packaged-drinking-water-is-safe-after-fssai-ordered-prosecution-over-non-compliant-samples-citing-independent-retests-that-contradicted-regulatory-findings.-the-dispute-centers-on-a-september-2025-batch-from-the-goa-facility-while-initial-and-referral-lab-tests-flagged-high-bromate-levels-and-pahs-bisleri-claims-an-independent-test-found-bromate-within-limits.-the-company-maintains-it-has-received-no-further-communication-from-fssai-since-submitting-its-results-emphasizing-its-stringent-90-test-quality-control-process-despite-the-regulators-decision-to-proceed-with-legal-action">Bisleri
+International asserts that its packaged drinking water is safe after
+FSSAI ordered prosecution over non-compliant samples, citing independent
+retests that contradicted regulatory findings. The dispute centers on a
+September 2025 batch from the Goa facility; while initial and referral
+lab tests flagged high bromate levels and PAHs, Bisleri claims an
+independent test found bromate within limits. The company maintains it
+has received no further communication from FSSAI since submitting its
+results, emphasizing its stringent 90-test quality control process
+despite the regulator’s decision to proceed with legal action</a></li>
+<li><a href="#jensen-huangs-return-restores-confidence-at-nvidia"
+id="toc-jensen-huangs-return-restores-confidence-at-nvidia">Jensen
+Huang’s Return Restores Confidence at Nvidia</a></li>
+<li><a
+href="#fssai-suspends-licences-of-five-nutraceutical-makers-over-safety-violations"
+id="toc-fssai-suspends-licences-of-five-nutraceutical-makers-over-safety-violations">FSSAI
+Suspends Licences of Five Nutraceutical Makers Over Safety
+Violations</a></li>
+<li><a
+href="#trump-praises-jensen-huangs-return-as-crucial-for-u.s.-tech-and-economy"
+id="toc-trump-praises-jensen-huangs-return-as-crucial-for-u.s.-tech-and-economy">Trump
+Praises Jensen Huang’s Return as Crucial for U.S. Tech and
+Economy</a></li>
+<li><a href="#trust-mutual-fund-appoints-anup-seth-as-ceo"
+id="toc-trust-mutual-fund-appoints-anup-seth-as-ceo">TRUST Mutual Fund
+Appoints Anup Seth as CEO</a></li>
+<li><a
+href="#jensen-huangs-return-as-nvidia-ceo-amid-political-and-security-pressures"
+id="toc-jensen-huangs-return-as-nvidia-ceo-amid-political-and-security-pressures">Jensen
+Huang’s Return as Nvidia CEO Amid Political and Security
+Pressures</a></li>
+<li><a
+href="#ionic-wealth-secures-177-cr-funding-aum-surpasses-16000-cr"
+id="toc-ionic-wealth-secures-177-cr-funding-aum-surpasses-16000-cr">Ionic
+Wealth Secures ₹177 cr Funding, AUM Surpasses ₹16,000 cr</a></li>
+<li><a
+href="#nvidia-restores-founder-jensen-huang-as-ceo-amid-political-and-industry-support"
+id="toc-nvidia-restores-founder-jensen-huang-as-ceo-amid-political-and-industry-support">Nvidia
+Restores Founder Jensen Huang as CEO Amid Political and Industry
+Support</a></li>
+<li><a
+href="#ujjivan-sfb-crosses-12000-crore-housing-milestone-amid-industry-conclave"
+id="toc-ujjivan-sfb-crosses-12000-crore-housing-milestone-amid-industry-conclave">Ujjivan
+SFB Crosses ₹12,000 Crore Housing Milestone Amid Industry
+Conclave</a></li>
+<li><a href="#jensen-huang-returns-as-nvidia-ceo-sparks-market-rally"
+id="toc-jensen-huang-returns-as-nvidia-ceo-sparks-market-rally">Jensen
+Huang Returns as Nvidia CEO Sparks Market Rally</a></li>
+<li><a
+href="#hdfc-bank-shares-slip-as-bank-nifty-reverses-from-record-high"
+id="toc-hdfc-bank-shares-slip-as-bank-nifty-reverses-from-record-high">HDFC
+Bank Shares Slip as Bank Nifty Reverses From Record High</a></li>
+<li><a
+href="#nvidia-reinstates-jensen-huang-as-ceo-amid-ongoing-investigation"
+id="toc-nvidia-reinstates-jensen-huang-as-ceo-amid-ongoing-investigation">Nvidia
+Reinstates Jensen Huang as CEO Amid Ongoing Investigation</a></li>
+<li><a href="#shriram-finance-set-to-join-sensex-as-trent-exits"
+id="toc-shriram-finance-set-to-join-sensex-as-trent-exits">Shriram
+Finance Set to Join Sensex as Trent Exits</a></li>
+<li><a
+href="#straightforward-acquisition-more-costly-than-structured-deal"
+id="toc-straightforward-acquisition-more-costly-than-structured-deal">Straight‑forward
+Acquisition More Costly Than Structured Deal</a></li>
+<li><a href="#tata-steels-28000crore-divestment-rattles-metal-stocks"
+id="toc-tata-steels-28000crore-divestment-rattles-metal-stocks">Tata
+Steel’s 28,000‑crore divestment rattles metal stocks</a></li>
+<li><a
+href="#fssai-sanctions-prosecution-of-bisleri-over-unsafe-water-sample"
+id="toc-fssai-sanctions-prosecution-of-bisleri-over-unsafe-water-sample">FSSAI
+Sanctions Prosecution of Bisleri Over Unsafe Water Sample</a></li>
+<li><a
+href="#marico-fines-independent-director-bhaskar-bhat-3-lakhs-for-insider-trading-violation"
+id="toc-marico-fines-independent-director-bhaskar-bhat-3-lakhs-for-insider-trading-violation">Marico
+Fines Independent Director Bhaskar Bhat ₹3 Lakhs for Insider Trading
+Violation</a></li>
+<li><a
+href="#jefferies-hotel-boom-forecast-expanding-capacity-capitallight-strategies-and-cash-flow-resilience"
+id="toc-jefferies-hotel-boom-forecast-expanding-capacity-capitallight-strategies-and-cash-flow-resilience">Jefferies’
+Hotel Boom Forecast: Expanding Capacity, Capital‑Light Strategies, and
+Cash Flow Resilience</a></li>
+<li><a
+href="#bisleri-affirms-water-safety-after-independent-tests-confirm-bromate-within-limits"
+id="toc-bisleri-affirms-water-safety-after-independent-tests-confirm-bromate-within-limits">Bisleri
+Affirms Water Safety After Independent Tests Confirm Bromate Within
+Limits</a></li>
+<li><a
+href="#cnbc-tv18-highlights-its-25-year-legacy-of-investor-guidance"
+id="toc-cnbc-tv18-highlights-its-25-year-legacy-of-investor-guidance">CNBC
+TV18 Highlights Its 25-Year Legacy of Investor Guidance</a></li>
+<li><a href="#section" id="toc-section"></a></li>
+<li><a
+href="#tata-steels-planned-52-takeover-of-apl-apollo-tubes-implications-for-both-companies-and-the-sector"
+id="toc-tata-steels-planned-52-takeover-of-apl-apollo-tubes-implications-for-both-companies-and-the-sector">Tata
+Steel’s Planned 52% Takeover of APL Apollo Tubes – Implications for Both
+Companies and the Sector</a></li>
+<li><a href="#brookfield-to-acquire-pgp-glass-for-1.7-billion"
+id="toc-brookfield-to-acquire-pgp-glass-for-1.7-billion">Brookfield to
+Acquire PGP Glass for $1.7 Billion</a></li>
+<li><a href="#ajay-srivastava-on-buying-ai-stocks-amid-nvidias-drop"
+id="toc-ajay-srivastava-on-buying-ai-stocks-amid-nvidias-drop">Ajay
+Srivastava on Buying AI Stocks Amid Nvidia’s Drop</a></li>
+<li><a href="#brookfield-to-acquire-pgp-glass-for-1.7-billion-1"
+id="toc-brookfield-to-acquire-pgp-glass-for-1.7-billion-1">Brookfield to
+Acquire PGP Glass for $1.7 Billion</a></li>
+<li><a
+href="#market-outlook-steel-deal-data-center-prospects-ai-trade-unwind-and-banking-opportunities"
+id="toc-market-outlook-steel-deal-data-center-prospects-ai-trade-unwind-and-banking-opportunities">Market
+Outlook: Steel Deal, Data Center Prospects, AI Trade Unwind, and Banking
+Opportunities</a></li>
+<li><a
+href="#ashok-leylands-planned-truck-plant-could-revive-singurs-industrial-dream"
+id="toc-ashok-leylands-planned-truck-plant-could-revive-singurs-industrial-dream">Ashok Leyland’s
+Planned Truck Plant Could Revive Singur’s Industrial Dream</a></li>
+<li><a
+href="#tata-steelapl-apollo-deal-implications-for-minority-shareholders-and-the-structured-tubes-sector"
+id="toc-tata-steelapl-apollo-deal-implications-for-minority-shareholders-and-the-structured-tubes-sector">Tata
+Steel‑APL Apollo Deal: Implications for Minority Shareholders and the
+Structured Tubes Sector</a></li>
+<li><a
+href="#tata-sons-board-meeting-postponed-amid-internal-power-struggle"
+id="toc-tata-sons-board-meeting-postponed-amid-internal-power-struggle">Tata
+Sons Board Meeting Postponed Amid Internal Power Struggle</a></li>
+<li><a
+href="#spicejet-crisis-prompts-pilot-federations-call-for-government-intervention"
+id="toc-spicejet-crisis-prompts-pilot-federations-call-for-government-intervention">SpiceJet
+Crisis Prompts Pilot Federation’s Call for Government
+Intervention</a></li>
+<li><a href="#tata-steels-downstream-expansion-through-apl-apollo-deal"
+id="toc-tata-steels-downstream-expansion-through-apl-apollo-deal">Tata
+Steel’s Downstream Expansion through APL Apollo Deal</a></li>
+<li><a href="#indian-bonds-extend-gains-as-yields-hover-at-7.157.20"
+id="toc-indian-bonds-extend-gains-as-yields-hover-at-7.157.20">Indian
+Bonds Extend Gains as Yields Hover at 7.15‑7.20</a></li>
+<li><a
+href="#tata-steel-to-consolidate-downstream-business-with-apl-apollo"
+id="toc-tata-steel-to-consolidate-downstream-business-with-apl-apollo">Tata
+Steel to Consolidate Downstream Business with APL Apollo</a></li>
+<li><a href="#ashoka-buildcons-metro-wins-drive-stock-surge"
+id="toc-ashoka-buildcons-metro-wins-drive-stock-surge">Ashoka Buildcon’s
+Metro Wins Drive Stock Surge</a></li>
+<li><a
+href="#indigo-flight-from-pune-to-patna-diverted-to-lucknow-due-to-bad-weather"
+id="toc-indigo-flight-from-pune-to-patna-diverted-to-lucknow-due-to-bad-weather">IndiGo
+Flight from Pune to Patna Diverted to Lucknow Due to Bad
+Weather</a></li>
+<li><a
+href="#the-tata-steel-apl-apollo-deal-makes-sense-rahul-mehta-explains"
+id="toc-the-tata-steel-apl-apollo-deal-makes-sense-rahul-mehta-explains">The
+Tata Steel-APL Apollo Deal Makes Sense: Rahul Mehta Explains</a></li>
+<li><a
+href="#tata-steel-to-acquire-26.4-stake-in-apl-apollo-tubes-for-1.7-billion"
+id="toc-tata-steel-to-acquire-26.4-stake-in-apl-apollo-tubes-for-1.7-billion">Tata
+Steel to Acquire 26.4% Stake in APL Apollo Tubes for
+$1.7 Billion</a></li>
+<li><a
+href="#macquarie-upgrades-apollo-and-max-healthcare-to-outperform-amid-strong-bedcapacity-absorption-and-oncology-margin-risks"
+id="toc-macquarie-upgrades-apollo-and-max-healthcare-to-outperform-amid-strong-bedcapacity-absorption-and-oncology-margin-risks">Macquarie
+Upgrades Apollo and Max Healthcare to Outperform Amid Strong
+Bed‑Capacity Absorption and Oncology Margin Risks</a></li>
+<li><a href="#tata-steel-targets-major-stake-in-apl-apollo-tubes"
+id="toc-tata-steel-targets-major-stake-in-apl-apollo-tubes">Tata Steel
+Targets Major Stake in APL Apollo Tubes</a></li>
+<li><a
+href="#subros-limited-attractive-autoancillary-play-amid-strong-demand-and-market-share-growth"
+id="toc-subros-limited-attractive-autoancillary-play-amid-strong-demand-and-market-share-growth">Subros
+Limited: Attractive Auto‑Ancillary Play Amid Strong Demand and Market
+Share Growth</a></li>
+<li><a
+href="#icici-prudential-targets-800-million-in-private-credit-and-special-opportunities-fundraising"
+id="toc-icici-prudential-targets-800-million-in-private-credit-and-special-opportunities-fundraising">ICICI
+Prudential Targets $800 Million in Private Credit and Special
+Opportunities Fundraising</a></li>
+<li><a
+href="#kirloskar-brothers-eyes-double-digit-growth-targets-us-data-centre-opportunity"
+id="toc-kirloskar-brothers-eyes-double-digit-growth-targets-us-data-centre-opportunity">Kirloskar
+Brothers Eyes Double-Digit Growth; Targets US Data Centre
+Opportunity</a></li>
+<li><a
+href="#tata-sons-board-agendas-amid-quorum-stalemate-and-governance-dispute"
+id="toc-tata-sons-board-agendas-amid-quorum-stalemate-and-governance-dispute">Tata Sons
+Board Agendas Amid Quorum Stalemate and Governance Dispute</a></li>
+<li><a
+href="#us-market-sell-off-is-an-opportunity-ajay-srivastava-reveals-his-next-investment-strategy"
+id="toc-us-market-sell-off-is-an-opportunity-ajay-srivastava-reveals-his-next-investment-strategy">US
+Market Sell-Off Is An Opportunity: Ajay Srivastava Reveals His Next
+Investment Strategy</a></li>
+<li><a
+href="#perfetti-van-melle-eyes-4000-cr-revenue-by-2026-amid-cost-pressures"
+id="toc-perfetti-van-melle-eyes-4000-cr-revenue-by-2026-amid-cost-pressures">Perfetti
+Van Melle Eyes 4,000 Cr Revenue by 2026 Amid Cost Pressures</a></li>
+<li><a
+href="#november-crypto-market-crash-major-declines-security-breaches-and-regulatory-headwinds"
+id="toc-november-crypto-market-crash-major-declines-security-breaches-and-regulatory-headwinds">November
+Crypto Market Crash: Major Declines, Security Breaches, and Regulatory
+Headwinds</a></li>
+<li><a
+href="#ola-electrics-batterycell-push-stalls-amid-low-yields-exec-exits-and-slowing-scooter-sales"
+id="toc-ola-electrics-batterycell-push-stalls-amid-low-yields-exec-exits-and-slowing-scooter-sales">Ola
+Electric’s battery‑cell push stalls amid low yields, exec exits and
+slowing scooter sales</a></li>
+<li><a href="#indomim-q2-fy27-results-and-outlook"
+id="toc-indomim-q2-fy27-results-and-outlook">Indo‑MIM Q2 FY27 Results
+and Outlook</a></li>
+<li><a
+href="#bhp-plans-18.1-b-expansion-to-double-south-australian-copper-output-by-2040"
+id="toc-bhp-plans-18.1-b-expansion-to-double-south-australian-copper-output-by-2040">BHP
+Plans $18.1 B Expansion to Double South Australian Copper Output by
+2040</a></li>
+<li><a
+href="#us-slaps-heavy-antidumping-and-countervailing-duties-on-indian-railcoupler-exporters"
+id="toc-us-slaps-heavy-antidumping-and-countervailing-duties-on-indian-railcoupler-exporters">US
+Slaps Heavy Anti‑Dumping and Countervailing Duties on Indian
+Rail‑Coupler Exporters</a></li>
+<li><a
+href="#delta-automation-glitch-delays-thousands-of-flights-ahead-of-thanksgiving"
+id="toc-delta-automation-glitch-delays-thousands-of-flights-ahead-of-thanksgiving">Delta
+Automation Glitch Delays Thousands of Flights Ahead of
+Thanksgiving</a></li>
+<li><a href="#strong-start-to-trade"
+id="toc-strong-start-to-trade">Strong Start To Trade</a></li>
+<li><a href="#compass-group-plans-primary-listing-shift-to-new-york"
+id="toc-compass-group-plans-primary-listing-shift-to-new-york">Compass
+Group Plans Primary Listing Shift to New York</a></li>
+<li><a
+href="#tata-steels-32000cr-rupee-stake-in-apl-apollo-tubes-deal-structure-valuation-impact-and-market-reaction"
+id="toc-tata-steels-32000cr-rupee-stake-in-apl-apollo-tubes-deal-structure-valuation-impact-and-market-reaction">Tata
+Steel’s 32,000‑Cr Rupee Stake in APL Apollo Tubes: Deal Structure,
+Valuation Impact and Market Reaction</a></li>
+<li><a
+href="#marico-fines-independent-director-for-spouses-share-purchase-violation"
+id="toc-marico-fines-independent-director-for-spouses-share-purchase-violation">Marico
+Fines Independent Director for Spouse’s Share Purchase
+Violation</a></li>
+<li><a href="#tata-sons-board-meeting-postponed-after-noel-tatas-letter"
+id="toc-tata-sons-board-meeting-postponed-after-noel-tatas-letter">Tata
+Sons Board Meeting Postponed After Noel Tata’s Letter</a></li>
+<li><a href="#u.s.-ports-face-rising-aipowered-cyber-threats"
+id="toc-u.s.-ports-face-rising-aipowered-cyber-threats">U.S. Ports Face
+Rising AI‑Powered Cyber Threats</a></li>
+<li><a
+href="#brokerage-calls-spotlight-polycab-piramal-finance-and-westlife-food-updates"
+id="toc-brokerage-calls-spotlight-polycab-piramal-finance-and-westlife-food-updates">Brokerage
+Calls Spotlight Polycab, Piramal Finance, and Westlife Food
+Updates</a></li>
+<li><a
+href="#trump-backs-nvidias-jensen-huang-return-amid-spy-allegations"
+id="toc-trump-backs-nvidias-jensen-huang-return-amid-spy-allegations">Trump
+Backs Nvidia’s Jensen Huang Return Amid Spy Allegations</a></li>
+<li><a
+href="#tata-steelapl-apollo-deal-complex-structure-and-stake-shift"
+id="toc-tata-steelapl-apollo-deal-complex-structure-and-stake-shift">Tata
+Steel‑APL Apollo Deal: Complex Structure and Stake Shift</a></li>
+<li><a
+href="#indian-markets-rally-on-oil-price-dip-it-and-financial-sectors-lead-gains"
+id="toc-indian-markets-rally-on-oil-price-dip-it-and-financial-sectors-lead-gains">Indian
+Markets Rally on Oil Price Dip; IT and Financial Sectors Lead
+Gains</a></li>
+<li><a
+href="#tata-steels-52-takeover-of-apl-apollo-tubes-sparks-debt-and-valuation-debate"
+id="toc-tata-steels-52-takeover-of-apl-apollo-tubes-sparks-debt-and-valuation-debate">Tata
+Steel’s 52% Takeover of APL Apollo Tubes Sparks Debt and Valuation
+Debate</a></li>
+<li><a
+href="#fridays-market-sees-banks-dominate-with-high-turnover-and-delivery-buying"
+id="toc-fridays-market-sees-banks-dominate-with-high-turnover-and-delivery-buying">Friday’s
+market sees banks dominate with high turnover and delivery
+buying</a></li>
+<li><a
+href="#tata-steels-strategic-stake-deal-with-apl-apollo-structure-funding-and-future-outlook"
+id="toc-tata-steels-strategic-stake-deal-with-apl-apollo-structure-funding-and-future-outlook">Tata
+Steel’s Strategic Stake Deal with APL Apollo: Structure, Funding and
+Future Outlook</a></li>
+<li><a
+href="#indusind-bank-terminates-exceo-over-2000-crore-derivatives-accounting-lapse"
+id="toc-indusind-bank-terminates-exceo-over-2000-crore-derivatives-accounting-lapse">IndusInd
+Bank Terminates Ex‑CEO Over ₹2,000 Crore Derivatives Accounting
+Lapse</a></li>
+<li><a
+href="#tech-selloff-triggers-market-crash-nasdaq-erases-2026-gains-after-anthropic-ipo"
+id="toc-tech-selloff-triggers-market-crash-nasdaq-erases-2026-gains-after-anthropic-ipo">Tech
+Sell‑Off Triggers Market Crash: Nasdaq Erases 2026 Gains After Anthropic
+IPO</a></li>
+<li><a
+href="#ai-trade-shifts-from-chips-to-code-to-credit-market-outlook-opportunities"
+id="toc-ai-trade-shifts-from-chips-to-code-to-credit-market-outlook-opportunities">AI
+Trade Shifts from Chips to Code to Credit: Market Outlook &amp;
+Opportunities</a></li>
+<li><a
+href="#key-market-updates-tata-steels-apl-apollo-deal-positive-movers-and-commodity-trends"
+id="toc-key-market-updates-tata-steels-apl-apollo-deal-positive-movers-and-commodity-trends">Key
+Market Updates: Tata Steel’s APL Apollo Deal, Positive Movers and
+Commodity Trends</a></li>
+<li><a
+href="#nvidia-faces-accounting-probe-and-stock-plunge-amid-chinarelated-controversy"
+id="toc-nvidia-faces-accounting-probe-and-stock-plunge-amid-chinarelated-controversy">Nvidia
+Faces Accounting Probe and Stock Plunge Amid China‑Related
+Controversy</a></li>
+<li><a
+href="#tata-steel-to-acquire-26-stake-in-apl-apollo-tubes-for-15510-crore"
+id="toc-tata-steel-to-acquire-26-stake-in-apl-apollo-tubes-for-15510-crore">Tata
+Steel to Acquire 26% Stake in APL Apollo Tubes for
+₹15,510 crore</a></li>
+<li><a
+href="#us-stock-futures-rally-after-sharp-selloff-on-friday-asia-opens-weak-higher-start-on-dstreet"
+id="toc-us-stock-futures-rally-after-sharp-selloff-on-friday-asia-opens-weak-higher-start-on-dstreet">US
+Stock Futures Rally After Sharp Sell‑Off on Friday, Asia Opens Weak;
+Higher Start on D‑Street</a></li>
+<li><a
+href="#asian-markets-red-wall-street-futures-rally-aidriven-selloff-persists"
+id="toc-asian-markets-red-wall-street-futures-rally-aidriven-selloff-persists">Asian
+Markets Red, Wall Street Futures Rally, AI‑Driven Sell‑off
+Persists</a></li>
+<li><a
+href="#wall-street-slides-into-aidriven-correction-as-nasdaq-plummets-nvidia-faces-sec-probe-and-global-regulators-tighten-rules"
+id="toc-wall-street-slides-into-aidriven-correction-as-nasdaq-plummets-nvidia-faces-sec-probe-and-global-regulators-tighten-rules">Wall
+Street Slides into AI‑Driven Correction as Nasdaq Plummets, Nvidia Faces
+SEC Probe, and Global Regulators Tighten Rules</a></li>
+<li><a href="#gapup-start-expected-for-nifty-amid-mixed-global-cues"
+id="toc-gapup-start-expected-for-nifty-amid-mixed-global-cues">Gap‑Up
+Start Expected for Nifty Amid Mixed Global Cues</a></li>
+<li><a
+href="#chinachina-chip-smuggling-ring-involving-megaspeed-alice-huang-and-li-ming"
+id="toc-chinachina-chip-smuggling-ring-involving-megaspeed-alice-huang-and-li-ming">China‑China
+Chip Smuggling Ring Involving Megaspeed, Alice Huang, and
+Li Ming</a></li>
+</ul>
+</div>
+
+<div id="trumpbacked-return-nvidias-board-reinstates-jensen-huang"
+class="section level2">
+<h2>Trump‑Backed Return: Nvidia’s Board Reinstates Jensen Huang</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.DHUNINV.html">DHUNINV</a></p>
+<p>In a rare move influenced by President Trump, Nvidia’s board
+reinstated CEO Jensen Huang after a two‑week removal, citing plummeting
+share prices, lack of a clear successor, and external political
+pressure. The board faced governance concerns and a “spy‑caper”
+controversy, but ultimately yielded to the president’s explicit intent,
+labeling Huang a “national treasure.” While the reinstatement steadied
+the stock and eased immediate AI‑sector jitters, analysts warn that
+reliance on a single leader and external forces highlights deeper
+systemic risks, prompting calls for a robust succession plan</p>
+<p><em>NDTV: <a href="https://youtu.be/L15s62Ys4wM"
+class="uri">https://youtu.be/L15s62Ys4wM</a> 01:36 (265s) </em></p>
+</div>
+<div
+id="tata-projects-secures-1600-mw-coal-power-plant-bop-contract-in-central-india"
+class="section level2">
+<h2>Tata Projects Secures 1,600 MW Coal Power Plant BoP Contract in
+Central India</h2>
+<p><code>TATACAP</code></p>
+<p>Tata Projects Ltd has won a turnkey balance‑of‑plant contract for a
+2 × 800 MW ultra‑supercritical coal‑fired power plant in Central India.
+The scope covers design, engineering, manufacturing, supply,
+construction, erection, testing and commissioning of coal and biomass
+handling, fuel and ash management, water intake/treatment/cooling,
+electrical infrastructure, power evacuation, and related civil works.
+The award underscores the company’s technical depth and execution
+capabilities in large industrial infrastructure projects</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/companies/tata-projects-wins-contract-for-1600-mw-coal-fired-power-plant-in-central-india/article71733891.ece">thehindubusinessline.com</a>
+01:36</em></p>
+</div>
+<div id="bisleri-water-controversy-and-bottled-water-safety-in-india"
+class="section level2">
+<h2>Bisleri Water Controversy and Bottled Water Safety in India</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HALEOSLABS.html">HALEOSLABS</a></p>
+<p>The broadcast discusses recent FSSAI prosecution of Bisleri over
+bromate levels, with Bisleri claiming only one non‑compliant batch and
+lab‑verified safety. Guest Ashwin Bhadri of Equinox Labs explains that
+the issue lies in water sourcing and treatment, not just a single brand,
+and critiques the industry’s infrequent testing (often once every six
+months). He compares the case to the Maggi scandal, emphasizing the need
+for continuous, batch‑by‑batch testing and transparency, such as
+QR‑coded lab reports, to rebuild consumer trust. While not all bottled
+water is unsafe, stronger regulation and rigorous quality control are
+essential to ensure safety and confidence. The segment ends with a brief
+note on Coca‑Cola reviving the nostalgic Gold Spot soda</p>
+<p><em>NDTV: <a href="https://youtu.be/xNc4-kpuA2g"
+class="uri">https://youtu.be/xNc4-kpuA2g</a> 01:07 (509s) </em></p>
+</div>
+<div
+id="supreme-court-recommends-arbitration-for-kalyani-family-wealth-dispute"
+class="section level2">
+<h2>Supreme Court Recommends Arbitration for Kalyani Family Wealth
+Dispute</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BHARATFORG.html">BHARATFORG</a>
+<code>KALYANI</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.KSL.html">KSL</a></p>
+<p>The Supreme Court, after noting that mediation by former judge
+Justice L Nageswara Rao failed, urged the Kalyani siblings to appoint a
+sole arbitrator to resolve the inheritance fight over assets exceeding
+₹1 lakh crore, including stakes in Bharat Forge and Kalyani Steels. Both
+parties and counsel expressed no objection, and senior advocates
+supported arbitration as the preferred route to settle the contested
+wills, real‑estate holdings, and share claims</p>
+<p><em><a
+href="https://www.livemint.com/companies/news/kalyani-family-dispute-rs-1-lakh-cr-ancestral-wealth-mediation-talks-fail-sc-proposes-arbitration-full-details-11795421438091.html">livemint.com</a>
+01:07</em></p>
+</div>
+<div
+id="jensen-huangs-return-fuels-nvidias-stock-surge-amid-ongoing-investigation"
+class="section level2">
+<h2>Jensen Huang’s Return Fuels Nvidia’s Stock Surge Amid Ongoing
+Investigation</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.RUBICON.html">RUBICON</a></p>
+<p>Nvidia’s board reversed its earlier decision, reinstating Jensen
+Huang as CEO, prompting a 30%+ jump in shares and market optimism about
+AI leadership. Despite lingering probes into alleged misconduct and
+potential security concerns, investors and political figures, including
+President Trump, rallied behind Huang, emphasizing his competence and
+the company’s strategic importance. Analysts predict the move will
+reinforce confidence in tech founders and sustain momentum in the AI and
+semiconductor sectors, while the investigation remains unresolved</p>
+<p><em>NDTV: <a href="https://youtu.be/mWwGF-zX5A8"
+class="uri">https://youtu.be/mWwGF-zX5A8</a> 00:46 (581s) </em></p>
+</div>
+<div id="karnataka-backs-toyotas-expansion-and-hybrid-taxi-push"
+class="section level2">
+<h2>Karnataka backs Toyota’s expansion and hybrid taxi push</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HYUNDAI.html">HYUNDAI</a></p>
+<p>Karnataka Chief Minister D K Shivakumar and Industries Minister
+M B Patil pledged full government support for Toyota Motor Corp.’s plan
+to scale production to one million vehicles, explore new mobility
+solutions, and introduce affordable hybrid taxis in the state. The
+leaders met Toyota’s senior team at its Motomachi plant in Japan, toured
+the facility, engaged with Karnataka trainees in Toyota’s Global
+Skill‑up program, and invited Toyota to the upcoming Global Investors
+Meet, emphasizing Karnataka’s commitment to investment, sustainable
+transport and skill development</p>
+<p><em><a
+href="https://economictimes.indiatimes.com/industry/auto/auto-news/karnataka-assures-full-support-for-toyotas-expansion-plans-cm-shivakumar-bats-for-affordable-hybrid-taxis/articleshow/136094151.cms">economictimes.indiatimes.com</a>
+00:46</em></p>
+</div>
+<div id="daughters-succession-and-equality-in-indian-family-businesses"
+class="section level2">
+<h2>Daughters, Succession, and Equality in Indian Family Businesses</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BIOCON.html">BIOCON</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SOUTHBANK.html">SOUTHBANK</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.APOLLOPIPE.html">APOLLOPIPE</a></p>
+<p>The discussion highlights the legal progress made by the Hindu
+Succession Amendment Act 2005, granting daughters equal inheritance
+rights, while emphasizing the lag in societal and family business
+practices. It examines case law affirming daughters’ rights, the
+persistent cultural bias favoring sons in business succession, and the
+distinction between ownership, control, and management. Solutions
+proposed include equitable share distribution, trust structures, family
+constitutions, and robust governance involving independent directors.
+The dialogue stresses the need for role models, early education,
+mentorship, and allyship from men to empower women, ensuring merit‑based
+management and fair ownership without gender bias. The ultimate goal is
+to translate legal equality into practice, fostering a culture where
+daughters receive their rightful share and leadership opportunities
+seamlessly</p>
+<p><em>NDTV: <a href="https://youtu.be/zINXed9gqvU"
+class="uri">https://youtu.be/zINXed9gqvU</a> 00:25 (1317s) </em></p>
+</div>
+<div
+id="belrise-industries-diversifies-into-smartphones-and-aerospace-for-growth"
+class="section level2">
+<h2>Belrise Industries Diversifies into Smartphones and Aerospace for
+Growth</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TATAMOTORS.html">TATAMOTORS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BAJAJAUTO.html">BAJAJ-AUTO</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HEROMOTOCO.html">HEROMOTOCO</a></p>
+<p>Pune-based auto-component maker Belrise Industries is expanding its
+diversification strategy by investing in new manufacturing facilities
+for heavy commercial vehicle chassis and three-wheeler assemblies,
+aiming to increase revenue potential to 250-320 crore. Beyond
+automotive, the company is entering the smartphone electronics sector
+with precision-engineered tooling for a major American manufacturer and
+localizing aerospace production in India following its acquisition of
+Chester Hall Precision Engineering. These moves are designed to elevate
+Belrise’s position up the value chain, targeting higher-margin recurring
+revenue and increasing the aerospace segment’s contribution to total
+manufacturing revenue from 2.5-3.5% to a long-term goal of 10</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/companies/belrise-moves-beyond-auto-eyes-smartphones-and-aerospace-for-growth/article71733852.ece">thehindubusinessline.com</a>
+00:25</em></p>
+</div>
+<div
+id="tata-steelapl-apollo-deal-minority-shareholders-concerns-over-valuation-debt-and-risk-allocation"
+class="section level2">
+<h2>Tata Steel‑APL Apollo Deal: Minority Shareholders’ Concerns Over
+Valuation, Debt and Risk Allocation</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.APLAPOLLO.html">APLAPOLLO</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TATASTEEL.html">TATASTEEL</a></p>
+<p>The transcript covers the massive restructuring in which Tata Steel
+acquires a 26% promoter stake in APL Apollo and triggers an open offer,
+while APL Apollo purchases Tata Steel’s tubes and colour‑coated
+businesses for about ₹28,000 crore. The deal creates a downstream steel
+platform for Tata Steel and gives APL Apollo scale, but market reaction
+has been sharply negative, with both stocks plunging. Panelists debate
+whether the transaction is value‑creating or simply shifts risk to
+public shareholders. Key points raised include: an arguably inflated 25×
+EV/EBITDA valuation for the assets; the bulk of the ₹28,000 crore being
+funded through debt (₹10,000 crore) and quasi‑equity (₹18,000 crore),
+potentially diluting minority holdings; ₹15,000 crore flowing directly
+to the Gupta promoter family; limited operational synergies between
+downstream and upstream businesses; uncertainty over cash‑flow
+generation and de‑leveraging timelines; and the risk that if expected
+synergies do not materialise, the burden falls on APL Apollo’s minority
+investors. While some argue long‑term strategic benefits for both
+groups, most experts on the panel consider the immediate risk‑reward
+balance unfavorable for public shareholders and warn that without
+clearer capital‑structure details and demonstrable synergies, the deal
+could become a cautionary example of complex restructurings that
+marginalise minority investors</p>
+<p><em>NDTV: <a href="https://youtu.be/JLa3aw_swqQ"
+class="uri">https://youtu.be/JLa3aw_swqQ</a> 21:30 (1603s) </em></p>
+</div>
+<div
+id="safari-industries-signs-20-year-carlton-license-to-boost-premium-luggage-presence"
+class="section level2">
+<h2>Safari Industries Signs 20-Year Carlton License to Boost Premium
+Luggage Presence</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SAFARI.html">SAFARI</a></p>
+<p>Safari Industries India Ltd has entered into a 20-year licensing
+agreement to market and sell Carlton luggage in India, aiming to
+strengthen its position in the premium segment. The brand will be
+available through Lifestyle, large-format retail, general trade, D2C
+channels, and online platforms. Managing Director Sudhir Jatia stated
+that this move aligns with the company’s strategy to offer diverse price
+points and combines Carlton’s heritage with modern design to meet
+evolving consumer aspirations</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/companies/safari-industries-inks-20-year-licensing-agreement-with-carlton-for-premium-luggage-segment/article71733826.ece">thehindubusinessline.com</a>
+21:30</em></p>
+</div>
+<div
+id="tech-outages-across-sectors-highlight-u.s.-infrastructure-vulnerabilities"
+class="section level2">
+<h2>Tech Outages Across Sectors Highlight U.S. Infrastructure
+Vulnerabilities</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.DELTACORP.html">DELTACORP</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.VISACHROME.html">VISACHROME</a>
+<code>MCDOWELL-N</code></p>
+<p>A spate of high‑profile disruptions—from Microsoft’s global outage
+and American Airlines’ flight delays to banking glitches,
+Visa/MasterCard data exposure, Apple service failures, and an NSA
+communications network issue—has raised concerns about the reliability
+of America’s tech systems. While officials deny a coordinated
+cyberattack, experts warn that aging infrastructure, rushed
+modernization, and AI‑driven vulnerability discovery increase the risk
+of both technical failures and cyber incidents. The pattern suggests
+growing pains of upgrading outdated technology and deeper systemic
+weaknesses that could lead to more frequent outages</p>
+<p><em>NDTV: <a href="https://youtu.be/gOyoBaufiVw"
+class="uri">https://youtu.be/gOyoBaufiVw</a> 21:00 (248s) </em></p>
+</div>
+<div
+id="olectra-greentech-unveils-rs-1000-crore-expansion-plan-targeting-fivefold-revenue-growth-and-electric-truck-launch"
+class="section level2">
+<h2>Olectra Greentech Unveils Rs 1,000 Crore Expansion Plan Targeting
+Fivefold Revenue Growth and Electric Truck Launch</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.OLECTRA.html">OLECTRA</a></p>
+<p>Hyderabad-based Olectra Greentech aims to deliver 2,000-2,500
+electric buses in FY27 and achieve fivefold revenue growth over the next
+three years, driven by a strong order book of over 8,000 units. The
+company plans to invest Rs 1,000 crore in manufacturing expansion and
+next-generation product development, including electric trucks launching
+in April-June 2027. While manufacturing is not a bottleneck, delivery
+challenges persist due to supply chain issues and depot readiness.
+Olectra intends to expand its annual capacity to 10,000 units by FY30
+and targets EBITDA margins above 16% from FY28 onwards, emphasizing the
+need for highway charging infrastructure and seven-year financing to
+accelerate adoption among private operators</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/companies/olectra-eyes-5-fold-revenue-growth-unveils-rs-1000-crore-expansion-plan/article71733758.ece">thehindubusinessline.com</a>
+21:00</em></p>
+</div>
+<div id="imfa-indian-metals-ferro-alloys-growth-expansion-and-outlook"
+class="section level2">
+<h2>IMFA (Indian Metals &amp; Ferro Alloys) – Growth, Expansion, and
+Outlook</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.IMFA.html">IMFA</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.JSWENERGY.html">JSWENERGY</a>
+<code>AGL</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TATASTEEL.html">TATASTEEL</a></p>
+<p>The episode reviews IMFA, a fully integrated ferro‑chrome producer in
+India, highlighting its recent Q2 results, a greenfield capacity
+expansion (adding two furnaces to reach ~380 kt in FY27 and ~475 kt in
+FY28), and captive mining and power assets that give it pricing
+resilience. Management discusses pricing trends (₹1.15‑1.20 L/ton),
+export‑domestic mix shifting from ~90% export to a 60/40 split, and
+plans for renewable‑hybrid power. Risks include commodity cyclicality
+and potential project delays, but a strong balance sheet (net‑debt‑free)
+and dividend policy are emphasized. Valuation appears cheap (PE ~7.4×,
+EV/EBITDA ~5.5×) with a neutral KYC rating, suggesting upside if
+expansion proceeds on schedule and demand for stainless‑steel‑grade
+ferro‑chrome remains robust</p>
+<p><em>NDTV: <a href="https://youtu.be/hvETfAdp3BE"
+class="uri">https://youtu.be/hvETfAdp3BE</a> 20:30 (1469s) </em></p>
+</div>
+<div
+id="bisleri-international-asserts-that-its-packaged-drinking-water-is-safe-after-fssai-ordered-prosecution-over-non-compliant-samples-citing-independent-retests-that-contradicted-regulatory-findings.-the-dispute-centers-on-a-september-2025-batch-from-the-goa-facility-while-initial-and-referral-lab-tests-flagged-high-bromate-levels-and-pahs-bisleri-claims-an-independent-test-found-bromate-within-limits.-the-company-maintains-it-has-received-no-further-communication-from-fssai-since-submitting-its-results-emphasizing-its-stringent-90-test-quality-control-process-despite-the-regulators-decision-to-proceed-with-legal-action"
+class="section level2">
+<h2>Bisleri International asserts that its packaged drinking water is
+safe after FSSAI ordered prosecution over non-compliant samples, citing
+independent retests that contradicted regulatory findings. The dispute
+centers on a September 2025 batch from the Goa facility; while initial
+and referral lab tests flagged high bromate levels and PAHs, Bisleri
+claims an independent test found bromate within limits. The company
+maintains it has received no further communication from FSSAI since
+submitting its results, emphasizing its stringent 90-test quality
+control process despite the regulator’s decision to proceed with legal
+action</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ABMINTLLTD.html">ABMINTLLTD</a></p>
+<p>Bisleri Disputes FSSAI Prosecution Over Conflicting Water Safety Test
+Results</p>
+<p><em><a
+href="https://www.livemint.com/companies/news/stringent-quality-controls-with-90-tests-bisleri-clarifies-after-fssai-action-over-unsafe-packaged-drinking-water-11795419136379.html">livemint.com</a>
+20:30</em></p>
+</div>
+<div id="jensen-huangs-return-restores-confidence-at-nvidia"
+class="section level2">
+<h2>Jensen Huang’s Return Restores Confidence at Nvidia</h2>
+<p>The co‑founder Jensen Huang (referred to as Jensen Wang) has returned
+to Nvidia after a brief resignation over personal conduct and
+national‑security concerns. Analysts and insiders argue his comeback
+will rebuild trust among investors, customers, and employees, reviving
+the “bank of Nvidia” role in financing the AI ecosystem. Nvidia is
+introducing new oversight— a national‑security and export‑control
+committee and a chief compliance officer— to address governance gaps.
+While Huang’s influence remains strong, the market will judge whether
+added controls and transparency can sustain the regained confidence and
+the company’s dominant AI position</p>
+<p><em>NDTV: <a href="https://youtu.be/ToHdpSCxgt0"
+class="uri">https://youtu.be/ToHdpSCxgt0</a> 20:18 (252s) </em></p>
+</div>
+<div
+id="fssai-suspends-licences-of-five-nutraceutical-makers-over-safety-violations"
+class="section level2">
+<h2>FSSAI Suspends Licences of Five Nutraceutical Makers Over Safety
+Violations</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SAPPHIRE.html">SAPPHIRE</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MANYAVAR.html">MANYAVAR</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.AHCL.html">AHCL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MEDANTA.html">MEDANTA</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.AMRUTANJAN.html">AMRUTANJAN</a></p>
+<p>The Food Safety and Standards Authority of India has suspended the
+licences of Vedant Remedies, Lucid Health Care, Ambico Ayurvedic
+Healthcare, Vitamedic Health Nutraceuticals, and Adorreal Healthcare due
+to serious safety breaches. Findings include poor hygiene, damaged
+infrastructure, improper storage, lack of food safety records, use of
+expired flavorings, inadequate pest control, false information about
+premises, and unauthorised relocation of operations. Some companies also
+mixed Ayurvedic and nutraceutical production without proper segregation,
+and one operated from a non‑functional site under a valid licence. The
+regulator warned of prosecution for the unsafe practices</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/companies/fssai-suspends-licenses-of-five-nutraceutical-health-supplement-makers/article71733783.ece">thehindubusinessline.com</a>
+20:18</em></p>
+</div>
+<div
+id="trump-praises-jensen-huangs-return-as-crucial-for-u.s.-tech-and-economy"
+class="section level2">
+<h2>Trump Praises Jensen Huang’s Return as Crucial for U.S. Tech and
+Economy</h2>
+<p>President Donald Trump posted on Truth Social applauding Nvidia’s
+board for reinstating Jensen Huang as CEO, calling him a patriot and
+essential for national prosperity while asserting no security risk.
+Analysts in the discussion downplay Trump’s moral authority, note the
+political pressure on the board, and argue the move removes market
+uncertainty, restores confidence in Nvidia’s leadership, and highlights
+broader concerns about corporate governance and succession planning in
+major tech firms</p>
+<p><em>NDTV: <a href="https://youtu.be/v9YXES6BCYk"
+class="uri">https://youtu.be/v9YXES6BCYk</a> 20:15 (482s) </em></p>
+</div>
+<div id="trust-mutual-fund-appoints-anup-seth-as-ceo"
+class="section level2">
+<h2>TRUST Mutual Fund Appoints Anup Seth as CEO</h2>
+<p><code>GAJA</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.IITL.html">IITL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BMWVENTLTD.html">BMWVENTLTD</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.CAPTRUST.html">CAPTRUST</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.IDBI.html">IDBI</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.NAMINDIA.html">NAM-INDIA</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BCG.html">BCG</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ICICILIFE.html">ICICILIFE</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HDFCLIFE.html">HDFCLIFE</a></p>
+<p>TRUST Mutual Fund has appointed Anup Seth as its new Chief Executive
+Officer, effective November 20, 2026. Seth joins from Edelweiss Life
+Insurance with over 26 years of experience in financial services and
+digital platforms. Outgoing CEO Sandeep Bagla transitions to a
+group-level role as President of Strategy &amp; Synergies, credited with
+establishing the fund house’s rapid growth. Seth’s strategic priorities
+include expanding retail investor participation, strengthening
+multi-channel distribution, and broadening the brand’s reach beyond
+major metropolitan areas</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/companies/trust-mutual-fund-names-anup-seth-as-ceo-bagla-moves-to-group-role/article71733743.ece">thehindubusinessline.com</a>
+20:15</em></p>
+</div>
+<div
+id="jensen-huangs-return-as-nvidia-ceo-amid-political-and-security-pressures"
+class="section level2">
+<h2>Jensen Huang’s Return as Nvidia CEO Amid Political and Security
+Pressures</h2>
+<p>The board cleared Jensen Huang of national‑security concerns and
+reinstated him as Nvidia’s CEO despite a spy investigation involving his
+former executive partner, Alice Huang, and allegations of Chinese
+espionage. The decision appears influenced by political pressure,
+notably from former President Donald Trump, who argues that Huang’s
+leadership is essential for U.S. dominance in the AI race. While the
+board typically has authority to reject such pressure, national security
+considerations and the strategic importance of Nvidia’s AI technology
+seem to have swayed the outcome. The ongoing investigation remains at a
+critical stage, but Huang’s reinstatement reflects a broader interplay
+of corporate governance, politics, and the U.S.–China AI competition</p>
+<p><em>NDTV: <a href="https://youtu.be/1PdeLFPNLJs"
+class="uri">https://youtu.be/1PdeLFPNLJs</a> 20:06 (288s) </em></p>
+</div>
+<div id="ionic-wealth-secures-177-cr-funding-aum-surpasses-16000-cr"
+class="section level2">
+<h2>Ionic Wealth Secures ₹177 cr Funding, AUM Surpasses ₹16,000 cr</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ANGELONE.html">ANGELONE</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ANANDRATHI.html">ANANDRATHI</a></p>
+<p>Mumbai‑based Ionic Wealth, a tech‑driven wealth management platform
+under Angel One, raised ₹177 cr from Angel One and marquee family
+investors, bringing total funding to ₹466 cr. Since its 2024 launch, AUM
+grew fourfold to over ₹16,000 cr and HNI/UHNI clients rose from ~680 to
+&gt;2,900 across 12 cities, supported by 100+ private bankers. The new
+capital will boost portfolio‑led offerings, AI integration, UHNI
+business, GIFT City global investing, and domestic/international
+expansion. CEO Srikanth Subramanian says the round validates the vision
+of blending expertise with technology, while Angel One founder Dinesh
+Thakkar highlights the industry’s inflection point driven by rising
+affluent investors. All prior investors participated again, alongside
+business families, fintech entrepreneurs, global executives, and media
+houses. (Published Nov 23 2026</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/companies/ionic-wealth-raises-177-crore-pushes-aum-past-16000-crore/article71733767.ece">thehindubusinessline.com</a>
+20:06</em></p>
+</div>
+<div
+id="nvidia-restores-founder-jensen-huang-as-ceo-amid-political-and-industry-support"
+class="section level2">
+<h2>Nvidia Restores Founder Jensen Huang as CEO Amid Political and
+Industry Support</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.PAYTM.html">PAYTM</a></p>
+<p>Nvidia’s board unanimously reinstated co‑founder Jensen Huang as
+president and CEO, emphasizing board unity and continuity with chairman
+Harvey Jones remaining. Huang pledged humility and commitment, thanking
+stakeholders and acknowledging family support. The decision garnered
+backing from U.S. President Donald Trump, Silicon Valley founders, and a
+large open‑letter petition, while noting ongoing internal investigations
+into alleged misconduct and export‑control compliance</p>
+<p><em>NDTV: <a href="https://youtu.be/Aaf8KJK7I3c"
+class="uri">https://youtu.be/Aaf8KJK7I3c</a> 19:59 (267s) </em></p>
+</div>
+<div
+id="ujjivan-sfb-crosses-12000-crore-housing-milestone-amid-industry-conclave"
+class="section level2">
+<h2>Ujjivan SFB Crosses ₹12,000 Crore Housing Milestone Amid Industry
+Conclave</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.UJJIVANSFB.html">UJJIVANSFB</a></p>
+<p>Ujjivan Small Finance Bank reached a ₹12,000 crore milestone in its
+Housing and Micro Mortgages portfolio, marking the occasion with the
+“Building Bharat Brick by Brick” conclave. Key speakers highlighted the
+bank’s significant role in financial inclusion despite its small share
+of total housing loan value, while industry experts pointed to
+substantial growth potential in India’s mortgage market. The event also
+featured Ujjivan’s partnership with the GRIHA Council for
+green-certified affordable housing and noted the bank’s expansion across
+23 states since its 2015 pilot launch</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/companies/ujjivan-sfb-hits-12000-crore-housing-milestone-hosts-industry-conclave/article71733722.ece">thehindubusinessline.com</a>
+19:59</em></p>
+</div>
+<div id="jensen-huang-returns-as-nvidia-ceo-sparks-market-rally"
+class="section level2">
+<h2>Jensen Huang Returns as Nvidia CEO Sparks Market Rally</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HFCL.html">HFCL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ALLDIGI.html">ALLDIGI</a></p>
+<p>Jensen Huang’s reinstatement as CEO has lifted Nvidia’s pre‑market
+shares by about 23% after a steep decline following his resignation and
+ongoing concerns over China chip shipments, FCC accounting probes, and
+SEC investigations. Investors and industry leaders view his return as a
+stabilizing force for Nvidia’s AI strategy, cash‑flow‑driven financing
+model, and overall market confidence, though challenges remain regarding
+regulatory scrutiny and the broader AI bubble</p>
+<p><em>NDTV: <a href="https://youtu.be/ocfSgOswxWI"
+class="uri">https://youtu.be/ocfSgOswxWI</a> 19:54 (363s) </em></p>
+</div>
+<div id="hdfc-bank-shares-slip-as-bank-nifty-reverses-from-record-high"
+class="section level2">
+<h2>HDFC Bank Shares Slip as Bank Nifty Reverses From Record High</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HDFCBANK.html">HDFCBANK</a></p>
+<p>HDFC Bank’s stock fell 1.93% to ₹829.70, erasing most of Friday’s
+gains, while Bank Nifty, after hitting an all‑time high of 65,193,
+dropped sharply to around 63,539. Heavy selling (79% of volume) drove
+the decline, with a trade value of ₹2,610 crore on 311.49 lakh shares.
+Shareholders re‑appointed Lily Vadera as an independent director with
+99.09% support. The broader banking index fell sharply, with only two of
+its 12 constituents advancing. HDFC Bank is down 16.25% YTD, trading at
+a P/E of 16.30 and 18% below its 52‑week high, while Bank Nifty remains
+up 6.34% YTD and 7.86% over the past year</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/markets/stock-markets/hdfc-bank-shares-bank-nifty-retreat-sharply-from-record-highs/article71733624.ece">thehindubusinessline.com</a>
+19:54</em></p>
+</div>
+<div
+id="nvidia-reinstates-jensen-huang-as-ceo-amid-ongoing-investigation"
+class="section level2">
+<h2>Nvidia Reinstates Jensen Huang as CEO Amid Ongoing
+Investigation</h2>
+<p>Nvidia’s board has reversed its earlier decision, reinstating Jensen
+Huang as President, CEO, and board director after his brief resignation
+and interim leadership by Chris. The company confirms that a pending
+investigation will continue to its conclusion, while governance and
+key‑man risk concerns remain under scrutiny</p>
+<p><em>NDTV: <a href="https://youtu.be/hyl1eagJ_kU"
+class="uri">https://youtu.be/hyl1eagJ_kU</a> 19:35 (162s) </em></p>
+</div>
+<div id="shriram-finance-set-to-join-sensex-as-trent-exits"
+class="section level2">
+<h2>Shriram Finance Set to Join Sensex as Trent Exits</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.WIPRO.html">WIPRO</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ALKEM.html">ALKEM</a></p>
+<p>Shriram Finance Limited will replace Trent Limited in the BSE Sensex
+effective December 21, 2026, while Divis Laboratories will replace
+Wipro. Following the announcement on November 23, Shriram Finance’s
+stock rose 2.72% to trade at 1,000.45, reflecting positive market
+sentiment. The inclusion is expected to increase investor visibility and
+drive demand from index-tracking funds, whereas Trent faces potential
+selling pressure as these passive funds rebalance their portfolios</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/markets/stock-markets/shriram-finance-set-to-join-sensex-as-trent-exits-on-december-21/article71733549.ece">thehindubusinessline.com</a>
+19:35</em></p>
+</div>
+<div id="straightforward-acquisition-more-costly-than-structured-deal"
+class="section level2">
+<h2>Straight‑forward Acquisition More Costly Than Structured Deal</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.APLAPOLLO.html">APLAPOLLO</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TATASTEEL.html">TATASTEEL</a></p>
+<p>TV Narendran explains that the Tata Steel‑APL Apollo merger,
+structured as a take‑out financing, will reduce leverage to about 2.5 ×
+net debt/EBITDA within 12 months. This approach is cheaper and more
+efficient than a direct acquisition, and the combined entity’s strong
+cash‑flow growth could lift EBITDA above ₹10,000 crore, eventually
+allowing the business to become debt‑free and unlock shareholder
+value</p>
+<p><em>NDTV: <a href="https://youtu.be/RhL2FgzfKf4"
+class="uri">https://youtu.be/RhL2FgzfKf4</a> 19:04 (79s) </em></p>
+</div>
+<div id="tata-steels-28000crore-divestment-rattles-metal-stocks"
+class="section level2">
+<h2>Tata Steel’s 28,000‑crore divestment rattles metal stocks</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TATASTEEL.html">TATASTEEL</a></p>
+<p>Tata Steel’s shares fell 7.3% after announcing a deal to sell its
+tubes business and its 100% stake in Tata Steel Colors to APL Apollo for
+up to ₹280 billion, while acquiring a 26.6% promoter stake in APL Apollo
+for ₹15,510 crore. JM Financial retains a Buy rating with a ₹240 target,
+citing the transaction’s debt‑reduction benefits. APL Apollo plunged 17%
+and Hindalco dropped 1.8%, dragging the Nifty Metal index down 2.96% as
+broader market showed mixed performance</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/markets/stock-markets/tata-steel-dips-7-as-apl-apollo-tumbles-on-28000-crore-deal-hindalco-also-under-pressure/article71733581.ece">thehindubusinessline.com</a>
+19:04</em></p>
+</div>
+<div
+id="fssai-sanctions-prosecution-of-bisleri-over-unsafe-water-sample"
+class="section level2">
+<h2>FSSAI Sanctions Prosecution of Bisleri Over Unsafe Water Sample</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ABMINTLLTD.html">ABMINTLLTD</a></p>
+<p>The Food Safety and Standards Authority of India (FSSAI) has approved
+prosecution against Bisleri International after a packaged drinking
+water sample was found unsafe, exceeding bromate limits and containing
+poly‑nuclear aromatic hydrocarbons (PAHs). Following Bisleri’s appeal, a
+referral laboratory confirmed the findings, establishing violations
+under the Food Safety and Standards Act 2006. The regulator has thus
+moved to sanction legal action against the leading mineral water
+brand</p>
+<p><em>NDTV: <a href="https://youtu.be/XkJA0ayD-cM"
+class="uri">https://youtu.be/XkJA0ayD-cM</a> 14:16 (90s) </em></p>
+</div>
+<div
+id="marico-fines-independent-director-bhaskar-bhat-3-lakhs-for-insider-trading-violation"
+class="section level2">
+<h2>Marico Fines Independent Director Bhaskar Bhat ₹3 Lakhs for Insider
+Trading Violation</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TVSELECT.html">TVSELECT</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MARICO.html">MARICO</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BCG.html">BCG</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ADVANIHOTR.html">ADVANIHOTR</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.METROBRAND.html">METROBRAND</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TITAN.html">TITAN</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.KANSAINER.html">KANSAINER</a></p>
+<p>Marico Limited has imposed a penalty of ₹3 lakh on its Independent
+Director and Tata Group veteran Bhaskar Bhat for violating insider
+trading regulations after his spouse purchased shares worth ₹1.79 lakh
+during a prohibited period in November 2026. The company’s Audit
+Committee classified the lapse as “inadvertent,” noting that while the
+trade occurred when the prohibition was active, unpublished
+price-sensitive information had already been made public two days prior.
+Bhat, a former Managing Director of Titan and current board member of
+several Tata entities, has remitted the fine to the SEBI Investor
+Protection and Education Fund</p>
+<p><em><a
+href="https://www.livemint.com/companies/people/who-is-bhaskar-bhat-and-why-was-the-tata-veteran-fined-rs-3-lakhs-by-marico-for-insider-trading-11795411886803.html">livemint.com</a>
+14:16</em></p>
+</div>
+<div
+id="jefferies-hotel-boom-forecast-expanding-capacity-capitallight-strategies-and-cash-flow-resilience"
+class="section level2">
+<h2>Jefferies’ Hotel Boom Forecast: Expanding Capacity, Capital‑Light
+Strategies, and Cash Flow Resilience</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.LEMONTREE.html">LEMONTREE</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.THELEELA.html">THELEELA</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ITCHOTELS.html">ITCHOTELS</a></p>
+<p>The hospitality sector is set to grow ~10% annually over the next 3‑4
+years, with 9% more keys opened in H1 and 8% rise in signings. New
+supply is heavily skewed to tier‑2 and tier‑3 cities (≈71% of branded
+openings). Pipeline as a share of existing rooms is highest for ICL
+(102%), followed by Lemon Tree (98%), ITC Hotels (62%), Shalla (60%),
+Samir (34%) and The Leela (26%). Capital‑light growth dominates: ICL
+expects 94% of its pipeline via management contracts, ITC 80%, Lemon
+Tree 98%. Balance sheets are solid: ICL generates ~₹3,000 cr OCF vs
+₹1,200 cr planned Capex; ITC produces ₹1,500 cr OCF vs ₹1,000 cr Capex;
+Shalla and The Leela are near‑break‑even, relying on internal accruals
+and debt headroom (Leela net‑debt ~1.4×). Overall, these firms have
+sufficient operating cash flow to fund their aggressive, mostly
+asset‑light expansion plans</p>
+<p><em>NDTV: <a href="https://youtu.be/STU33Wjn908"
+class="uri">https://youtu.be/STU33Wjn908</a> 14:12 (286s) </em></p>
+</div>
+<div
+id="bisleri-affirms-water-safety-after-independent-tests-confirm-bromate-within-limits"
+class="section level2">
+<h2>Bisleri Affirms Water Safety After Independent Tests Confirm Bromate
+Within Limits</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ABMINTLLTD.html">ABMINTLLTD</a></p>
+<p>Bisleri International says its bottled water remains safe, citing an
+independent laboratory report submitted to FSSAI in February 2026 that
+found bromate levels below the 10 µg/L limit. The company notes that an
+initial FSSAI sample from its Goa plant showed 12 µg/L bromate, but a
+referral lab later reported it within limits and detected PAHs instead.
+Bisleri submitted the independent results to FSSAI’s Western Regional
+Office on 2 Feb 2026, received no further communication, and maintains
+stringent quality controls across its 10-step manufacturing process</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/companies/bisleri-says-independent-report-found-bromate-levels-within-premissible-limits-maintains-stringent-quality-controls/article71733499.ece">thehindubusinessline.com</a>
+14:12</em></p>
+</div>
+<div id="cnbc-tv18-highlights-its-25-year-legacy-of-investor-guidance"
+class="section level2">
+<h2>CNBC TV18 Highlights Its 25-Year Legacy of Investor Guidance</h2>
+<p>CNBC TV18 celebrates over 25 years of empowering investors with
+cutting‑edge market insights, expert analysis, and strategic guidance,
+encouraging viewers to start their trading day informed, seize market
+opportunities, and stay connected through its Motilal Oswal studio and
+social media platforms</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/j_4FHpJjK4U"
+class="uri">https://youtu.be/j_4FHpJjK4U</a> 12:49 (184s) </em></p>
+</div>
+<div id="section" class="section level2">
+<h2></h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SWARAJENG.html">SWARAJENG</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SCHNEIDER.html">SCHNEIDER</a></p>
+<p>Telangana Government Pursues Major French Investments in Aircraft
+Engines and Data Centres</p>
+<p>The Telangana government, led by Deputy Chief Minister Mallu Bhatti
+Vikramarka, is actively pursuing significant investments from France
+through high-level discussions in Paris. Key developments include a
+potential ₹4,000 crore investment deal with Safran Aircraft Engines,
+which is expected to be formalized via an MoU at the Invest Telangana
+Summit in December 2026. Additionally, the delegation engaged with
+Schneider Electric to expand the state’s data centre ecosystem,
+highlighting opportunities in electrification, digitalization, and
+automation, while inviting the company to further leverage its existing
+presence of over 5,000 employees in Telangana</p>
+<p><em><a
+href="https://www.livemint.com/companies/news/4000-crore-french-deal-on-the-cards-telangana-govt-in-talks-for-investment-deals-in-paris-11795407359989.html">livemint.com</a>
+12:49</em></p>
+</div>
+<div
+id="tata-steels-planned-52-takeover-of-apl-apollo-tubes-implications-for-both-companies-and-the-sector"
+class="section level2">
+<h2>Tata Steel’s Planned 52% Takeover of APL Apollo Tubes – Implications
+for Both Companies and the Sector</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SGFIN.html">SGFIN</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.INDNIPPON.html">INDNIPPON</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SGMART.html">SGMART</a>
+<code>FEDDERSHOL</code> <code>JTLIND</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HITECH.html">HITECH</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.JSWSTEEL.html">JSWSTEEL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TATASTEEL.html">TATASTEEL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.RAMASTEEL.html">RAMASTEEL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.APLAPOLLO.html">APLAPOLLO</a></p>
+<p>Tata Steel intends to acquire a 52.38% stake in APL Apollo Tubes for
+roughly ₹32,266 crore, including a mandatory open offer at ₹2,300 per
+share. The deal, to be completed in three tranches by March 2028, aims
+to boost Tata Steel’s downstream integration from 35% to 53% and
+increase exposure to higher‑margin products. However, analysts see a
+negative read for Tata Steel due to its high net debt (~₹91,400 crore)
+and the steep acquisition multiple (≈27.28× EVP). For APL Apollo, the
+offer may provide short‑term share support but raises questions about
+valuation premiums, the shift from a net‑cash to net‑debt position, and
+future supplier dynamics with major steelmakers. Market sentiment is
+also influencing related stocks such as SG Mart, SG Fincr, JTL,
+High Tech Pipes, and Samba Steel Tubes</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/wEWg7ygyicE"
+class="uri">https://youtu.be/wEWg7ygyicE</a> 12:44 (196s) </em></p>
+</div>
+<div id="brookfield-to-acquire-pgp-glass-for-1.7-billion"
+class="section level2">
+<h2>Brookfield to Acquire PGP Glass for $1.7 Billion</h2>
+<p><code>HALDYNGL</code></p>
+<p>Brookfield has agreed to acquire PGP Glass, a Mumbai-based
+manufacturer of specialty glass packaging, from Blackstone for $1.7
+billion. PGP serves global brands in over 70 countries with end-to-end
+solutions across cosmetics, food and beverage, and pharmaceutical
+sectors. The acquisition aims to leverage Brookfield’s scale and
+expertise to drive an AI-led transformation program, enhancing
+production efficiency, quality control, and market expansion. With more
+than 70% of its sales coming from overseas markets, PGP is
+well-positioned to capitalize on structural opportunities in the premium
+glass packaging industry as European and North American manufacturers
+rationalize capacity</p>
+<p><em><a
+href="https://www.livemint.com/companies/news/brookfield-to-acquire-pgp-glass-blackstone-1-7-billion-11795409557465.html">livemint.com</a>
+12:44</em></p>
+</div>
+<div id="ajay-srivastava-on-buying-ai-stocks-amid-nvidias-drop"
+class="section level2">
+<h2>Ajay Srivastava on Buying AI Stocks Amid Nvidia’s Drop</h2>
+<p>Ajay emphasizes that despite Nvidia’s 14% plunge and broader AI
+sell‑off, investors should focus on asset allocation, liquidity, and
+fundamentals rather than short‑term market noise. He argues the AI
+rally’s momentum isn’t solely dependent on one stock and that buying
+dips— even if it feels like catching a falling knife— can be prudent
+when companies have solid leadership and strong long‑term prospects. He
+advises keeping cash on hand, buying in tranches, and not waiting for a
+perfect bottom, while also noting opportunities in other markets (US,
+Korea, Japan) and the importance of not over‑reacting to regulatory or
+political chatter. The overall message: stay optimistic, stay liquid,
+and view corrections as buying opportunities rather than reasons to stay
+out</p>
+<p><em>NDTV: <a href="https://youtu.be/TV-ZFZRKR-g"
+class="uri">https://youtu.be/TV-ZFZRKR-g</a> 12:25 (317s) </em></p>
+</div>
+<div id="brookfield-to-acquire-pgp-glass-for-1.7-billion-1"
+class="section level2">
+<h2>Brookfield to Acquire PGP Glass for $1.7 Billion</h2>
+<p><code>GAJA</code> <code>HALDYNGL</code></p>
+<p>Brookfield Asset Management announced it will purchase Indian glass
+packaging manufacturer PGP Glass from Blackstone in a $1.7 billion deal.
+PGP Glass produces glass containers for cosmetics, fragrances, spirits,
+food, and pharmaceutical products</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/companies/brookfield-to-acquire-pgp-glass-from-blackstone-for-17-billion/article71733410.ece">thehindubusinessline.com</a>
+12:25</em></p>
+</div>
+<div
+id="market-outlook-steel-deal-data-center-prospects-ai-trade-unwind-and-banking-opportunities"
+class="section level2">
+<h2>Market Outlook: Steel Deal, Data Center Prospects, AI Trade Unwind,
+and Banking Opportunities</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SGMART.html">SGMART</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.STLTECH.html">STLTECH</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HDFCBANK.html">HDFCBANK</a>
+<code>JTLIND</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TDPOWERSYS.html">TDPOWERSYS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HITECH.html">HITECH</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HFCL.html">HFCL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BIRLACABLE.html">BIRLACABLE</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TATASTEEL.html">TATASTEEL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.APLAPOLLO.html">APLAPOLLO</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.AXISBANK.html">AXISBANK</a></p>
+<p>Sunny Agarwal discussed the complex Tata Steel‑APL Apollo merger,
+noting combined capacity of ~7.5 Mt, significant debt (~₹30,000 cr) and
+equity raise (₹10‑15 k cr) needed, and a target EBITDA of ₹8‑9 k per ton
+after expansion. He highlighted related steel‑tube stocks (JTL,
+High Tech Pipes, SGMART) as beneficiaries of industry growth and margin
+upgrades. On the AI hype unwind, Sterlite Tech and HFCL remain volatile,
+while the longer‑term Indian data‑center story stays intact, with
+power‑related players (TD Power, cable firms) seen as safer bets than
+optical‑fiber names. In banking, foreign outflows and a rebound in
+HDFC/Axis banks are creating opportunities; private banks trading at
+1.5‑1.8 × PB offer attractive risk‑reward amid rising rates, deposit
+mobilization, and improving asset‑quality metrics</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/h-hXaoYn6jg"
+class="uri">https://youtu.be/h-hXaoYn6jg</a> 12:20 (541s) </em></p>
+</div>
+<div
+id="ashok-leylands-planned-truck-plant-could-revive-singurs-industrial-dream"
+class="section level2">
+<h2>Ashok Leyland’s Planned Truck Plant Could Revive Singur’s Industrial
+Dream</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TATAMOTORS.html">TATAMOTORS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ASHOKLEY.html">ASHOKLEY</a></p>
+<p>Union Minister Sukanta Majumdar announced that Ashok Leyland will set
+up a heavy‑vehicle manufacturing unit in Singur, aiming to bring
+industry back to the site abandoned after Tata Nano’s exit in 2008.
+While West Bengal’s chief minister Suvendu Adhikari has cautioned
+against premature promises, no investment amount, job numbers or
+timeline have been disclosed. The move is seen as a political effort by
+the BJP to recast Singur—from a symbol of the Left’s land‑acquisition
+backlash and Trinamool’s missed opportunities—into a showcase of
+industrial revival, though its credibility hinges on concrete investment
+and execution</p>
+<p><em><a
+href="https://www.livemint.com/news/india/two-decades-after-tata-nano-exit-can-ashok-leyland-bring-industry-back-to-singur-what-we-know-so-far-11795408856986.html">livemint.com</a>
+12:20</em></p>
+</div>
+<div
+id="tata-steelapl-apollo-deal-implications-for-minority-shareholders-and-the-structured-tubes-sector"
+class="section level2">
+<h2>Tata Steel‑APL Apollo Deal: Implications for Minority Shareholders
+and the Structured Tubes Sector</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.APLAPOLLO.html">APLAPOLLO</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SAIL.html">SAIL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HITECH.html">HITECH</a>
+<code>JTLIND</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.JINDALSTEL.html">JINDALSTEL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TATASTEEL.html">TATASTEEL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.JSWSTEEL.html">JSWSTEEL</a></p>
+<p>The discussion highlights that Tata Steel’s acquisition of APL
+Apollo’s structured steel tubes business offers a mixed outlook for
+minority shareholders. While the deal provides a modest premium—valuing
+the assets at roughly half of APL’s current market cap plus a one‑third
+open offer—concerns remain about the debt burden, as APL Apollo may need
+an additional ₹9‑10 billion in equity to service the inherited
+liabilities. Tata Steel benefits from shedding non‑core assets and
+gaining scale, but its own stock has underperformed peers, reflecting
+market caution. The structured tubes market remains robust, driven by
+strong demand in a high‑growth Indian economy, favoring both large
+players like Tata Steel and smaller, fast‑growing firms such as HiTech
+Pipes, Samba, and JTL. Investors are advised to weigh the valuation gap,
+debt implications, and sector growth when assessing exposure to the
+deal</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/NR1UpfPO6OA"
+class="uri">https://youtu.be/NR1UpfPO6OA</a> 12:14 (452s) </em></p>
+</div>
+<div id="tata-sons-board-meeting-postponed-amid-internal-power-struggle"
+class="section level2">
+<h2>Tata Sons Board Meeting Postponed Amid Internal Power Struggle</h2>
+<p><code>TATACAP</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.NSIL.html">NSIL</a></p>
+<p>Tata Sons delayed its November 26 board meeting after Chairman Noel
+Tata highlighted procedural lapses and requested audio‑video records of
+the September 17 meeting. The September meeting had seen a narrow
+41‑vote reappointment of N Chandrasekaran as chairman and a move toward
+compliance with RBI rules for a potential IPO, which Noel opposed. Noel
+also called for Venu Srinivasan to recuse himself over alleged conflict
+of interest. The dispute intensified after trustee Jimmy Tata accused
+his half‑brother of a “back‑door takeover,” arguing that multiple family
+members on the trusts concentrate control. The board is now expected to
+reconvene in early December</p>
+<p><em><a
+href="https://www.livemint.com/companies/news/tata-sons-postpones-november-26-board-meeting-as-question-of-going-public-continues-to-remain-unsolved-11795409768053.html">livemint.com</a>
+12:14</em></p>
+</div>
+<div
+id="spicejet-crisis-prompts-pilot-federations-call-for-government-intervention"
+class="section level2">
+<h2>SpiceJet Crisis Prompts Pilot Federation’s Call for Government
+Intervention</h2>
+<p><code>SPICEJET</code></p>
+<p>The Federation of Indian Pilots (FIP) has written to Civil Aviation
+Minister Rashmi Narayana Rao urging urgent government action over
+SpiceJet’s escalating financial and operational woes, including unpaid
+salaries, vendor dues, and lease arrears. FIP warns that these issues
+strain pilot morale and could compromise flight safety, and it urges a
+transparent review of the airline’s finances and a quarterly monitoring
+mechanism for all Indian carriers to detect early warning signs</p>
+<p><em>NDTV: <a href="https://youtu.be/yhnzvsw8Wvo"
+class="uri">https://youtu.be/yhnzvsw8Wvo</a> 12:11 (125s) </em></p>
+</div>
+<div id="tata-steels-downstream-expansion-through-apl-apollo-deal"
+class="section level2">
+<h2>Tata Steel’s Downstream Expansion through APL Apollo Deal</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TATASTEEL.html">TATASTEEL</a>
+<code>FEDDERSHOL</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.APLAPOLLO.html">APLAPOLLO</a></p>
+<p>Tata Steel will acquire a 26.6% stake in APL Apollo Tubes for
+₹15,510 crore, paying ₹2,100 per share in three tranches, and launch an
+open offer for an additional up to 26% at ₹2,301.40 per share. The
+transaction is the second phase of a linked ₹28,000 crore deal where APL
+Apollo buys Tata Steel’s tubes and Colours businesses. Combined, the
+moves aim to raise Tata Steel’s downstream integration from about 35% to
+53%, expanding its presence in higher‑value, colour‑coated and precision
+steel products and potentially making APL Apollo a subsidiary with a
+~52.6% holding. The acquisition will be cash‑paid, with the first
+tranche via a block deal and the rest via off‑market transfers</p>
+<p><em><a
+href="https://www.livemint.com/companies/news/tata-steel-acquire-stake-apl-apollo-rs-15510-crore-open-offer-11795404824089.html">livemint.com</a>
+12:11</em></p>
+</div>
+<div id="indian-bonds-extend-gains-as-yields-hover-at-7.157.20"
+class="section level2">
+<h2>Indian Bonds Extend Gains as Yields Hover at 7.15‑7.20</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.POONAWALLA.html">POONAWALLA</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.DAMCAPITAL.html">DAMCAPITAL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.AFCONS.html">AFCONS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BAJFINANCE.html">BAJFINANCE</a></p>
+<p>Indian government bond yields rose to 7.15‑7.20% driven by falling US
+Treasury yields, softer oil prices, and easing interest‑rate
+expectations. The rupee slipped from recent highs amid dollar demand
+from banks and importers. The RBI’s four‑day VRR auction will manage
+short‑term liquidity. Corporate issuance reached over ₹58 000 crore in
+November, with foreign investors holding about $1.2 bn of government
+bonds. Major new issues include Bajaj Finance’s ₹3 000 crore 2031 bond,
+NIF Infrastructure’s ₹800 crore 2032 bond, Poonawalla Fincorp’s
+₹500 crore 2031 bond, and an unnamed issuance by Akara Capital
+Advisors</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/Do8e9x_fcv0"
+class="uri">https://youtu.be/Do8e9x_fcv0</a> 12:01 (124s) </em></p>
+</div>
+<div id="tata-steel-to-consolidate-downstream-business-with-apl-apollo"
+class="section level2">
+<h2>Tata Steel to Consolidate Downstream Business with APL Apollo</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TATASTEEL.html">TATASTEEL</a></p>
+<p>Tata Steel will acquire the entire 26.6% promoter stake in APL Apollo
+Tubes for ₹15,510 cr and make an open offer for an additional 26% at
+₹2,301.40 per share, totaling ₹16,756 cr. In a parallel deal, Tata Steel
+will transfer its steel tubes business and Tata Steel Colors (combined
+value ₹28,000 cr) to APL Apollo, creating a combined capacity of
+7.5 MTPA (steel tubes + colour‑coated). APL Apollo plans to expand to
+15.5 MTPA by 2035, leveraging an asset‑light partnership with SG Tech
+Engineering for 5 MTPA of colour‑coated capacity. The transactions,
+subject to approvals, aim to boost synergies, utilization, and
+profitability, with completion targeted for FY27</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/companies/tata-steel-to-acquire-266-promoter-stake-in-apl-apollo-for-15510-crore/article71733299.ece">thehindubusinessline.com</a>
+12:01</em></p>
+</div>
+<div id="ashoka-buildcons-metro-wins-drive-stock-surge"
+class="section level2">
+<h2>Ashoka Buildcon’s Metro Wins Drive Stock Surge</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ASHOKA.html">ASHOKA</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.METROBRAND.html">METROBRAND</a></p>
+<p>Ashoka Buildcon (Ashoka Belkorn) saw its shares climb about 4% after
+its joint venture was selected as the lowest bidder for Jaipur Metro
+Phase‑2’s Package 3 and 4, valued at roughly ₹2,758 crore. This follows
+a recent ₹1,465 crore auto‑segment order and a prior order cancellation,
+fueling bullish sentiment in the stock</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/2AFkET87od0"
+class="uri">https://youtu.be/2AFkET87od0</a> 11:40 (93s) </em></p>
+</div>
+<div
+id="indigo-flight-from-pune-to-patna-diverted-to-lucknow-due-to-bad-weather"
+class="section level2">
+<h2>IndiGo Flight from Pune to Patna Diverted to Lucknow Due to Bad
+Weather</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.INDIGO.html">INDIGO</a></p>
+<p>An IndiGo flight (6E 653) from Pune to Patna was forced to land at
+Lucknow Airport at 2:45 am because of adverse weather in Patna. The
+aircraft carried 187 passengers (including five infants) and six crew
+members. Authorities said the flight would resume its journey later that
+Monday morning</p>
+<p><em><a
+href="https://economictimes.indiatimes.com/industry/transportation/airlines-/-aviation/pune-patna-indigo-flight-diverted-to-lucknow-due-to-bad-weather/articleshow/136088211.cms">economictimes.indiatimes.com</a>
+11:40</em></p>
+</div>
+<div
+id="the-tata-steel-apl-apollo-deal-makes-sense-rahul-mehta-explains"
+class="section level2">
+<h2>The Tata Steel-APL Apollo Deal Makes Sense: Rahul Mehta
+Explains</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SHRIRAMFIN.html">SHRIRAMFIN</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BAIDFIN.html">BAIDFIN</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.APOLLOPIPE.html">APOLLOPIPE</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ICICIBANK.html">ICICIBANK</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SGMART.html">SGMART</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HDFCBANK.html">HDFCBANK</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BAJFINANCE.html">BAJFINANCE</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.RBLBANK.html">RBLBANK</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TATASTEEL.html">TATASTEEL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.APLAPOLLO.html">APLAPOLLO</a></p>
+<p>Beyaz Capital CIO Rahul Mehta discusses the recent market rotation
+driven by Foreign Institutional Investors (FIIs) buying large-cap banks
+and financials, noting that this shift was anticipated following
+political clarity in the US. He advises individual investors to trim
+companies with poor operating performance while holding undervalued
+domestic financial services firms, which he views as healthier than
+ever. Regarding the Tata Steel-APL Apollo deal, Mehta characterizes it
+as a strategic win for both parties—allowing Tata Steel to secure
+upstream resources and APL Apollo’s promoter to exit at a premium—but
+criticizes the structure for potentially burdening minority shareholders
+with debt, suggesting SEBI may need to scrutinize it. Looking ahead, he
+expects the rally to continue for another few weeks, focusing on
+valuation convergence rather than frequent trading, with oil prices and
+US political developments remaining key variables</p>
+<p><em>NDTV: <a href="https://youtu.be/VBSddQ3g59M"
+class="uri">https://youtu.be/VBSddQ3g59M</a> 11:38 (775s) </em></p>
+</div>
+<div
+id="tata-steel-to-acquire-26.4-stake-in-apl-apollo-tubes-for-1.7-billion"
+class="section level2">
+<h2>Tata Steel to Acquire 26.4% Stake in APL Apollo Tubes for
+$1.7 Billion</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TATASTEEL.html">TATASTEEL</a>
+<code>FEDDERSHOL</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.APLAPOLLO.html">APLAPOLLO</a></p>
+<p>Tata Steel has signed a share‑purchase agreement to buy 73.86 million
+shares (26.4%) of APL Apollo Tubes from S Gupta Holding for up to
+₹155.1 billion ($1.7 bn) at ₹2,100 per share, in three tranches. It will
+also launch a mandatory open offer for an additional 26% of the
+public‑held shares at ₹2,301.40 per share, potentially costing another
+₹167.56 billion. The deal expands Tata Steel’s presence in structural
+steel tubes and downstream value‑added products, complementing a
+separate ₹280 billion sale of its own tubes business and Tata Steel
+Colors unit to APL Apollo, and is aimed at strengthening its position in
+India’s growing construction and infrastructure steel market</p>
+<p><em><a
+href="https://www.livemint.com/companies/news/tata-steel-signs-1-7-billion-share-purchase-agreement-acquire-26-4-pc-stake-apl-apollo-tubes-business-market-all-we-know-11795403549614.html">livemint.com</a>
+11:38</em></p>
+</div>
+<div
+id="macquarie-upgrades-apollo-and-max-healthcare-to-outperform-amid-strong-bedcapacity-absorption-and-oncology-margin-risks"
+class="section level2">
+<h2>Macquarie Upgrades Apollo and Max Healthcare to Outperform Amid
+Strong Bed‑Capacity Absorption and Oncology Margin Risks</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.FORTIS.html">FORTIS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.APOLLOHOSP.html">APOLLOHOSP</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.AMRUTANJAN.html">AMRUTANJAN</a></p>
+<p>Macquarie’s analyst Kunal Damisha raised target prices to ~₹1,450 for
+Max Healthcare and ~₹10,500 for Apollo Hospitals, upgrading both from
+under‑perform to out‑perform. The firm projects 22% EBITDA CAGR for Max
+versus 19% for Apollo over three years, citing Max’s pure‑play focus and
+lower new‑bed drag. While consensus earnings have bottomed and
+valuations have cooled, risks remain from potential extensions of
+oncology trade‑margin caps, which could compress
+profitability—especially for cash‑pay patients—though insurance and
+institutional channels limit pass‑through. Both chains have demonstrated
+rapid break‑even on new beds, a trend seen in large‑city hospitals,
+thanks to phased bed roll‑outs. Max is Macquarie’s preferred pick, but
+the overall hospital sector remains constructive</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/PG7GOOovgDc"
+class="uri">https://youtu.be/PG7GOOovgDc</a> 11:37 (500s) </em></p>
+</div>
+<div id="tata-steel-targets-major-stake-in-apl-apollo-tubes"
+class="section level2">
+<h2>Tata Steel Targets Major Stake in APL Apollo Tubes</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TATASTEEL.html">TATASTEEL</a></p>
+<p>Tata Steel announced it will purchase a 26.38% stake in APL Apollo
+Tubes for roughly 15,511 crore ($1.67 billion) and will launch an open
+offer to acquire an additional 26% of the company. In a related move,
+Tata Steel plans to sell its tubes business and its stake in Colors to
+APL Apollo for about 28,000 crore. The transaction is still
+developing</p>
+<p><em><a
+href="https://www.thehindubusinessline.com/companies/tata-steel-to-buy-264-of-apl-apollo-for-167-billion/article71733238.ece">thehindubusinessline.com</a>
+11:37</em></p>
+</div>
+<div
+id="subros-limited-attractive-autoancillary-play-amid-strong-demand-and-market-share-growth"
+class="section level2">
+<h2>Subros Limited: Attractive Auto‑Ancillary Play Amid Strong Demand
+and Market Share Growth</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SUBROS.html">SUBROS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MARUTI.html">MARUTI</a></p>
+<p>Lekha Badlani highlights Subros’s robust Q2 performance—36% revenue
+growth YoY, 41% passenger‑vehicle AC market share and 43% in trucks.
+Commercial vehicle and bus AC segments surged 54% and 64% respectively.
+Technical ties with Suzuki and Denso create entry barriers, while
+EV‑focused initiatives and falling commodity prices boost outlook. The
+stock is down ~12% over three months, trading at ~19x estimated EPS,
+offering a discount to its historical and sector P/E multiples</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/aRgOB-RPiwo"
+class="uri">https://youtu.be/aRgOB-RPiwo</a> 11:27 (145s) </em></p>
+</div>
+<div
+id="icici-prudential-targets-800-million-in-private-credit-and-special-opportunities-fundraising"
+class="section level2">
+<h2>ICICI Prudential Targets $800 Million in Private Credit and Special
+Opportunities Fundraising</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.PRUDMOULI.html">PRUDMOULI</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SOUTHWEST.html">SOUTHWEST</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.5PAISA.html">5PAISA</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ICICIBANK.html">ICICIBANK</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.AVONMORE.html">AVONMORE</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ICICIAMC.html">ICICIAMC</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.PURVA.html">PURVA</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.GMRAIRPORT.html">GMRAIRPORT</a></p>
+<p>ICICI Prudential Asset Management is seeking up to
+$800 million—$500 million for its third private credit fund and
+$300 million for a special opportunities vehicle—leveraging strong
+demand for alternative assets in India. The firm has already secured
+commitments from insurers, family offices, and high‑net‑worth
+individuals, focusing on performing credit for expansion financing. This
+follows two earlier private credit funds that raised $160 million and
+$330 million, and reflects a broader trend of Indian managers capturing
+a larger share of regional lending amid limited exposure to global
+market turmoil</p>
+<p><em><a
+href="https://economictimes.indiatimes.com/industry/banking/finance/icici-prudential-seeks-800-million-as-alternatives-push-grows/articleshow/136086973.cms">economictimes.indiatimes.com</a>
+11:27</em></p>
+</div>
+<div
+id="kirloskar-brothers-eyes-double-digit-growth-targets-us-data-centre-opportunity"
+class="section level2">
+<h2>Kirloskar Brothers Eyes Double-Digit Growth; Targets US Data Centre
+Opportunity</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.KIRLOSBROS.html">KIRLOSBROS</a></p>
+<p>Kirloskar Brothers reported a strong Q2 with revenue up 24% and net
+profit rising 11.5%, driven by robust performance in retail, power
+(thermal and nuclear), construction, and oil &amp; gas sectors. Joint MD
+Rama Kirloskar highlighted an exceptional order inflow of nearly ₹4,000
+crore, though gross margins faced a 440 bps erosion due to product mix
+changes from delayed orders rather than raw material costs, which have
+largely been passed on. The company clarified that its order book is
+split evenly between made-to-stock and project-based sales, reducing the
+impact of “lumpy” orders. Regarding government initiatives like Jal
+Jeevan Mission, Kirloskar noted minimal direct exposure and expects
+channel partner issues to resolve without recurrence. Despite drought
+conditions, retail pump demand remains positive through channel
+partners. Internationally, the company secured ~$39 million in orders
+from Nigeria’s Dangote Refinery and is seeing increased momentum in the
+Middle East and Africa. While specific guidance for exports or the
+anticipated large US data center framework order was withheld due to
+market uncertainty, talks with the US EPC operator are ongoing. The
+company aims for double-digit growth, expecting execution delays in its
+UK services business to normalize in subsequent quarters</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/eDB9VeNjhgk"
+class="uri">https://youtu.be/eDB9VeNjhgk</a> 11:27 (448s) </em></p>
+</div>
+<div
+id="tata-sons-board-agendas-amid-quorum-stalemate-and-governance-dispute"
+class="section level2">
+<h2>Tata Sons Board Agendas Amid Quorum Stalemate and Governance
+Dispute</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.DSSL.html">DSSL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.GODIGIT.html">GODIGIT</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.CAPTRUST.html">CAPTRUST</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TVSMOTOR.html">TVSMOTOR</a>
+<code>TATACAP</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BCG.html">BCG</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ONEPOINT.html">ONEPOINT</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TEJASNET.html">TEJASNET</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TENNIND.html">TENNIND</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.NSIL.html">NSIL</a></p>
+<p>Tata Sons’ board agenda for its 26 Nov meeting includes discussion of
+calling an extraordinary general meeting (EGM) despite lacking quorum
+for the annual general meeting (AGM), as the Sir Ratan Tata Trust (SRTT)
+cannot appoint a representative due to a Charity Commissioner order. The
+agenda also covers Tata Trusts chairman Noel Tata’s objections to the
+17 Sep board meeting minutes, his repeated letters opposing chairman
+N. Chandrasekaran’s third term and a potential public listing, and a
+proposed ₹25,000 crore funding/merger plan with Shapoorji Pallonji to
+keep Tata Sons unlisted. Further items include review of loss‑making
+businesses, half‑year results, and compliance with RBI listing
+directives. The meeting will feature CEOs of Air India, Tata AIG,
+Agratas and Tejas Networks, while board members include Chandrasekaran,
+Noel Tata, Venu Srinivasan, CFO Saurabh Agrawal, and independents
+Harish Manwani and Anita Marangoly George</p>
+<p><em><a
+href="https://www.livemint.com/companies/news/tata-sons-board-meeting-agenda-listing-egm-11795355045284.html">livemint.com</a>
+11:27</em></p>
+</div>
+<div
+id="us-market-sell-off-is-an-opportunity-ajay-srivastava-reveals-his-next-investment-strategy"
+class="section level2">
+<h2>US Market Sell-Off Is An Opportunity: Ajay Srivastava Reveals His
+Next Investment Strategy</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.IDBI.html">IDBI</a></p>
+<p>In this interview, Ajay Srivastava of Dimensions Corporate Finance
+Services characterizes recent market volatility as a “relief” for Indian
+investors and an opportunity to rebalance portfolios. He advises
+maintaining liquidity to capitalize on curveballs, suggesting that the
+US market has become more attractive following its correction,
+particularly for AI stocks like Nvidia, which he views as a buy despite
+regulatory noise. Srivastava argues that strong fundamentals outweigh
+short-term political or investigative risks. Regarding the Tata
+Steel-APL Apollo deal, he remains pessimistic about the merged entity’s
+performance due to Tata Steel’s historical underperformance in capital
+markets. On the Indian banking sector, he cautions that recent rallies
+are driven more by derivatives positioning and short covering than
+genuine cash inflows, noting that mid-tier banks have already benefited
+while PSU banks remain a gamble. Finally, he maintains his bearish
+stance on IT stocks, humorously linking any potential recovery to an
+unlikely improvement in Delhi’s air quality</p>
+<p><em>NDTV: <a href="https://youtu.be/Ob9sg6FiJq4"
+class="uri">https://youtu.be/Ob9sg6FiJq4</a> 11:18 (773s) </em></p>
+</div>
+<div
+id="perfetti-van-melle-eyes-4000-cr-revenue-by-2026-amid-cost-pressures"
+class="section level2">
+<h2>Perfetti Van Melle Eyes 4,000 Cr Revenue by 2026 Amid Cost
+Pressures</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.NESTLEIND.html">NESTLEIND</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.GANESHCP.html">GANESHCP</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.3MINDIA.html">3MINDIA</a></p>
+<p>Perfetti Van Melle India expects to close FY26 with ₹4,000 cr
+revenue, buoyed by GST cuts that lowered tax on confectionery to 5%.
+FY25 saw a 3% revenue dip to ₹2,997 cr and a 22% profit drop to ₹230 cr,
+though margins remained healthier than many FMCG peers. The company
+warns of “dark clouds” from rising inflation, soaring sugar and plastic
+packaging costs, and limited price‑elasticity at low‑price points. To
+protect profitability, Perfetti is shifting consumers to larger packs
+(aiming to raise the share of &gt;₹1‑priced packs from 30% to 40‑60%)
+and improving production efficiency, while the 5‑pack remains a key
+price tier. Competition intensifies with Nestlé, Mars, Mondelez and new
+entrants like Reliance Consumer Products, all pursuing premiumization
+and festive‑season growth</p>
+<p><em><a
+href="https://www.livemint.com/companies/news/perfetti-van-melle-to-close-2026-with-4-000-crore-revenue-tough-year-ahead-md-fmcg-chocolate-cocoa-confectionery-11795337168596.html">livemint.com</a>
+11:18</em></p>
+</div>
+<div
+id="november-crypto-market-crash-major-declines-security-breaches-and-regulatory-headwinds"
+class="section level2">
+<h2>November Crypto Market Crash: Major Declines, Security Breaches, and
+Regulatory Headwinds</h2>
+<p>In November, the crypto sector saw a sharp sell‑off, with Bitcoin
+sliding roughly 25% to around $57,000 and other major tokens such as
+Ether, Solana, Cardano, Polkadot and Avalanche falling 31‑46%. The
+tumble was fueled by a string of security incidents—including a
+$6.3 billion breach at Binance, a $4.8 million loss at Chainflip, and
+halted withdrawals on South Korean exchanges—alongside escalating
+regulatory pressure. U.S. lawmakers debated stable‑coin and
+market‑structure rules, the ECB moved toward tokenizing deposits, the UK
+banned exchanges from market‑making, and Hong Kong expanded licensing
+requirements. Polygon was the only notable outlier, pursuing payment
+licences and U.S. banking ties. Crypto’s total market cap dropped from
+its 2025 peak of $4.27 trillion to roughly $2‑2.14 trillion. In India,
+industry groups lobbied for a 1% TDS reduction, loss‑set‑off provisions,
+and a review of the flat 30% tax on digital assets</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/ZZu0AVi2tL0"
+class="uri">https://youtu.be/ZZu0AVi2tL0</a> 11:17 (263s) </em></p>
+</div>
+<div
+id="ola-electrics-batterycell-push-stalls-amid-low-yields-exec-exits-and-slowing-scooter-sales"
+class="section level2">
+<h2>Ola Electric’s battery‑cell push stalls amid low yields, exec exits
+and slowing scooter sales</h2>
+<p><code>TCNSBRANDS</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.LGBBROSLTD.html">LGBBROSLTD</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.EXIDEIND.html">EXIDEIND</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.OLAELEC.html">OLAELEC</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.AREM.html">ARE&amp;M</a></p>
+<p>Ola’s in‑house battery‑cell unit is struggling to hit commercial
+targets: senior leaders have quit, and cell yields remain far below the
+90‑plus % needed for profitability (currently 70‑75 % for NMC, ~70 % for
+LFP). The dry‑coating process at the Krishnagiri gigafactory is proving
+hard to scale, delaying capacity expansion beyond the 6 GWh
+commissioned. Scooter sales have slumped from a peak of 41,800 units
+(Oct 2024) to roughly 12,100 (Oct 2025), heightening reliance on the
+underperforming cell business, which posted FY‑26 revenue of ₹20 cr
+against a ₹318 cr pre‑tax loss, and further losses in H1‑FY27. The cell
+division now accounts for 81 % of Ola’s ₹1,819 cr debt. Moreover, the
+company has missed PLI scheme milestones (targeting 20 GWh by Jun 2026)
+and faced auditor criticism over a reversed liquidated‑damage provision,
+leading to qualified review opinions on its FY‑27 results</p>
+<p><em><a
+href="https://www.livemint.com/companies/news/ola-electric-ola-cell-technologies-gigafactory-bhavish-aggarwal-11795333930351.html">livemint.com</a>
+11:17</em></p>
+</div>
+<div id="indomim-q2-fy27-results-and-outlook" class="section level2">
+<h2>Indo‑MIM Q2 FY27 Results and Outlook</h2>
+<p><code>TV18BRDCST</code> <code>INDOMIM</code> <code>GEPIL</code></p>
+<p>Indo‑MIM posted a 14% revenue increase in Q2 FY27, with bottom‑line
+profit doubling (including a one‑off charge) and like‑for‑like earnings
+up ~23%. EBITDA margin rose about 610 bps to roughly 32% versus 25.7% a
+year earlier. The company reaffirmed FY27 guidance of ₹5,000 crore
+revenue and ₹850 crore profit (≈17% PAT margin), aiming to maintain a
+20‑25% EBITDA margin. Growth is being driven by rising demand in
+robotics (humanoids), aerospace, automotive, industrial gas turbines and
+data‑center‑related power generation, especially in the U.S. The
+electronics segment fell ~40% due to a customer delay, while receivable
+days have risen because of a longer cash‑cycle mix. The recent Triax
+acquisition is on track to break even this year. Management expects a
+sustainable long‑term revenue CAGR of 15‑17% with EBITDA margins of
+28‑30% over the next few years</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/Z9wYaR5W2Bw"
+class="uri">https://youtu.be/Z9wYaR5W2Bw</a> 10:50 (691s) </em></p>
+</div>
+<div
+id="bhp-plans-18.1-b-expansion-to-double-south-australian-copper-output-by-2040"
+class="section level2">
+<h2>BHP Plans $18.1 B Expansion to Double South Australian Copper Output
+by 2040</h2>
+<p>BHP announced a $14.2‑$18.1 billion plan to raise copper production
+in South Australia from its current level to 650,000 t/year by 2040,
+roughly doubling output and contributing about one‑third of its global
+copper growth target. The expansion includes Olympic Dam, Carrapateena,
+Prominent Hill and the Ankata discovery, and will add bulk‑mining (block
+caving) and larger processing facilities, also boosting uranium output
+to 5,000‑6,000 t/year. A final investment decision is expected in the
+first half of next year</p>
+<p><em><a
+href="https://www.livemint.com/companies/bhp-unveils-plans-to-double-copper-output-in-south-australia-by-2040-11795393729229.html">livemint.com</a>
+10:50</em></p>
+</div>
+<div
+id="us-slaps-heavy-antidumping-and-countervailing-duties-on-indian-railcoupler-exporters"
+class="section level2">
+<h2>US Slaps Heavy Anti‑Dumping and Countervailing Duties on Indian
+Rail‑Coupler Exporters</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TEXRAIL.html">TEXRAIL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.AIAENG.html">AIAENG</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.JWL.html">JWL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.RAJMET.html">RAJMET</a></p>
+<p>The United States has imposed combined anti‑dumping and
+countervailing duties on Indian freight‑rail couplers, targeting both
+finished products and components. Jupiter Wagons faces the steepest
+burden with a 71.01% anti‑dumping cash deposit plus a 75% countervailing
+duty, totaling a 146% combined rate. Texmaco Rail (referred to as
+“Texmaco”) has a combined 87.02% rate (12% anti‑dumping + 75%
+countervailing). Belai Engineering also confronts a 146% combined duty,
+while Karakpur Metal Reforming bears a lower load of 9.71% (entirely
+countervailing). Other Indian exporters together face an average
+combined duty of about 11.25%. These duties could erode the
+competitiveness of Indian exporters in the U.S. market, with the actual
+impact depending on each firm’s export volume to the U.S. and its
+ability to shift sales to other regions. Management commentary on U.S.
+exposure and the export pipeline will be critical for investors</p>
+<p><em>NDTV: <a href="https://youtu.be/PSq0DRFGPoA"
+class="uri">https://youtu.be/PSq0DRFGPoA</a> 10:37 (123s) </em></p>
+</div>
+<div
+id="delta-automation-glitch-delays-thousands-of-flights-ahead-of-thanksgiving"
+class="section level2">
+<h2>Delta Automation Glitch Delays Thousands of Flights Ahead of
+Thanksgiving</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.INDIGO.html">INDIGO</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.DELTACORP.html">DELTACORP</a>
+<code>MCDOWELL-N</code></p>
+<p>A malfunction in Delta Air Lines’ weight‑and‑balance automation
+system caused over 1,000 flight delays on Sunday, prompting manual
+workarounds and an hour‑long ground stop at Atlanta’s hub. Though the
+system was restored later, flights remained disrupted, with about 2%
+cancelled and many passengers rebooked, offered meals, hotels, or
+refunds. The issue occurred amid a busy travel period and follows recent
+nationwide air‑traffic technology outages</p>
+<p><em><a
+href="https://www.livemint.com/companies/automation-system-problem-at-delta-causes-flight-delays-as-americans-travel-for-thanksgiving-11795386576077.html">livemint.com</a>
+10:37</em></p>
+</div>
+<div id="strong-start-to-trade" class="section level2">
+<h2>Strong Start To Trade</h2>
+<p><code>AVAILFC</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.LT.html">LT</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ICICIBANK.html">ICICIBANK</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HDFCBANK.html">HDFCBANK</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.KOTAKBANK.html">KOTAKBANK</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HINDALCO.html">HINDALCO</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.IVC.html">IVC</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TATASTEEL.html">TATASTEEL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.APLAPOLLO.html">APLAPOLLO</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.AXISBANK.html">AXISBANK</a></p>
+<p>Pankaj Murarkar of Renasa Investment Managers believes Indian
+equities are in the early stages of a new upward leg driven by strong
+earnings growth and sustained foreign inflows, predicting the market
+will hit new highs. He identifies banks as a key opportunity,
+highlighting HDFC Bank as his top holding due to its rock-solid
+franchise, reasonable valuation compared to historical averages, and
+expected 20% CAGR over the next four years, noting that recent selling
+by foreigners has been absorbed by domestic investors. Murarkar views
+Tata Steel’s acquisition of APL Apollo Tubes as strategically sound for
+medium-to-long-term growth in downstream steel, despite short-term
+valuation concerns. He argues that moderating commodity prices will
+boost corporate margins and earnings sustainability, particularly
+benefiting consumer and auto sectors. The firm is rotating capital away
+from overvalued momentum stocks (like defense and AI-related equities)
+toward cheaper, cycle-adjusted segments such as IT services and quality
+consumer goods. Additionally, he sees bilateral free trade agreements as
+a positive long-term catalyst for Indian exports, helping to de-risk the
+economy</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/x_nePPZDR3I"
+class="uri">https://youtu.be/x_nePPZDR3I</a> 10:35 (824s) </em></p>
+</div>
+<div id="compass-group-plans-primary-listing-shift-to-new-york"
+class="section level2">
+<h2>Compass Group Plans Primary Listing Shift to New York</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ASTRAZEN.html">ASTRAZEN</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BCG.html">BCG</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.IMAGICAA.html">IMAGICAA</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.5PAISA.html">5PAISA</a></p>
+<p>UK catering giant Compass Group Plc intends to relocate its primary
+stock listing from the London Stock Exchange to the New York exchange,
+reflecting its US‑centric revenue base. The move, expected to be
+announced alongside earnings, will retain a secondary London listing and
+likely not occur before 2028, adding to recent trends of UK firms
+favoring US markets</p>
+<p><em><a
+href="https://www.livemint.com/companies/compass-plans-to-move-main-listing-to-new-york-from-london-11795383159966.html">livemint.com</a>
+10:35</em></p>
+</div>
+<div
+id="tata-steels-32000cr-rupee-stake-in-apl-apollo-tubes-deal-structure-valuation-impact-and-market-reaction"
+class="section level2">
+<h2>Tata Steel’s 32,000‑Cr Rupee Stake in APL Apollo Tubes: Deal
+Structure, Valuation Impact and Market Reaction</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TATASTEEL.html">TATASTEEL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.APLAPOLLO.html">APLAPOLLO</a></p>
+<p>Tata Steel announced a phased acquisition of 52.38% of
+APL Apollo Tubes for about ₹32,267 crore, split into three tranches.
+Analysts explain the staggered structure keeps most of the debt on APL’s
+books initially, allowing Tata Steel’s balance sheet to look stronger
+before full consolidation 12‑15 months later. The deal gives Tata Steel
+a 5 Mt downstream capacity boost (potentially 10.5‑15 Mt with brownfield
+expansions) and provides an exit for APL promoters, while offering
+minority shareholders a Rs 2,300 per share open offer. Post‑deal
+valuations are expected to compress from 25‑35× EV/EBITDA to roughly
+20‑25×, implying a near‑term negative read‑through for APL shareholders.
+For Tata Steel, the transaction is a modest financial drag but
+strategically valuable versus building a new plant, enhancing downstream
+presence. Peer companies are unlikely to see a re‑rating. Market
+reaction saw Tata Steel shares dip ~2.5% and APL Apollo down ~8% in
+pre‑open trading</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/bsWsBBMwHYY"
+class="uri">https://youtu.be/bsWsBBMwHYY</a> 10:29 (478s) </em></p>
+</div>
+<div
+id="marico-fines-independent-director-for-spouses-share-purchase-violation"
+class="section level2">
+<h2>Marico Fines Independent Director for Spouse’s Share Purchase
+Violation</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MARICO.html">MARICO</a></p>
+<p>Marico imposed a Rs 3 lakh penalty on independent director Bhaskar
+Bhat after his wife, Vrunda Bhaskar, bought 200 equity shares worth
+Rs 1.79 lakh on November 8, 2026, during a restricted trading period, as
+disclosed in a regulatory filing</p>
+<p><em><a
+href="https://economictimes.indiatimes.com/industry/cons-products/fmcg/marico-fines-independent-director-bhaskar-bhat-rs-3-lakh-over-spouses-share-purchase/articleshow/136082626.cms">economictimes.indiatimes.com</a>
+10:29</em></p>
+</div>
+<div id="tata-sons-board-meeting-postponed-after-noel-tatas-letter"
+class="section level2">
+<h2>Tata Sons Board Meeting Postponed After Noel Tata’s Letter</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.NSIL.html">NSIL</a></p>
+<p>Sources tell CNBC TV18 that the Tata Sons board meeting originally
+set for Nov 26 has been delayed due to a fresh letter from Noel Tata,
+chairman of Tata Trust, dated Nov 20. The letter cites the statutory
+requirement of a 7‑day notice for agenda distribution, noting the agenda
+was uploaded only five days prior. Consequently, the meeting may shift
+to the first week of December. The agenda includes RBI’s listing
+mandate, a ₹25,000 cr liquidity plan for the SP group, quarterly
+accounts, and a review of five group companies. Noel Tata also
+reiterated requests for a recording of the Sept 17 meeting and
+clarification on a potential conflict of interest, which Tata Sons
+previously declined to provide. Key dates to watch: Nov 25 (response
+deadline), early Dec (possible rescheduled meeting), and Dec 31
+(deadline for the adjourned AGM</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/uAdY1XiTHDA"
+class="uri">https://youtu.be/uAdY1XiTHDA</a> 10:23 (180s) </em></p>
+</div>
+<div id="u.s.-ports-face-rising-aipowered-cyber-threats"
+class="section level2">
+<h2>U.S. Ports Face Rising AI‑Powered Cyber Threats</h2>
+<p>U.S. ports, especially the Corpus Christi oil export hub, are under a
+surge of cyber attacks, with hundreds to thousands of attempts daily.
+Hackers scan for system flaws and use AI‑generated phishing to
+impersonate executives. Major ports like Los Angeles blocked 120 million
+attacks in August, while incidents also hit vessels near Gibraltar and
+North Carolina ports. Shipping firms such as Maersk reported data theft
+but no operational impact. The trend reflects a broader 17 % rise in
+maritime cyber incidents, prompting urgent calls to harden digital
+defenses and maintain operations despite attacks</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/xroPhZ4xmP8"
+class="uri">https://youtu.be/xroPhZ4xmP8</a> 10:05 (225s) </em></p>
+</div>
+<div
+id="brokerage-calls-spotlight-polycab-piramal-finance-and-westlife-food-updates"
+class="section level2">
+<h2>Brokerage Calls Spotlight Polycab, Piramal Finance, and Westlife
+Food Updates</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.PIRAMALFIN.html">PIRAMALFIN</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.POLYCAB.html">POLYCAB</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.WESTLIFE.html">WESTLIFE</a></p>
+<p>Sudarshan discussed recent analyst actions: ICICI Securities lowered
+Polycab’s target to ₹8,300, noting strong structural demand but cutting
+FY27‑FY28 EPS forecasts by 5.2%‑6.9%; Goldman Sachs downgraded Westlife
+Food to “sell” with a ₹600 target, citing limited margin upside and
+valuation concerns; Nomura kept Piramal Finance’s target at ₹2,550,
+highlighting AI‑driven efficiency gains and a 20‑25% AMC HDR goal; MK2
+maintained its call on Piramal Finance with a ₹2,100 target, emphasizing
+AI‑boosted productivity, reduced bad loans, and a goal of &gt;₹200,000
+ROE by FY30</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/vfNXQKvlnr8"
+class="uri">https://youtu.be/vfNXQKvlnr8</a> 09:59 (154s) </em></p>
+</div>
+<div id="trump-backs-nvidias-jensen-huang-return-amid-spy-allegations"
+class="section level2">
+<h2>Trump Backs Nvidia’s Jensen Huang Return Amid Spy Allegations</h2>
+<p>Donald Trump is urging Nvidia’s board to reinstate Jensen Huang as
+CEO, claiming his comeback would benefit both the company and the United
+States. Colleague Remarko praises Huang’s talent but says he must
+apologize first. Despite U.S. intelligence suggesting Huang’s former
+spouse, Alice Huang, had contacts with Chinese intelligence, Trump
+continues to support his return</p>
+<p><em>NDTV: <a href="https://youtu.be/2beMO3MEGzw"
+class="uri">https://youtu.be/2beMO3MEGzw</a> 09:55 (83s) </em></p>
+</div>
+<div id="tata-steelapl-apollo-deal-complex-structure-and-stake-shift"
+class="section level2">
+<h2>Tata Steel‑APL Apollo Deal: Complex Structure and Stake Shift</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TATASTEEL.html">TATASTEEL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.APLAPOLLO.html">APLAPOLLO</a></p>
+<p>The discussion unpacks Tata Steel’s multi‑step transaction involving
+APL Apollo, where the steelmaker will first subscribe to preferential
+shares to fund the sale of its downstream tubes and colour businesses to
+APL Apollo, and later acquire the promoter’s stake in APL Apollo. This
+layered approach, while atypical, likely addresses tax considerations,
+regulatory approvals, and balance‑sheet optimization. The asset sales,
+valued at roughly ₹12,800 cr (tubes) and ₹16,300 cr (colours), will
+generate cash of about ₹28,000 cr for Tata Steel, strengthening its
+net‑debt position and supporting greenfield capex and UK restructuring.
+Post‑transaction, Tata Steel’s stake in APL Apollo could rise to ~52%,
+prompting a mandatory open offer for around 26% of public shares and
+causing dilution for existing minority shareholders. Both parties stand
+to benefit financially, but the full impact remains uncertain until all
+details and approvals are finalized</p>
+<p><em>NDTV: <a href="https://youtu.be/zoQCyNiXMgk"
+class="uri">https://youtu.be/zoQCyNiXMgk</a> 09:39 (350s) </em></p>
+</div>
+<div
+id="indian-markets-rally-on-oil-price-dip-it-and-financial-sectors-lead-gains"
+class="section level2">
+<h2>Indian Markets Rally on Oil Price Dip; IT and Financial Sectors Lead
+Gains</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.APOLLOHOSP.html">APOLLOHOSP</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SGFIN.html">SGFIN</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.RAMRAT.html">RAMRAT</a>
+<code>JTLIND</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.GRASIM.html">GRASIM</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.APLAPOLLO.html">APLAPOLLO</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ULTRACEMCO.html">ULTRACEMCO</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.WIPRO.html">WIPRO</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.PREMEXPLN.html">PREMEXPLN</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.JSWSTEEL.html">JSWSTEEL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TITAN.html">TITAN</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TCS.html">TCS</a>
+<code>CALSOFT-RE</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HDFCBANK.html">HDFCBANK</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MARUTI.html">MARUTI</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HITECH.html">HITECH</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HINDALCO.html">HINDALCO</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TATASTEEL.html">TATASTEEL</a>
+<code>AVAILFC</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.COFORGE.html">COFORGE</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HCLTECH.html">HCLTECH</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.IDEAFORGE.html">IDEAFORGE</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.INFY.html">INFY</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.KALYANKJIL.html">KALYANKJIL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ICICIBANK.html">ICICIBANK</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.SGMART.html">SGMART</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HEXT.html">HEXT</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.FSL.html">FSL</a>
+<code>ADANIENPP1</code></p>
+<p>Indian indices opened strong with the Nifty up 0.4%, Nifty Bank up
+0.5%, and Sensex up 0.7%, driven by a 10‑12% surge in IT stocks such as
+TCS, Infosys, HCL and Wipro. Mid‑caps and small‑caps also posted gains,
+while commodity and steel stocks lagged. APL Apollo Tubes fell about 10%
+amid concerns over valuation after a leadership change, dragging related
+promoters SG Mart and SG Finsurf down modestly. Financials held mixed,
+with HDFC Bank steady but ICICI Bank slipping. Gold stocks like Kalyan
+Jewellers rose 5% on higher gold prices, and gold/silver ETFs saw modest
+movement. Overall, about 1,500 stocks were up versus 1,250 down,
+indicating a broadly balanced but upbeat market tone</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/SGAxz5yC-DE"
+class="uri">https://youtu.be/SGAxz5yC-DE</a> 09:37 (408s) </em></p>
+</div>
+<div
+id="tata-steels-52-takeover-of-apl-apollo-tubes-sparks-debt-and-valuation-debate"
+class="section level2">
+<h2>Tata Steel’s 52% Takeover of APL Apollo Tubes Sparks Debt and
+Valuation Debate</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TATASTEEL.html">TATASTEEL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.APLAPOLLO.html">APLAPOLLO</a></p>
+<p>Dharmush Kant of Chola Securities discusses the announced acquisition
+of a 52% stake in APL Apollo Tubes by Tata Steel for roughly
+₹32,000 crore, noting the steep valuation and the likely rise in Tata
+Steel’s debt burden (already ~₹91,000 crore). He highlights the margin
+disparity—Apollo’s pipe business enjoys ~78% margins versus Tata Steel’s
+~14‑15%—and questions the strategic fit given Tata’s existing margin
+pressures in Europe and India. Kant points out the potential upside for
+Apollo shareholders (around 70%) but stresses the need for clarity on
+the transaction structure, especially the “slum sale” of assets and
+whether the Gupta family will be bought out without an open offer. He
+warns that the deal could further strain Tata Steel’s leverage and
+affect profitability, urging investors to await management’s
+explanation</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/lafru8uxbp8"
+class="uri">https://youtu.be/lafru8uxbp8</a> 09:28 (248s) </em></p>
+</div>
+<div
+id="fridays-market-sees-banks-dominate-with-high-turnover-and-delivery-buying"
+class="section level2">
+<h2>Friday’s market sees banks dominate with high turnover and delivery
+buying</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.APLAPOLLO.html">APLAPOLLO</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.AXISBANK.html">AXISBANK</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.CUB.html">CUB</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.HDFCBANK.html">HDFCBANK</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.INDUSINDBK.html">INDUSINDBK</a></p>
+<p>Cash turnover hit ~₹2,000 cr, with seven stocks crossing ₹50 cr and
+four hitting triple‑digit turnover. APL Apollo Tubes posted the biggest
+price jump (~1.5%). Axis Bank entered the top‑5 traded names (≈₹135 cr).
+IndusInd Bank surged 8.5% on ~2 cr shares (38% delivery, 5× 20‑day avg).
+City Union Bank rose 6% on ~2 cr shares (25% delivery, 3× avg). HDFC
+Bank climbed 3% with a massive ₹6,000 cr turnover, 7 cr shares traded
+(63% delivery, double its 20‑day avg). Banks led the session with strong
+buying and delivery volumes</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/ymFeDBTtZFs"
+class="uri">https://youtu.be/ymFeDBTtZFs</a> 09:20 (156s) </em></p>
+</div>
+<div
+id="tata-steels-strategic-stake-deal-with-apl-apollo-structure-funding-and-future-outlook"
+class="section level2">
+<h2>Tata Steel’s Strategic Stake Deal with APL Apollo: Structure,
+Funding and Future Outlook</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.APLAPOLLO.html">APLAPOLLO</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TATASTEEL.html">TATASTEEL</a></p>
+<p>Tata Steel will acquire a 26% stake in APL Apollo Tubes as part of a
+complex, multi‑tranche transaction that includes selling two of its
+businesses to APL Apollo for roughly ₹28,000 crore. The first tranche,
+priced at a premium of about 8%, is being executed today, with the
+overall offer averaging ₹2,301 per share. APL Apollo may subsequently
+raise ₹20‑32,000 crore via equity, with Tata Steel likely participating,
+potentially leading to a full open offer and promoter exit. Key
+questions revolve around the source of funding (internal accruals vs
+debt), timing of regulatory approvals, tax implications, and whether APL
+Apollo will refocus on its promoter‑led entities such as SG Martin or SG
+Finserv. Further details are expected from Tata Steel’s earnings call
+later today</p>
+<p><em>NDTV: <a href="https://youtu.be/vKCzv1MwyT0"
+class="uri">https://youtu.be/vKCzv1MwyT0</a> 09:04 (152s) </em></p>
+</div>
+<div
+id="indusind-bank-terminates-exceo-over-2000-crore-derivatives-accounting-lapse"
+class="section level2">
+<h2>IndusInd Bank Terminates Ex‑CEO Over ₹2,000 Crore Derivatives
+Accounting Lapse</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.INDUSINDBK.html">INDUSINDBK</a></p>
+<p>IndusInd Bank has terminated former CEO Sumanth Kathpalia and is
+reviewing his compensation after a probe—led by a former Bombay High
+Court judge—found accounting lapses in derivatives transactions
+amounting to nearly ₹2,000 crore. The issue emerged in March 2025,
+prompting regulatory scrutiny and a share price decline. Kathpalia
+resigned in April 2025, was suspended in June 2025, and the board acted
+on the inquiry’s findings, including the possibility of reclaiming
+bonuses and incentives paid during his tenure</p>
+<p><em>NDTV: <a href="https://youtu.be/EC9dOyMCyBw"
+class="uri">https://youtu.be/EC9dOyMCyBw</a> 08:49 (90s) </em></p>
+</div>
+<div
+id="tech-selloff-triggers-market-crash-nasdaq-erases-2026-gains-after-anthropic-ipo"
+class="section level2">
+<h2>Tech Sell‑Off Triggers Market Crash: Nasdaq Erases 2026 Gains After
+Anthropic IPO</h2>
+<p>A broad sell‑off hit Wall Street hard, with the Nasdaq down over 5%
+in a single day and the Dow falling nearly 1,000 points. The week saw
+the Dow and Nasdaq plunge ~8%—their worst since March 2020—while the
+S&amp;P 500 posted its steepest decline since April 2025. Key drivers
+were profit‑taking after Anthropic’s $107 billion IPO and a 14% drop in
+Nvidia, which also faces a potential SEC accounting probe. Nvidia’s
+market cap could fall below $3 trillion, and the S&amp;P 500 slipped
+below its 200‑day moving average. Fed officials’ hawkish tone and
+slowing earnings—Anthropic’s Q3 revenue growth fell to 47%—added
+pressure. Global markets reacted, prompting short‑selling bans and
+higher margin requirements in Taiwan, leverage easing in China, and a
+stabilization fund in South Korea. Technical analysts warn the bottom
+isn’t reached yet, with potential further selling from momentum traders.
+Futures hint at a possible rebound, but uncertainty remains high</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/BCg4D8Osh1c"
+class="uri">https://youtu.be/BCg4D8Osh1c</a> 08:48 (299s) </em></p>
+</div>
+<div
+id="ai-trade-shifts-from-chips-to-code-to-credit-market-outlook-opportunities"
+class="section level2">
+<h2>AI Trade Shifts from Chips to Code to Credit: Market Outlook &amp;
+Opportunities</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.AMDIND.html">AMDIND</a></p>
+<p>The discussion with economist William Lee highlighted the evolution
+of AI investment focus—from hardware (chips) to software (code) and now
+to financing (credit), emphasizing Nvidia’s dominant role and emerging
+competition. Tightening financial conditions have lessened the need for
+aggressive rate hikes, and the Fed’s actions may be driven more by
+market sentiment than necessity. Amid volatility, there are buying
+opportunities, especially for Nvidia rivals and India’s burgeoning tech
+sector, which could become a trusted hub for U.S. chip exports and
+alternative AI hardware. Concerns over data‑center energy costs and
+political pushback are influencing investor sentiment, while precious
+metals like gold and silver face pressure as investors favor liquid
+dollar assets. Overall, the current market turbulence presents strategic
+openings for tech diversification and emerging market participation</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/BMlGUeSi0ic"
+class="uri">https://youtu.be/BMlGUeSi0ic</a> 08:37 (419s) </em></p>
+</div>
+<div
+id="key-market-updates-tata-steels-apl-apollo-deal-positive-movers-and-commodity-trends"
+class="section level2">
+<h2>Key Market Updates: Tata Steel’s APL Apollo Deal, Positive Movers
+and Commodity Trends</h2>
+<p><code>KISSHT</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MOTILALOFS.html">MOTILALOFS</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.CESC.html">CESC</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.GMRAIRPORT.html">GMRAIRPORT</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.WELSPUNLIV.html">WELSPUNLIV</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TEXRAIL.html">TEXRAIL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.PREMEXPLN.html">PREMEXPLN</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.JSWCEMENT.html">JSWCEMENT</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.NATCOPHARM.html">NATCOPHARM</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TATASTEEL.html">TATASTEEL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.KERNEX.html">KERNEX</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.APLAPOLLO.html">APLAPOLLO</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ASHOKA.html">ASHOKA</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MARUTI.html">MARUTI</a></p>
+<p>Tata Steel approved a ₹15,500 cr acquisition of 26.38% of APL Apollo
+Tubes, triggering a mandatory open offer for another 26% at ₹2,300 per
+share, bringing total exposure to ~52.38% and a deal size of
+~₹32,260 cr. The move raises concerns over Tata Steel’s debt
+(≈₹91,000 cr) and is seen as a near‑term negative for the stock, while
+APL Apollo may benefit short‑term. Other notable news: Maruti Suzuki
+announced a 0.31% price hike citing cost pressures; Ashoka Belkorn
+secured orders worth ₹2,758 cr (Jaipur Metro) and ₹1,465 cr (NHI EPC);
+GMR Airports received a tariff order effective Dec 1; CSC commissioned
+147 MW of a 150 MW solar project. Positive equity outlooks include APL
+Apollo, Maruti Suzuki, Ashoka Belkorn, GMR Airports, CESC, Wellspun
+Living (₹3,200 cr capex, 30% capacity boost, 75% debt‑funded), Texmaco
+Rail (₹231 cr order), and Apollo Microsystems (Premier Explosives
+order). Negative outlooks: Tata Steel and Natco Pharma (seven FDA
+observations at its KOTU plant). Commodity recap: Gold, silver and
+copper rebounded after steep weekly falls, while crude oil continued its
+decline amid expectations of a 2027 oil surplus. The market anticipates
+a near‑certain December Fed hike, with oversold positions being
+covered</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/WcHl8ghmrQ4"
+class="uri">https://youtu.be/WcHl8ghmrQ4</a> 08:34 (470s) </em></p>
+</div>
+<div
+id="nvidia-faces-accounting-probe-and-stock-plunge-amid-chinarelated-controversy"
+class="section level2">
+<h2>Nvidia Faces Accounting Probe and Stock Plunge Amid China‑Related
+Controversy</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.VMM.html">VMM</a></p>
+<p>Nvidia’s shares fell sharply—down nearly 14% on the day and about 48%
+from the October peak—after Singapore’s Securities Commission (SCC)
+launched a probe into the company’s accounting and geographic revenue
+reporting, especially the removal of Singapore from its segment
+disclosures. The investigation is linked to ties between Nvidia’s former
+CEO Jensen Huang and MegaSpeed’s founder Alice Huang, raising questions
+about possible overstatement of China‑related revenue. Nvidia has also
+delayed its quarterly 10‑Q filing, prompting further concern from
+regulators and investors. Additional reports allege poor employee
+treatment under former leadership, though the company states
+Jensen Huang is no longer involved. The combined regulatory, financial,
+and reputational pressures have led to Nvidia’s worst weekly performance
+since the 2008 crisis</p>
+<p><em>NDTV: <a href="https://youtu.be/so65IQENvjY"
+class="uri">https://youtu.be/so65IQENvjY</a> 08:33 (171s) </em></p>
+</div>
+<div
+id="tata-steel-to-acquire-26-stake-in-apl-apollo-tubes-for-15510-crore"
+class="section level2">
+<h2>Tata Steel to Acquire 26% Stake in APL Apollo Tubes for
+₹15,510 crore</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.APLAPOLLO.html">APLAPOLLO</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TATASTEEL.html">TATASTEEL</a></p>
+<p>Tata Steel plans to purchase approximately 7.4 crore shares of APL
+Apollo Tubes, amounting to a 26% stake, in three tranches at ₹2,301 per
+share, valuing the deal at about ₹15,510 crore (≈50% of APL Apollo’s
+market cap). The transaction is expected to provide funding relief, may
+trigger an open offer, and follows earlier large deals by Tata Steel in
+its color sheet and tubes businesses</p>
+<p><em>NDTV: <a href="https://youtu.be/QNQhaeTlCjg"
+class="uri">https://youtu.be/QNQhaeTlCjg</a> 08:22 (160s) </em></p>
+</div>
+<div
+id="us-stock-futures-rally-after-sharp-selloff-on-friday-asia-opens-weak-higher-start-on-dstreet"
+class="section level2">
+<h2>US Stock Futures Rally After Sharp Sell‑Off on Friday, Asia Opens
+Weak; Higher Start on D‑Street</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.OFSS.html">OFSS</a></p>
+<p>The CNBC TV18 “Bazaar Morning Call” opened with Rima Tendulkar, Nigel
+and Prashant reviewing a volatile week: US markets posted their worst
+week since 2020, driven by a 5 % drop in the Nasdaq and a 14 % fall in
+Nvidia amid an SEC probe. Despite the sell‑off, futures showed a modest
+rebound, suggesting a possible “dead‑cat bounce.” Asian markets opened
+mixed, with Taiwan and Japan down ~5 % while Korea held modest gains.
+Risk aversion pushed investors into bonds; gold and copper fell sharply,
+raising concerns about a growth slowdown. Fed hawkish comments have
+heightened expectations of a 22‑bp rate hike in December, but market
+focus may shift from inflation to growth and liquidity risks. India
+stood out as a resilient performer, with the Nifty up ~13 % YTD,
+outperforming MSCI EM by 24 % and attracting five weeks of net FPI
+inflows. The index is ~570 points shy of its all‑time high, and banks
+have surged ~9 k points. However, the VIX remains elevated and
+short‑biased futures indicate caution ahead of the monthly expiry and a
+holiday‑shortened US session. Overall, the market is navigating a
+tightrope between tech‑driven volatility, central‑bank policy
+uncertainty, and strong Indian equity momentum</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/8nwO4i3RWLQ"
+class="uri">https://youtu.be/8nwO4i3RWLQ</a> 08:19 (881s) </em></p>
+</div>
+<div
+id="asian-markets-red-wall-street-futures-rally-aidriven-selloff-persists"
+class="section level2">
+<h2>Asian Markets Red, Wall Street Futures Rally, AI‑Driven Sell‑off
+Persists</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.KERNEX.html">KERNEX</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.APLAPOLLO.html">APLAPOLLO</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.NATCOPHARM.html">NATCOPHARM</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.BCG.html">BCG</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.PREMEXPLN.html">PREMEXPLN</a>
+<code>AVAILFC</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.GMRAIRPORT.html">GMRAIRPORT</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.AAATECH.html">AAATECH</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MARUTI.html">MARUTI</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.WELSPUNLIV.html">WELSPUNLIV</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.RVNL.html">RVNL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.CESC.html">CESC</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TATASTEEL.html">TATASTEEL</a></p>
+<p>The Power Breakfast show opened with a rundown of global market
+turmoil: Wall Street futures rebounded after a steep sell‑off that sent
+the Dow, S&amp;P 500 and Nasdaq into correction territory amid
+AI‑related fears and weak earnings, while Asian indices remained broadly
+down despite a projected gap‑up opening for the Nifty. Commodities saw
+mixed moves—oil slipped below $92 a barrel on ample supply, whereas gold
+and silver rose on a softer dollar and easing yields. Key Indian news
+highlighted Tata Steel’s sale of its tubes and pipes business to
+APL Apollo for roughly ₹28,000 cr, prompting analysts to watch both
+stocks. Other corporate updates covered price hikes at Maruti Suzuki,
+infrastructure wins for Shoka Beltkorn and GMR Airports, CESC’s solar
+commissioning, and various railway and pharma deals. Technical analysis
+pointed to a Nifty support range of 25,500‑26,100, with caution on
+volatility and put‑call ratios. The segment also reviewed the broader AI
+sell‑off, noting heavy losses at Nvidia, a possible SEC probe, and the
+impact on market breadth, while regulators in Taiwan, South Korea and
+China announced short‑selling bans and margin changes to stabilize
+markets. Finally, the COP 31 climate talks collapsed without a
+consensus, as the EU and others rejected a weak final deal, underscoring
+ongoing global climate challenges</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/WgvIWj2aYxA"
+class="uri">https://youtu.be/WgvIWj2aYxA</a> 08:17 (1204s) </em></p>
+</div>
+<div
+id="wall-street-slides-into-aidriven-correction-as-nasdaq-plummets-nvidia-faces-sec-probe-and-global-regulators-tighten-rules"
+class="section level2">
+<h2>Wall Street Slides into AI‑Driven Correction as Nasdaq Plummets,
+Nvidia Faces SEC Probe, and Global Regulators Tighten Rules</h2>
+<p>Wall Street ended sharply lower, with the Nasdaq down ~5.5% on Friday
+and an 8% weekly decline—the worst since March 2020—pushing the
+S&amp;P 500 and Dow into correction territory. The sell‑off was sparked
+by Anthropics’ lackluster debut and a 14% drop in Nvidia, which also
+faces a potential SEC accounting probe, threatening its near‑$6 trillion
+market cap. The S&amp;P 500 fell below its 200‑day moving average, while
+the Fed’s hawkish tone and slowing earnings added pressure. Asian
+markets responded with stricter measures: Taiwan banned short‑selling
+below prior closes and raised margin requirements; China cut leverage
+limits to free $60 bn; South Korea prepared a stabilization fund and
+lifted buy‑back caps. Analysts at BTIG and Goldman Sachs warn of further
+turmoil, citing high panic indices and massive potential sell‑offs by
+commodity‑trading advisors. Futures hint at a possible rebound, but
+uncertainty remains</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/i654weSOCfA"
+class="uri">https://youtu.be/i654weSOCfA</a> 08:12 (339s) </em></p>
+</div>
+<div id="gapup-start-expected-for-nifty-amid-mixed-global-cues"
+class="section level2">
+<h2>Gap‑Up Start Expected for Nifty Amid Mixed Global Cues</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.KERNEX.html">KERNEX</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.APLAPOLLO.html">APLAPOLLO</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.NATCOPHARM.html">NATCOPHARM</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.PREMEXPLN.html">PREMEXPLN</a>
+<code>MCCHRLS-B</code> <code>AVAILFC</code> <a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.GMRAIRPORT.html">GMRAIRPORT</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.AAATECH.html">AAATECH</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.MARUTI.html">MARUTI</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.WELSPUNLIV.html">WELSPUNLIV</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.RVNL.html">RVNL</a>
+<a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.TATASTEEL.html">TATASTEEL</a></p>
+<p>Asian markets remain weak despite a rebound in US futures, with Hang
+Seng down 1.5% and Kospi down 3.5% even after short‑selling curbs. GIFT
+Nifty implies a 150‑point gap‑up, targeting around 26,000, while support
+lies near 25,500. Gold and silver rebound, oil steadies around
+$92/barrel, and foreign inflows hit $13 bn in November. Key stocks to
+watch: Tata Steel, APL Apollo Tubes (large acquisition deal), Maruti
+Suzuki (price hike), infrastructure projects (Shoka Beltkorn, GMR
+Airports), CEC solar, Wellspin Living, railway firms (Tax‑Mac, RVNL),
+Premier Explosives, Natco Pharma. F&amp;O data shows Nifty PCR at 1.43,
+heavy put buying around 25,500–25,800 and call buying near 26,100,
+indicating support at 25,500 and resistance at 26,100 ahead of the
+monthly expiry</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/D5ou-LPk0uY"
+class="uri">https://youtu.be/D5ou-LPk0uY</a> 07:58 (490s) </em></p>
+</div>
+<div
+id="chinachina-chip-smuggling-ring-involving-megaspeed-alice-huang-and-li-ming"
+class="section level2">
+<h2>China‑China Chip Smuggling Ring Involving Megaspeed, Alice Huang,
+and Li Ming</h2>
+<p><a
+href="https://stockviz.github.io/reports02/eq-in/risk/in.ALIVUS.html">ALIVUS</a></p>
+<p>A U.S. export‑control breach saw NVIDIA GPUs diverted from Singapore
+to Malaysia and then to China, implicating a network that includes
+former NVIDIA executive Jensen Wong, alleged Chinese spy Alice Huang
+(Wong), her husband Kang Wei, and a 52‑year‑old Chinese national
+Li Ming. Li purchased servers for a Singapore firm, Luxuriate Your Life,
+but routed the hardware through Malaysia before it reached Shanghai,
+violating U.S. rules. Megaspeed, a cloud‑computing firm claiming Alibaba
+as a key client, facilitated the scheme and remains under investigation
+despite not being charged. The operation highlights a broader,
+Southeast‑Asia‑based effort to supply advanced AI chips to Chinese
+customers despite tightened Biden‑era restrictions</p>
+<p><em>CNBC-TV18: <a href="https://youtu.be/1zdNtzfhTq4"
+class="uri">https://youtu.be/1zdNtzfhTq4</a> 06:47 (224s) </em></p>
+</div>
+
+&nbsp;
+&nbsp;
+<hr />
+<p style="text-align: center;">Copyright &copy; 2023 SAS Data Analytics Pvt. Ltd. All rights reserved.</p>
+<p style="text-align: center;"><a href="https://github.com/stockviz/reports/issues">&#x1F41E;</a></p>
+
+
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
